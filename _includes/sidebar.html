@@ -63,6 +63,7 @@
   </div>
 
   <!-- 모바일 메뉴 (넓은 화면에서는 상단 마스트헤드에 표시) -->
+  {% include mm-section.html %}
   <nav class="mm-mobile-tabs" aria-label="메뉴">
     <ul>
       <li class="{% if page.layout == 'home' %}active{% endif %}">
@@ -70,7 +71,7 @@
       </li>
       {% for tab in site.tabs %}
         {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
-        <li class="{% if tab.url == page.url %}active{% endif %}">
+        <li class="{% if tab.url == mm_section %}active{% endif %}">
           <a href="{{ tab.url | relative_url }}">
             {{- site.data.locales[include.lang].tabs.[tab_name] | default: tab.title -}}
           </a>
@@ -87,13 +88,14 @@
       <span class="mm-count">{{ worklog_posts | size }}</span>
     </a>
     <a href="{{ '/harness/' | relative_url }}"{% if page.url == '/harness/' %} aria-current="page"{% endif %}>
-      <i class="fas fa-sitemap fa-fw"></i>Claude 하네스
+      <i class="fas fa-sitemap fa-fw"></i>하네스
     </a>
   </nav>
 
   <!-- 글 분류 트리: 상위 카테고리 → 하위 카테고리 → 글 (업무일지는 월별) -->
   <nav class="mm-category-menu" aria-label="글 분류">
-    <a class="category-root{% if page.layout == 'home' %} active{% endif %}" href="{{ '/' | relative_url }}">
+    {%- comment -%} 트리의 맨 위는 카테고리 전체 페이지 (업무일지 포함 전체 글 수와 같음). 홈 목록에는 업무일지가 빠져 있어서 홈으로 보내지 않음 {%- endcomment -%}
+    <a class="category-root{% if page.url == '/categories/' %} active{% endif %}" href="{{ '/categories/' | relative_url }}"{% if page.url == '/categories/' %} aria-current="page"{% endif %}>
       전체 게시글 ({{ site.posts | size }})
     </a>
 

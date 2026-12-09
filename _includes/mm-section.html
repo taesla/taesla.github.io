@@ -1,0 +1,12 @@
+{%- comment -%}
+  지금 페이지가 어느 메뉴(탭)에 속하는지 정해요. 위쪽 메뉴와 모바일 메뉴에서 같이 씀.
+  - 카테고리별 페이지 → 카테고리, 태그별 페이지 → 태그, 업무일지 글 → 업무일지
+{%- endcomment -%}
+{%- assign mm_section = page.url -%}
+{%- if page.layout == 'category' -%}
+  {%- assign mm_section = '/categories/' -%}
+{%- elsif page.layout == 'tag' -%}
+  {%- assign mm_section = '/tags/' -%}
+{%- elsif page.layout == 'post' and page.categories.first == 'Worklog' -%}
+  {%- assign mm_section = '/worklog/' -%}
+{%- endif -%}

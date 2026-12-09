@@ -1,0 +1,19 @@
+---
+layout: page
+title: 페이지를 찾을 수 없어요
+permalink: /404.html
+---
+
+{%- comment -%} Chirpy 7.6 assets/404.html 대체: 한국어 제목 + 갈 곳 안내 {%- endcomment -%}
+{% include lang.html %}
+
+<p class="lead">{{ site.data.locales[lang].not_found.statement }}</p>
+
+<p>위쪽 검색창에서 찾거나, 아래에서 다시 시작해 보세요.</p>
+
+<ul>
+  <li><a href="{{ '/' | relative_url }}">홈 (최근 글)</a></li>
+  <li><a href="{{ '/categories/' | relative_url }}">카테고리 전체</a></li>
+  <li><a href="{{ '/worklog/' | relative_url }}">업무일지</a></li>
+  <li><a href="{{ '/harness/' | relative_url }}">하네스</a></li>
+</ul>

@@ -125,7 +125,7 @@ html[data-mode="dark"] .hx {
 .hx-chart .axis path, .hx-chart .axis line { stroke: var(--hx-line); }
 .hx-chart .grid line { stroke: var(--hx-grid); }
 .hx-chart .ref { stroke: var(--hx-muted); stroke-dasharray: 4 3; stroke-width: 1px; }
-.hx-chart .ref-label { fill: var(--hx-muted); font-size: 11px; }
+.hx-chart .ref-label { fill: var(--hx-muted); font-size: 11px; paint-order: stroke; stroke: var(--hx-surface); stroke-width: 3px; stroke-linejoin: round; }
 .hx-chart .hit { fill: transparent; cursor: pointer; }
 .hx-chart .hit:hover + g rect, .hx-chart .col:hover rect.seg { opacity: 0.85; }
 .hx-tip {
