@@ -1,5 +1,5 @@
 ---
-title: Worklog
+title: 업무일지
 icon: fas fa-clipboard-list
 order: 5
 ---

@@ -19,6 +19,7 @@
       {% endif %}
     </div>
 
+    {% include mm-section.html %}
     <nav class="mm-menu" aria-label="주 메뉴">
       {% for tab in site.tabs %}
         {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
@@ -27,6 +28,8 @@
           href="{{ tab.url | relative_url }}"
           {% if tab.url == page.url %}
             aria-current="page"
+          {% elsif tab.url == mm_section %}
+            aria-current="true"
           {% endif %}
         >
           {{- site.data.locales[include.lang].tabs.[tab_name] | default: tab.title -}}

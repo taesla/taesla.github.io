@@ -1,3 +1,11 @@
-<!-- 한글 본문용 웹폰트: Pretendard (필요한 글자 조각만 내려받는 동적 서브셋) -->
+<!-- 한글 웹폰트 Pretendard는 _data/origin/cors.yml의 webfonts로 불러와요. 폰트 파일은 CORS 요청이라 crossorigin 연결을 미리 열어 둬요. -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<!-- 제목 옆 # 링크에 화면 읽기용 이름 붙이기 -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('a.anchor:not([aria-label])').forEach(function (a) {
+      var h = a.parentElement;
+      a.setAttribute('aria-label', (h ? h.textContent.trim() : '이 제목') + ' 바로가기 링크');
+    });
+  });
+</script>
