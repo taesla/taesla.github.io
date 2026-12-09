@@ -1,21 +1,678 @@
 {
   "version": 1,
-  "generated_at": null,
-  "status": "pending",
+  "generated_at": "2026-12-09T12:18:21+09:00",
   "source": "claude-sync",
   "tree": {
     "name": "로컬 PC · Claude Code",
     "kind": "pc",
-    "note": "Ubuntu · 설치 후 자동 갱신",
+    "note": "Ubuntu",
     "children": [
       {
-        "name": "동기화 대기 중",
+        "name": "CLAUDE.md",
+        "kind": "memory",
+        "note": "전역 지침 · 90줄"
+      },
+      {
+        "name": "settings.json",
+        "kind": "settings",
+        "children": [
+          {
+            "name": "hooks",
+            "kind": "hook",
+            "note": "이벤트 1개",
+            "children": [
+              {
+                "name": "UserPromptSubmit",
+                "kind": "hook",
+                "note": "훅 1개 · matcher: *"
+              }
+            ]
+          },
+          {
+            "name": "permissions",
+            "kind": "settings",
+            "note": "allow 1"
+          },
+          {
+            "name": "model: opus",
+            "kind": "settings"
+          },
+          {
+            "name": "statusLine",
+            "kind": "settings",
+            "note": "사용자 상태줄"
+          },
+          {
+            "name": "env",
+            "kind": "settings",
+            "note": "환경변수 3개"
+          },
+          {
+            "name": "기타 설정",
+            "kind": "settings",
+            "note": "attribution, includeCoAuthoredBy, subagentPromptCacheTtl, modelSettings, tui, autoMemoryDirectory, theme, switchModelsOnFlag, remoteControlAtStartup"
+          }
+        ]
+      },
+      {
+        "name": "settings.local.json",
+        "kind": "settings",
+        "children": [
+          {
+            "name": "permissions",
+            "kind": "settings",
+            "note": "allow 20"
+          }
+        ]
+      },
+      {
+        "name": "스킬 (skills/)",
+        "kind": "skill",
+        "note": "19개",
+        "children": [
+          {
+            "name": ".trash/1796605425794-256525-b20f98e5d3826a14100996e5544d34d6-7Ax0vw/artifact-emulator",
+            "kind": "skill"
+          },
+          {
+            "name": "paper2video",
+            "kind": "skill"
+          },
+          {
+            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/.staging/256525/.replaced-256525-hqn97ju864r",
+            "kind": "skill"
+          },
+          {
+            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/.staging/256525/.replaced-256525-hx3rgt0lhg9",
+            "kind": "skill"
+          },
+          {
+            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/.staging/256525/.replaced-256525-yrhypur4j3h",
+            "kind": "skill"
+          },
+          {
+            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/annotated-pdf",
+            "kind": "skill"
+          },
+          {
+            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/built-in-browser",
+            "kind": "skill"
+          },
+          {
+            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/chrome-browser",
+            "kind": "skill"
+          },
+          {
+            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/computer-use",
+            "kind": "skill"
+          },
+          {
+            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/deep-research",
+            "kind": "skill"
+          },
+          {
+            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/docs",
+            "kind": "skill"
+          },
+          {
+            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/docx",
+            "kind": "skill"
+          },
+          {
+            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/google-workspace",
+            "kind": "skill"
+          },
+          {
+            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/import-memory",
+            "kind": "skill"
+          },
+          {
+            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/morning",
+            "kind": "skill"
+          },
+          {
+            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/pdf",
+            "kind": "skill"
+          },
+          {
+            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/pptx",
+            "kind": "skill"
+          },
+          {
+            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/skill-creator",
+            "kind": "skill"
+          },
+          {
+            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/xlsx",
+            "kind": "skill"
+          }
+        ]
+      },
+      {
+        "name": "훅 스크립트 (hooks/)",
+        "kind": "hook",
+        "note": "4개",
+        "children": [
+          {
+            "name": "audit-before-answer.sh",
+            "kind": "hook"
+          },
+          {
+            "name": "audit-self-stop.sh",
+            "kind": "hook"
+          },
+          {
+            "name": "audit-self-stop.sh.bak-20261202",
+            "kind": "hook"
+          },
+          {
+            "name": "usage_statusline.py",
+            "kind": "hook"
+          }
+        ]
+      },
+      {
+        "name": "플러그인 (plugins/)",
+        "kind": "plugin",
+        "note": "설치 0개",
+        "children": [
+          {
+            "name": "마켓플레이스",
+            "kind": "plugin",
+            "note": "1개",
+            "children": [
+              {
+                "name": "claude-plugins-official",
+                "kind": "plugin"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "자동 메모리 (projects/*/memory)",
+        "kind": "memory",
+        "note": "파일 4개 · 프로젝트 2곳"
+      },
+      {
+        "name": "프로젝트 지침",
+        "kind": "project",
+        "note": "29곳",
+        "children": [
+          {
+            "name": "프로젝트 d9a4",
+            "kind": "project",
+            "children": [
+              {
+                "name": "CLAUDE.md",
+                "kind": "memory",
+                "note": "98줄"
+              },
+              {
+                "name": "AGENTS.md",
+                "kind": "memory",
+                "note": "33줄"
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 d2ae",
+            "kind": "project",
+            "children": [
+              {
+                "name": ".claude/",
+                "kind": "settings",
+                "children": [
+                  {
+                    "name": "settings.json",
+                    "kind": "settings"
+                  },
+                  {
+                    "name": "settings.local.json",
+                    "kind": "settings"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 9828",
+            "kind": "project",
+            "children": [
+              {
+                "name": "CLAUDE.md",
+                "kind": "memory",
+                "note": "76줄"
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 8ed7",
+            "kind": "project",
+            "children": [
+              {
+                "name": "CLAUDE.md",
+                "kind": "memory",
+                "note": "262줄"
+              },
+              {
+                "name": ".claude/",
+                "kind": "settings",
+                "children": [
+                  {
+                    "name": "commands/",
+                    "kind": "command",
+                    "note": "1개"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 83d2",
+            "kind": "project",
+            "children": [
+              {
+                "name": "CLAUDE.md",
+                "kind": "memory",
+                "note": "97줄"
+              },
+              {
+                "name": ".claude/",
+                "kind": "settings"
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 b76a",
+            "kind": "project",
+            "children": [
+              {
+                "name": "CLAUDE.md",
+                "kind": "memory",
+                "note": "6줄"
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 d9df",
+            "kind": "project",
+            "children": [
+              {
+                "name": "CLAUDE.md",
+                "kind": "memory",
+                "note": "82줄"
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 2f52",
+            "kind": "project"
+          },
+          {
+            "name": "프로젝트 6baa",
+            "kind": "project",
+            "children": [
+              {
+                "name": "CLAUDE.md",
+                "kind": "memory",
+                "note": "262줄"
+              },
+              {
+                "name": ".claude/",
+                "kind": "settings",
+                "children": [
+                  {
+                    "name": "commands/",
+                    "kind": "command",
+                    "note": "1개"
+                  },
+                  {
+                    "name": "hooks/",
+                    "kind": "hook",
+                    "note": "1개"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 3be8",
+            "kind": "project",
+            "children": [
+              {
+                "name": "CLAUDE.md",
+                "kind": "memory",
+                "note": "97줄"
+              },
+              {
+                "name": ".claude/",
+                "kind": "settings",
+                "children": [
+                  {
+                    "name": "settings.json",
+                    "kind": "settings"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 c08e",
+            "kind": "project",
+            "children": [
+              {
+                "name": "CLAUDE.md",
+                "kind": "memory",
+                "note": "6줄"
+              },
+              {
+                "name": ".claude/",
+                "kind": "settings"
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 639d",
+            "kind": "project",
+            "children": [
+              {
+                "name": "CLAUDE.md",
+                "kind": "memory",
+                "note": "48줄"
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 689c",
+            "kind": "project",
+            "children": [
+              {
+                "name": "CLAUDE.md",
+                "kind": "memory",
+                "note": "43줄"
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 7a8c",
+            "kind": "project",
+            "children": [
+              {
+                "name": "CLAUDE.md",
+                "kind": "memory",
+                "note": "47줄"
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 f809",
+            "kind": "project",
+            "children": [
+              {
+                "name": "CLAUDE.md",
+                "kind": "memory",
+                "note": "48줄"
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 ef69",
+            "kind": "project",
+            "children": [
+              {
+                "name": "CLAUDE.md",
+                "kind": "memory",
+                "note": "48줄"
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 b977",
+            "kind": "project",
+            "children": [
+              {
+                "name": "CLAUDE.md",
+                "kind": "memory",
+                "note": "47줄"
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 17ec",
+            "kind": "project",
+            "children": [
+              {
+                "name": "CLAUDE.md",
+                "kind": "memory",
+                "note": "48줄"
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 6499",
+            "kind": "project",
+            "children": [
+              {
+                "name": "CLAUDE.md",
+                "kind": "memory",
+                "note": "48줄"
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 bc9f",
+            "kind": "project",
+            "children": [
+              {
+                "name": "CLAUDE.md",
+                "kind": "memory",
+                "note": "43줄"
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 e054",
+            "kind": "project",
+            "children": [
+              {
+                "name": "CLAUDE.md",
+                "kind": "memory",
+                "note": "48줄"
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 af80",
+            "kind": "project",
+            "children": [
+              {
+                "name": "CLAUDE.md",
+                "kind": "memory",
+                "note": "48줄"
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 d3b7",
+            "kind": "project",
+            "children": [
+              {
+                "name": "CLAUDE.md",
+                "kind": "memory",
+                "note": "47줄"
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 0283",
+            "kind": "project",
+            "children": [
+              {
+                "name": "CLAUDE.md",
+                "kind": "memory",
+                "note": "49줄"
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 1653",
+            "kind": "project",
+            "children": [
+              {
+                "name": "CLAUDE.md",
+                "kind": "memory",
+                "note": "51줄"
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 339f",
+            "kind": "project",
+            "children": [
+              {
+                "name": "CLAUDE.md",
+                "kind": "memory",
+                "note": "47줄"
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 ae33",
+            "kind": "project",
+            "children": [
+              {
+                "name": "CLAUDE.md",
+                "kind": "memory",
+                "note": "48줄"
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 4970",
+            "kind": "project",
+            "children": [
+              {
+                "name": ".claude/",
+                "kind": "settings"
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 b7bd",
+            "kind": "project",
+            "children": [
+              {
+                "name": "CLAUDE.md",
+                "kind": "memory",
+                "note": "82줄"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "세션 기록",
+        "kind": "session",
+        "note": "보관 53개 · 최근 7일 24개 · 압축 779.9MB"
+      },
+      {
+        "name": "기록",
         "kind": "misc",
-        "note": "claude-sync를 설치하면 실제 구조로 바뀌어요"
+        "children": [
+          {
+            "name": "프롬프트 기록 (history.jsonl)",
+            "kind": "misc",
+            "note": "4줄"
+          }
+        ]
       }
     ]
   },
-  "stats": {},
-  "activity_14d": [],
-  "changes": []
+  "stats": {
+    "skills": 19,
+    "agents": 0,
+    "commands": 0,
+    "hook_events": 1,
+    "projects": 29,
+    "sessions_archived": 53,
+    "sessions_recent7": 24,
+    "mcp_servers": 0
+  },
+  "activity_14d": [
+    {
+      "date": "2026-11-26",
+      "sessions": 0
+    },
+    {
+      "date": "2026-11-27",
+      "sessions": 8
+    },
+    {
+      "date": "2026-11-28",
+      "sessions": 0
+    },
+    {
+      "date": "2026-11-29",
+      "sessions": 1
+    },
+    {
+      "date": "2026-11-30",
+      "sessions": 1
+    },
+    {
+      "date": "2026-12-01",
+      "sessions": 4
+    },
+    {
+      "date": "2026-12-02",
+      "sessions": 0
+    },
+    {
+      "date": "2026-12-03",
+      "sessions": 4
+    },
+    {
+      "date": "2026-12-04",
+      "sessions": 9
+    },
+    {
+      "date": "2026-12-05",
+      "sessions": 0
+    },
+    {
+      "date": "2026-12-06",
+      "sessions": 0
+    },
+    {
+      "date": "2026-12-07",
+      "sessions": 2
+    },
+    {
+      "date": "2026-12-08",
+      "sessions": 3
+    },
+    {
+      "date": "2026-12-09",
+      "sessions": 6
+    }
+  ],
+  "changes": [
+    {
+      "time": "2026-12-09T12:18:20+09:00",
+      "groups": [
+        "claude.json",
+        "hooks",
+        "plugins",
+        "settings",
+        "skills",
+        "기타 설정",
+        "세션 기록",
+        "자동 메모리",
+        "프로젝트 데이터",
+        "프로젝트 지침",
+        "프롬프트 기록"
+      ]
+    }
+  ]
 }
