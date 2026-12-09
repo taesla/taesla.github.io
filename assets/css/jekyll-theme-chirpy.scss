@@ -1,0 +1,537 @@
+---
+---
+
+@use 'abstracts/variables' with (
+  $theme: '{{ site.theme_mode }}'
+);
+
+/* prettier-ignore */
+@use 'main
+{%- if jekyll.environment == 'production' -%}
+  .bundle
+{%- endif -%}
+';
+
+/* ─────────────────────────────────────────────────────────────────────────
+   '하루 10분 자율주행' 디자인 (Minimal Mistakes 기반, MIT) — Chirpy 기능은 그대로
+   · 상단 마스트헤드(사이트 이름 + 메뉴 + 검색), 왼쪽 작성자·분류, 회색 푸터
+   · 검색, 사이드바, 목차, 댓글, PWA 등은 Chirpy 원래 동작 사용
+   ───────────────────────────────────────────────────────────────────────── */
+
+:root {
+  --mm-text: #3d4144;
+  --mm-muted: #646769;
+  --mm-rule: #e7e8e9;
+  --mm-surface: #f2f3f3;
+  --mm-link: #146d83;
+  --mm-wrap: 1280px;
+  --mm-head: 64px;
+  --mm-side: clamp(195px, 21vw, 284px);
+  --mm-gutter: max(0px, calc((100vw - var(--mm-wrap)) / 2));
+  --mm-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans KR', system-ui, sans-serif;
+}
+
+/* Chirpy가 :root[data-bs-theme='light']로 색을 정하므로 같은 우선순위로 뒤에서 덮어씀 */
+:root[data-bs-theme='light'],
+:root:not([data-bs-theme]) {
+  --main-bg: #fff;
+  --main-border-color: var(--mm-rule);
+  --text-color: var(--mm-text);
+  --text-muted-color: var(--mm-muted);
+  --heading-color: var(--mm-text);
+  --label-color: var(--mm-muted);
+  --link-color: var(--mm-link);
+  --link-underline-color: transparent;
+  --blockquote-border-color: var(--mm-rule);
+  --blockquote-text-color: var(--mm-muted);
+  --sidebar-bg: transparent;
+  --sidebar-border-color: transparent;
+  --sidebar-muted-color: var(--mm-text);
+  --sidebar-active-color: var(--mm-text);
+  --sidebar-hover-bg: transparent;
+  --site-title-color: var(--mm-text);
+  --site-subtitle-color: var(--mm-muted);
+  --topbar-bg: #fff;
+  --topbar-text-color: var(--mm-text);
+  --search-border-color: #b9c0c2;
+  --search-icon-color: var(--mm-muted);
+  --card-bg: #fff;
+  --card-hover-bg: transparent;
+  --card-shadow: none;
+  --btn-border-color: var(--mm-rule);
+  --tag-border: var(--mm-rule);
+  --tag-hover: var(--mm-surface);
+  --toc-highlight: var(--mm-link);
+  --post-list-text-color: var(--mm-text);
+  --btn-paginator-hover-color: var(--mm-surface);
+  --categories-border: var(--mm-rule);
+  --categories-hover-bg: var(--mm-surface);
+  --timeline-color: var(--mm-rule);
+}
+
+/* ── 글꼴·본문 ── */
+html {
+  scroll-padding-top: 1rem;
+}
+
+body {
+  font-family: var(--mm-font);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--mm-text);
+  background: #fff;
+}
+
+h1, h2, h3, h4, h5, h6,
+.card-title,
+#toc-bar .label,
+#toc-solo-trigger .label {
+  font-family: var(--mm-font);
+  color: var(--mm-text);
+}
+
+a {
+  text-underline-offset: 0.16em;
+}
+
+.content a:not(.img-link):not(.mm-plain) {
+  border-bottom: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.content a:not(.img-link):hover {
+  border-bottom: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--mm-link);
+  outline-offset: 3px;
+}
+
+/* ── 마스트헤드 (상단 바) ── */
+#topbar-wrapper {
+  background: #fff;
+  border-bottom: 1px solid var(--mm-surface);
+}
+
+#topbar {
+  gap: 1.45rem;
+}
+
+.mm-site-title {
+  margin-right: auto;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--mm-text) !important;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.mm-menu {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1.45rem;
+  align-items: center;
+}
+
+.mm-menu-link {
+  color: var(--mm-text) !important;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.mm-site-title:hover,
+.mm-menu-link:hover,
+.mm-menu-link[aria-current='page'] {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+#search {
+  border-radius: 3px;
+  border: 1px solid #b9c0c2;
+  height: 2.1rem;
+  max-width: 220px;
+  margin-right: 0 !important;
+  background: #fff;
+}
+
+#search-input {
+  font-size: 0.9rem;
+  color: var(--mm-text);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+/* ── 왼쪽 작성자·분류 ── */
+#sidebar.mm-sidebar {
+  font-size: 0.83rem;
+  line-height: 1.5;
+  align-items: flex-start !important;
+  padding: 1rem 1rem 2rem 0;
+  color: var(--mm-text);
+
+  a {
+    color: var(--mm-text);
+    text-decoration: none;
+    opacity: 1;
+  }
+
+  a:hover,
+  a.active,
+  li.active > a {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .mm-author-name {
+    display: inline-block;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .mm-author p {
+    margin: 0.55rem 0 0.7rem;
+    color: var(--mm-text);
+  }
+
+  .mm-author-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.3rem;
+
+    i {
+      width: 1.1em;
+      margin-right: 0.35rem;
+      color: var(--mm-muted);
+    }
+  }
+
+  .mm-category-menu,
+  .mm-mobile-tabs {
+    margin-top: 1.4rem;
+    width: 100%;
+
+    ul {
+      list-style: none;
+      margin: 0.45rem 0 0;
+      padding-left: 0.75rem;
+    }
+
+    li + li {
+      margin-top: 0.35rem;
+    }
+  }
+
+  .category-root {
+    font-weight: 700;
+  }
+
+  .mm-mobile-tabs {
+    display: none;
+
+    ul {
+      padding-left: 0;
+    }
+  }
+
+  .sidebar-bottom {
+    margin-top: auto;
+  }
+}
+
+/* ── 글 목록 (홈) ── */
+#post-list {
+  .card-wrapper {
+    --bs-card-border-width: 0;
+
+    background: transparent;
+    box-shadow: none;
+    margin: 0 0 1.25rem !important;
+  }
+
+  .post-preview {
+    background: transparent !important;
+
+    > .col-md-5 {
+      display: none;
+    }
+
+    > [class*='col-md-'] {
+      flex: 0 0 100%;
+      max-width: 100%;
+    }
+  }
+
+  .card-body {
+    padding: 0 !important;
+  }
+
+  .card-title {
+    order: 0;
+    font-size: 1.18rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 0 0 0.2rem !important;
+    color: var(--mm-link);
+  }
+
+  .post-preview:hover .card-title {
+    text-decoration: underline;
+    text-underline-offset: 0.16em;
+  }
+
+  .post-meta {
+    order: 1;
+    flex-grow: 0 !important;
+    color: var(--mm-muted);
+    font-size: 0.82rem;
+
+    i {
+      display: none;
+    }
+
+    .categories::before {
+      content: '· ';
+    }
+  }
+
+  .card-text {
+    order: 2;
+    margin: 0.2rem 0 0 !important;
+    color: var(--mm-text);
+
+    p {
+      margin: 0;
+    }
+  }
+}
+
+.pagination {
+  gap: 0.4rem;
+
+  .page-item .page-link {
+    border: 1px solid var(--mm-rule) !important;
+    border-radius: 0 !important;
+    color: var(--mm-text);
+    background: #fff;
+  }
+
+  .page-item.active .page-link {
+    background: var(--mm-surface);
+    color: var(--mm-text);
+  }
+}
+
+/* ── 글 본문 ── */
+article header h1,
+main > h1,
+.dynamic-title {
+  font-size: clamp(1.5rem, 2.6vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.post-meta {
+  color: var(--mm-muted);
+}
+
+.content {
+  h2 {
+    font-size: 1.25rem;
+    margin: 1.75rem 0 0.7rem;
+    padding-bottom: 0.38rem;
+    border-bottom: 1px solid var(--mm-rule);
+  }
+
+  h3 {
+    font-size: 1.1rem;
+  }
+}
+
+.post-tag,
+.post-tail-wrapper .post-tag {
+  border: 1px solid var(--mm-rule) !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  padding: 0.15rem 0.46rem !important;
+  color: var(--mm-text) !important;
+  font-size: 0.82rem;
+
+  &:hover {
+    border-color: currentColor !important;
+    background: transparent !important;
+  }
+}
+
+.post-navigation .btn {
+  border: 1px solid var(--mm-rule) !important;
+  border-radius: 0 !important;
+  color: var(--mm-text);
+}
+
+#related-posts .card {
+  border: 1px solid var(--mm-rule);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+blockquote {
+  border-left-color: var(--mm-rule);
+}
+
+/* ── 오른쪽 패널 (최근 글 · 인기 태그 · 목차) ── */
+#panel-wrapper {
+  font-size: 0.85rem;
+
+  .panel-heading {
+    font-family: var(--mm-font);
+    font-weight: 700;
+    color: var(--mm-text);
+  }
+}
+
+/* ── 푸터 ── */
+footer.mm-footer {
+  height: auto;
+  display: block;
+  margin-top: 3rem;
+  padding: 1.6rem 0;
+  border-top: 1px solid #dedfe0;
+  background: var(--mm-surface);
+  box-shadow: 0 0 0 100vmax var(--mm-surface);
+  clip-path: inset(0 -100vmax);
+  color: var(--mm-muted);
+  font-size: 0.82rem;
+
+  .mm-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.75rem;
+
+    a {
+      color: var(--mm-text);
+      font-weight: 650;
+      text-decoration: none;
+    }
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  p {
+    text-align: left;
+    margin: 0.6rem 0 0;
+  }
+}
+
+/* ── 넓은 화면: 1280px 안에 마스트헤드 + 왼쪽 사이드바 + 본문 ── */
+@media (min-width: 850px) {
+  html {
+    scroll-padding-top: calc(var(--mm-head) + 1rem);
+  }
+
+  #topbar-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1030;
+    height: var(--mm-head);
+  }
+
+  #topbar {
+    max-width: var(--mm-wrap);
+    margin: 0 auto;
+    padding: 0 1rem !important;
+    justify-content: flex-start !important;
+  }
+
+  #topbar #topbar-title,
+  #topbar #sidebar-trigger,
+  #topbar #search-trigger,
+  #topbar #search-cancel {
+    display: none !important;
+  }
+
+  #sidebar.mm-sidebar {
+    top: var(--mm-head);
+    left: calc(var(--mm-gutter) + 1rem);
+    width: var(--mm-side);
+    height: calc(100% - var(--mm-head));
+    transform: none;
+  }
+
+  #main-wrapper {
+    margin-left: calc(var(--mm-gutter) + var(--mm-side) + 2rem);
+    margin-right: var(--mm-gutter);
+    padding-top: var(--mm-head);
+
+    > .container {
+      max-width: none;
+      padding-left: 0 !important;
+      padding-right: 1rem !important;
+    }
+  }
+
+  #panel-wrapper .access,
+  #toc-wrapper,
+  #toc-wrapper::before,
+  #panel-wrapper > ::before {
+    top: var(--mm-head) !important;
+  }
+
+  #toc-wrapper {
+    max-height: calc(100vh - var(--mm-head));
+  }
+
+  #toc-bar {
+    top: var(--mm-head);
+  }
+
+  #back-to-top {
+    right: calc(var(--mm-gutter) + 2rem);
+  }
+}
+
+/* 메뉴가 많아 좁은 노트북 화면에서 넘치지 않게 */
+@media (min-width: 850px) and (max-width: 1099px) {
+  #topbar {
+    gap: 0.9rem;
+  }
+
+  .mm-menu {
+    gap: 0.9rem;
+    font-size: 0.9rem;
+  }
+
+  #search {
+    max-width: 150px;
+  }
+}
+
+/* ── 작은 화면: Chirpy 모바일 동작(햄버거 메뉴·검색 버튼) 그대로, 모양만 밝게 ── */
+@media (max-width: 849px) {
+  .mm-site-title,
+  .mm-menu {
+    display: none !important;
+  }
+
+  #sidebar.mm-sidebar {
+    background: #fff;
+    border-right: 1px solid var(--mm-rule);
+    padding: 1.25rem 1rem 2rem 1.25rem;
+
+    .mm-mobile-tabs {
+      display: block;
+    }
+  }
+
+  footer.mm-footer {
+    padding: 1.6rem 1rem;
+  }
+}

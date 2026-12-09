@@ -1,60 +1,12 @@
-<!-- The Top Bar -->
+<!-- The Top Bar: '하루 10분 자율주행' 스타일 마스트헤드 (Chirpy 검색·사이드바 기능용 id는 그대로 유지) -->
 
 <header id="topbar-wrapper" class="flex-shrink-0" aria-label="Top Bar">
-  <div
-    id="topbar"
-    class="d-flex align-items-center justify-content-between px-lg-3 h-100"
-  >
-    <nav id="breadcrumb" aria-label="Breadcrumb">
-      {% assign paths = page.url | split: '/' %}
-
-      {% if paths.size == 0 or page.layout == 'home' %}
-        <!-- index page -->
-        <span>{{ site.data.locales[include.lang].tabs.home | capitalize }}</span>
-
-      {% else %}
-        {% for item in paths %}
-          {% if forloop.first %}
-            <span>
-              <a href="{{ '/' | relative_url }}">
-                {{- site.data.locales[include.lang].tabs.home | capitalize -}}
-              </a>
-            </span>
-
-          {% elsif forloop.last %}
-            {% if page.layout == 'post' %}
-              <!-- Post: Show category path -->
-              {% if page.categories.size > 0 %}
-                {% for category in page.categories %}
-                  <span>
-                    <a href="{{ site.baseurl }}/categories/{{ category | slugify | url_encode }}/">
-                      {{- category -}}
-                    </a>
-                  </span>
-                {% endfor %}
-              {% endif %}
-              <span>{{ page.title }}</span>
-            {% elsif page.collection == 'tabs' %}
-              <span>{{ site.data.locales[include.lang].tabs[item] | default: page.title }}</span>
-            {% else %}
-              <span>{{ page.title }}</span>
-            {% endif %}
-
-          {% elsif page.layout == 'category' or page.layout == 'tag' %}
-            <span>
-              <a href="{{ item | append: '/' | relative_url }}">
-                {{- site.data.locales[include.lang].tabs[item] | default: page.title -}}
-              </a>
-            </span>
-          {% endif %}
-        {% endfor %}
-      {% endif %}
-    </nav>
-    <!-- endof #breadcrumb -->
-
+  <div id="topbar" class="d-flex align-items-center justify-content-between h-100">
     <button type="button" id="sidebar-trigger" class="btn btn-link" aria-label="Sidebar">
       <i class="fas fa-bars fa-fw"></i>
     </button>
+
+    <a class="mm-site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
 
     <div id="topbar-title">
       {% if page.layout == 'home' %}
@@ -67,13 +19,30 @@
       {% endif %}
     </div>
 
+    <nav class="mm-menu" aria-label="주 메뉴">
+      {% for tab in site.tabs %}
+        {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
+        <a
+          class="mm-menu-link"
+          href="{{ tab.url | relative_url }}"
+          {% if tab.url == page.url %}
+            aria-current="page"
+          {% endif %}
+        >
+          {{- site.data.locales[include.lang].tabs.[tab_name] | default: tab.title -}}
+        </a>
+      {% endfor %}
+    </nav>
+
     <button type="button" id="search-trigger" class="btn btn-link" aria-label="Search">
       <i class="fas fa-search fa-fw"></i>
     </button>
 
-    <search id="search-wrapper" class="align-items-center ms-4" role="search">
+    <!-- Chirpy 7.6 검색 스크립트는 id="search"를 찾음 (예전 search-wrapper면 모바일 검색이 안 열림) -->
+    <search id="search" class="align-items-center" role="search">
       <i class="fas fa-search fa-fw"></i>
       <input
+        class="form-control"
         id="search-input"
         type="search"
         aria-label="search"
@@ -82,7 +51,7 @@
       >
     </search>
 
-    <button type="button" id="search-cancel" class="btn btn-link" aria-label="Cancel">
+    <button type="button" id="search-cancel" class="btn btn-link text-decoration-none" aria-label="Cancel">
       {{ site.data.locales[include.lang].search.cancel }}
     </button>
   </div>
