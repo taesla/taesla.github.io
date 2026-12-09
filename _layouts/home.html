@@ -5,6 +5,9 @@ layout: default
 
 {% include lang.html %}
 
+<!-- 화면에는 안 보이는 페이지 제목 (글 제목은 h2, 페이지 제목 h1은 하나만) -->
+<h1 class="visually-hidden">{{ site.title }} 최근 글</h1>
+
 {% assign all_pinned = site.posts | where: 'pin', 'true' %}
 {% assign all_normal = site.posts | where_exp: 'item', 'item.pin != true and item.hidden != true' %}
 

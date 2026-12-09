@@ -881,9 +881,13 @@ footer.mm-footer {
     font-size: 1.15rem;
     font-weight: 700;
     line-height: 1.35;
-    margin-bottom: 0.3rem;
+    margin: 0 0 0.3rem;
+    padding-bottom: 0;
+    border-bottom: 0;
 
     a {
+      font-size: inherit;
+      font-weight: inherit;
       color: var(--mm-link);
       text-decoration: none;
 
