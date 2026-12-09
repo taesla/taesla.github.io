@@ -27,6 +27,7 @@ jobs:
           title: "업무일지 · ${d}"
           date: ${d} 21:00:00 +0900
           categories: [Worklog]
+          hidden: true
           tags: [worklog]
           description: "미리보기용 샘플 업무일지 ${d}"
           work_hours: {early: 0, morning: 2.8, afternoon: 4.5, overtime: 1.2, total: 8.5, start: "09:05", end: "19:10"}

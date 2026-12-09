@@ -108,6 +108,7 @@
         {% if cur_top == g.name %}{% assign g_open = true %}{% endif %}
         {% if page.layout == 'category' and page.title == g.name %}{% assign g_open = true %}{% endif %}
         {% if page.layout == 'home' and g.name != 'Worklog' %}{% assign g_open = true %}{% endif %}
+        {% if page.url == '/worklog/' and g.name == 'Worklog' %}{% assign g_open = true %}{% endif %}
         <li>
           <details{% if g_open %} open{% endif %}>
             <summary>
