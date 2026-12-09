@@ -71,7 +71,7 @@
     [
       ['스킬', ls.skills], ['서브에이전트', ls.agents], ['슬래시 명령', ls.commands],
       ['훅 이벤트', ls.hook_events], ['MCP 서버', ls.mcp_servers], ['프로젝트 지침', ls.projects],
-      ['세션 (최근 7일)', ls.sessions_recent7], ['claude.ai 메모리', cs.memory_files], ['예약 작업', cs.schedules]
+      ['세션 (최근 7일)', ls.sessions_recent7], ['Claude Code 메모리', ls.memory_files], ['claude.ai 메모리', cs.memory_files], ['예약 작업', cs.schedules]
     ].forEach(function (t) {
       var d = el('div', 'hx-tile');
       d.appendChild(el('div', 'v', t[1] == null ? '–' : String(t[1])));
