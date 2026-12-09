@@ -737,6 +737,25 @@ footer.mm-footer {
         padding: 0.4rem 0;
       }
     }
+
+    /* 저작권·크레딧 줄의 링크도 손가락으로 누르기 쉽게 */
+    p {
+      line-height: 2.2;
+    }
+
+    p a {
+      padding: 0.45rem 0;
+    }
+  }
+
+  /* 글 하단 공유 아이콘: 터치 영역 32px 확보 */
+  .share-wrapper .share-icons > a,
+  .share-wrapper .share-icons > button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    min-height: 32px;
   }
 
   /* 긴 글 제목이 상단 바에서 두 줄로 넘치지 않게 */
