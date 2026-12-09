@@ -122,6 +122,13 @@ main .content a:not(.img-link):hover {
   border-bottom: 0;
 }
 
+/* 한 문단에 이미지(배지)가 여러 개면 테마의 가운데 정렬을 끈다.
+   (켜 두면 배지마다 본문 폭 절반만큼 밀려서 모바일에서 가로로 넘침) */
+main .content p:has(> a.popup ~ a.popup) > a.popup:not(.normal):not(.left):not(.right) {
+  left: 0;
+  transform: none;
+}
+
 :focus-visible {
   outline: 2px solid var(--mm-link);
   outline-offset: 3px;
