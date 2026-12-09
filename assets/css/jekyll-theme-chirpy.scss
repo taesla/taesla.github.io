@@ -241,6 +241,123 @@ a {
   .sidebar-bottom {
     margin-top: auto;
   }
+
+  /* 이메일 주소 표시 */
+  .mm-author-links a {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+  }
+
+  .mm-link-detail {
+    margin-left: 0.4rem;
+    color: var(--mm-muted);
+    font-size: 0.78rem;
+    word-break: break-all;
+  }
+
+  /* 업무일지 · 하네스 바로가기 */
+  .mm-quick {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    width: 100%;
+    margin-top: 1.1rem;
+    padding: 0.6rem 0.7rem;
+    border: 1px solid var(--mm-rule);
+    border-radius: 4px;
+    background: var(--mm-surface);
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 600;
+    }
+
+    i {
+      width: 1.1em;
+      color: var(--mm-link);
+    }
+
+    a[aria-current='page'] {
+      text-decoration: underline;
+    }
+  }
+
+  .mm-count {
+    margin-left: 0.3rem;
+    color: var(--mm-muted);
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
+
+  /* 글 분류 트리 */
+  ul.mm-tree {
+    padding-left: 0;
+    margin-top: 0.5rem;
+
+    ul {
+      margin: 0.2rem 0 0.25rem 0.45rem;
+      padding-left: 0.6rem;
+      border-left: 1px solid var(--mm-rule);
+    }
+
+    li + li {
+      margin-top: 0.2rem;
+    }
+
+    summary {
+      display: flex;
+      align-items: baseline;
+      padding: 0.05rem 0;
+      list-style: none;
+      cursor: pointer;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::before {
+      content: '▸';
+      display: inline-block;
+      flex: 0 0 1rem;
+      color: var(--mm-muted);
+      font-size: 0.7rem;
+      transition: transform 0.15s ease;
+      transform-origin: 35% 55%;
+    }
+
+    details[open] > summary::before {
+      transform: rotate(90deg);
+    }
+
+    summary > a {
+      font-weight: 600;
+    }
+
+    details details summary > a,
+    .mm-label {
+      font-weight: 400;
+      color: var(--mm-text);
+    }
+
+    .mm-post a {
+      display: block;
+      max-width: 100%;
+      padding-left: 0.2rem;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      color: var(--mm-muted);
+    }
+
+    .mm-post a[aria-current='page'] {
+      color: var(--mm-link);
+      font-weight: 600;
+    }
+  }
 }
 
 /* ── 글 목록 (홈) ── */
