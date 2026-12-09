@@ -8,6 +8,8 @@
     <nav class="mm-author-links" aria-label="작성자 링크">
       {% for entry in site.data.contact %}
         {%- assign url = null -%}
+        {%- assign detail = nil -%}
+        {%- assign force_blank = false -%}
         {%- assign label = entry.type | capitalize -%}
 
         {% case entry.type %}
@@ -21,9 +23,11 @@
             {%- unless site.social.email -%}
               {%- continue -%}
             {%- endunless -%}
-            {%- assign email = site.social.email | split: '@' -%}
-            {%- capture url -%}javascript:location.href = 'mailto:' + ['{{ email[0] }}','{{ email[1] }}'].join('@'){%- endcapture -%}
+            {%- comment -%} 누르면 Gmail 새 메일 쓰기 창이 열리고 받는 사람이 채워짐 {%- endcomment -%}
+            {%- capture url -%}https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to={{ site.social.email }}{%- endcapture -%}
             {%- assign label = 'Email' -%}
+            {%- assign detail = site.social.email -%}
+            {%- assign force_blank = true -%}
           {% when 'rss' %}
             {% assign url = '/feed.xml' | relative_url %}
             {%- assign label = 'RSS' -%}
@@ -38,10 +42,10 @@
             href="{{ url }}"
             aria-label="{{ entry.type }}"
             {% assign link_types = '' %}
-            {% unless entry.noblank %}
+            {% if force_blank or entry.noblank != true %}
               target="_blank"
               {% assign link_types = 'noopener noreferrer' %}
-            {% endunless %}
+            {% endif %}
             {% if entry.type == 'mastodon' %}
               {% assign link_types = link_types | append: ' me' | strip %}
             {% endif %}
@@ -51,6 +55,7 @@
           >
             <i class="{{ entry.icon }} fa-fw"></i>
             {{- label -}}
+            {%- if detail %}<span class="mm-link-detail">{{ detail }}</span>{% endif -%}
           </a>
         {% endif %}
       {% endfor %}
@@ -74,24 +79,92 @@
     </ul>
   </nav>
 
+  <!-- 자동 기록 바로가기 (위쪽 메뉴에도 있음) -->
+  {% assign worklog_posts = site.categories.Worklog %}
+  <nav class="mm-quick" aria-label="자동 기록">
+    <a href="{{ '/worklog/' | relative_url }}"{% if page.url == '/worklog/' %} aria-current="page"{% endif %}>
+      <i class="fas fa-clipboard-list fa-fw"></i>업무일지
+      <span class="mm-count">{{ worklog_posts | size }}</span>
+    </a>
+    <a href="{{ '/harness/' | relative_url }}"{% if page.url == '/harness/' %} aria-current="page"{% endif %}>
+      <i class="fas fa-sitemap fa-fw"></i>Claude 하네스
+    </a>
+  </nav>
+
+  <!-- 글 분류 트리: 상위 카테고리 → 하위 카테고리 → 글 (업무일지는 월별) -->
   <nav class="mm-category-menu" aria-label="글 분류">
     <a class="category-root{% if page.layout == 'home' %} active{% endif %}" href="{{ '/' | relative_url }}">
       전체 게시글 ({{ site.posts | size }})
     </a>
-    <ul>
-      {% assign sorted_categories = site.categories | sort %}
-      {% for category in sorted_categories %}
-        {% assign category_name = category | first %}
-        {% assign category_url = category_name | slugify | url_encode %}
+
+    {% assign cur_top = page.categories | first %}
+    {% assign cur_sub = page.categories[1] %}
+    {% assign top_groups = site.posts | group_by_exp: 'p', 'p.categories | first' | sort: 'name', 'last' %}
+    <ul class="mm-tree">
+      {% for g in top_groups %}
+        {% if g.name == nil or g.name == '' %}{% continue %}{% endif %}
+        {% assign g_url = g.name | slugify | url_encode %}
+        {% assign g_open = false %}
+        {% if cur_top == g.name %}{% assign g_open = true %}{% endif %}
+        {% if page.layout == 'category' and page.title == g.name %}{% assign g_open = true %}{% endif %}
+        {% if page.layout == 'home' and g.name != 'Worklog' %}{% assign g_open = true %}{% endif %}
+        {% if page.url == '/worklog/' and g.name == 'Worklog' %}{% assign g_open = true %}{% endif %}
         <li>
-          <a
-            href="{{ '/categories/' | append: category_url | append: '/' | relative_url }}"
-            {% if page.title == category_name %}
-              class="active" aria-current="page"
-            {% endif %}
-          >
-            {{- category_name }} ({{ category | last | size }})
-          </a>
+          <details{% if g_open %} open{% endif %}>
+            <summary>
+              <a href="{{ '/categories/' | append: g_url | append: '/' | relative_url }}">{{ g.name }}</a>
+              <span class="mm-count">{{ g.size }}</span>
+            </summary>
+            <ul>
+              {% if g.name == 'Worklog' %}
+                {% assign subs = g.items | group_by_exp: 'p', "p.date | date: '%Y년 %-m월'" %}
+              {% else %}
+                {% assign subs = g.items | group_by_exp: 'p', 'p.categories[1]' | sort: 'name', 'last' %}
+              {% endif %}
+              {% for s in subs %}
+                {% if s.name == nil or s.name == '' %}
+                  {% for p in s.items %}
+                    <li class="mm-post">
+                      <a href="{{ p.url | relative_url }}" title="{{ p.title | escape }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.title }}</a>
+                    </li>
+                  {% endfor %}
+                {% else %}
+                  {% assign s_open = false %}
+                  {% if g.name == 'Worklog' %}
+                    {% assign cur_month = page.date | date: '%Y년 %-m월' %}
+                    {% if cur_top == 'Worklog' and cur_month == s.name %}{% assign s_open = true %}{% endif %}
+                    {% if forloop.first and page.url == '/worklog/' %}{% assign s_open = true %}{% endif %}
+                  {% else %}
+                    {% if cur_top == g.name and cur_sub == s.name %}{% assign s_open = true %}{% endif %}
+                    {% if page.layout == 'category' and page.title == s.name %}{% assign s_open = true %}{% endif %}
+                  {% endif %}
+                  <li>
+                    <details{% if s_open %} open{% endif %}>
+                      <summary>
+                        {% if g.name == 'Worklog' %}
+                          <span class="mm-label">{{ s.name }}</span>
+                        {% else %}
+                          {% assign s_url = s.name | slugify | url_encode %}
+                          <a href="{{ '/categories/' | append: s_url | append: '/' | relative_url }}">{{ s.name }}</a>
+                        {% endif %}
+                        <span class="mm-count">{{ s.size }}</span>
+                      </summary>
+                      <ul>
+                        {% for p in s.items %}
+                          <li class="mm-post">
+                            <a href="{{ p.url | relative_url }}" title="{{ p.title | escape }}"{% if p.url == page.url %} aria-current="page"{% endif %}>
+                              {%- if g.name == 'Worklog' -%}{{ p.date | date: '%m/%d' }} · {% endif -%}
+                              {{- p.description | default: p.title -}}
+                            </a>
+                          </li>
+                        {% endfor %}
+                      </ul>
+                    </details>
+                  </li>
+                {% endif %}
+              {% endfor %}
+            </ul>
+          </details>
         </li>
       {% endfor %}
     </ul>
