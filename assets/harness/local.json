@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-09T12:18:21+09:00",
+  "generated_at": "2026-12-09T13:15:52+09:00",
   "source": "claude-sync",
   "tree": {
     "name": "로컬 PC · Claude Code",
@@ -68,10 +68,46 @@
       {
         "name": "스킬 (skills/)",
         "kind": "skill",
-        "note": "19개",
+        "note": "15개",
         "children": [
           {
-            "name": ".trash/1796605425794-256525-b20f98e5d3826a14100996e5544d34d6-7Ax0vw/artifact-emulator",
+            "name": "annotated-pdf (synced)",
+            "kind": "skill"
+          },
+          {
+            "name": "built-in-browser (synced)",
+            "kind": "skill"
+          },
+          {
+            "name": "chrome-browser (synced)",
+            "kind": "skill"
+          },
+          {
+            "name": "computer-use (synced)",
+            "kind": "skill"
+          },
+          {
+            "name": "deep-research (synced)",
+            "kind": "skill"
+          },
+          {
+            "name": "docs (synced)",
+            "kind": "skill"
+          },
+          {
+            "name": "docx (synced)",
+            "kind": "skill"
+          },
+          {
+            "name": "google-workspace (synced)",
+            "kind": "skill"
+          },
+          {
+            "name": "import-memory (synced)",
+            "kind": "skill"
+          },
+          {
+            "name": "morning (synced)",
             "kind": "skill"
           },
           {
@@ -79,71 +115,19 @@
             "kind": "skill"
           },
           {
-            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/.staging/256525/.replaced-256525-hqn97ju864r",
+            "name": "pdf (synced)",
             "kind": "skill"
           },
           {
-            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/.staging/256525/.replaced-256525-hx3rgt0lhg9",
+            "name": "pptx (synced)",
             "kind": "skill"
           },
           {
-            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/.staging/256525/.replaced-256525-yrhypur4j3h",
+            "name": "skill-creator (synced)",
             "kind": "skill"
           },
           {
-            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/annotated-pdf",
-            "kind": "skill"
-          },
-          {
-            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/built-in-browser",
-            "kind": "skill"
-          },
-          {
-            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/chrome-browser",
-            "kind": "skill"
-          },
-          {
-            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/computer-use",
-            "kind": "skill"
-          },
-          {
-            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/deep-research",
-            "kind": "skill"
-          },
-          {
-            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/docs",
-            "kind": "skill"
-          },
-          {
-            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/docx",
-            "kind": "skill"
-          },
-          {
-            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/google-workspace",
-            "kind": "skill"
-          },
-          {
-            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/import-memory",
-            "kind": "skill"
-          },
-          {
-            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/morning",
-            "kind": "skill"
-          },
-          {
-            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/pdf",
-            "kind": "skill"
-          },
-          {
-            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/pptx",
-            "kind": "skill"
-          },
-          {
-            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/skill-creator",
-            "kind": "skill"
-          },
-          {
-            "name": "synced/fa033e38-ed88-4b95-8736-d8f8b4bd97b6_4b493141-6f79-4273-826f-91b0b23912c6/xlsx",
+            "name": "xlsx (synced)",
             "kind": "skill"
           }
         ]
@@ -188,6 +172,11 @@
             ]
           }
         ]
+      },
+      {
+        "name": "Claude Code 메모리 (memory/)",
+        "kind": "memory",
+        "note": "파일 381개 · 대화하면서 자동으로 쌓임"
       },
       {
         "name": "자동 메모리 (projects/*/memory)",
@@ -574,7 +563,7 @@
       {
         "name": "세션 기록",
         "kind": "session",
-        "note": "보관 53개 · 최근 7일 24개 · 압축 779.9MB"
+        "note": "보관 53개 · 최근 7일 24개 · 압축 515.9MB"
       },
       {
         "name": "기록",
@@ -590,9 +579,10 @@
     ]
   },
   "stats": {
-    "skills": 19,
+    "skills": 15,
     "agents": 0,
     "commands": 0,
+    "memory_files": 381,
     "hook_events": 1,
     "projects": 29,
     "sessions_archived": 53,
@@ -658,6 +648,88 @@
     }
   ],
   "changes": [
+    {
+      "time": "2026-12-09T13:15:52+09:00",
+      "groups": [
+        "프로젝트 데이터"
+      ]
+    },
+    {
+      "time": "2026-12-09T13:10:09+09:00",
+      "groups": [
+        "프로젝트 데이터"
+      ]
+    },
+    {
+      "time": "2026-12-09T13:02:30+09:00",
+      "groups": [
+        "Claude Code 메모리"
+      ]
+    },
+    {
+      "time": "2026-12-09T12:58:53+09:00",
+      "groups": [
+        "Claude Code 메모리",
+        "plugins",
+        "기타 설정"
+      ]
+    },
+    {
+      "time": "2026-12-09T12:56:10+09:00",
+      "groups": [
+        "Claude Code 메모리",
+        "plugins",
+        "skills",
+        "기타 설정",
+        "세션 기록",
+        "프로젝트 데이터"
+      ]
+    },
+    {
+      "time": "2026-12-09T12:45:35+09:00",
+      "groups": [
+        "기타 설정",
+        "세션 기록"
+      ]
+    },
+    {
+      "time": "2026-12-09T12:39:55+09:00",
+      "groups": [
+        "기타 설정"
+      ]
+    },
+    {
+      "time": "2026-12-09T12:36:21+09:00",
+      "groups": [
+        "기타 설정"
+      ]
+    },
+    {
+      "time": "2026-12-09T12:32:58+09:00",
+      "groups": [
+        "기타 설정"
+      ]
+    },
+    {
+      "time": "2026-12-09T12:29:21+09:00",
+      "groups": [
+        "기타 설정"
+      ]
+    },
+    {
+      "time": "2026-12-09T12:25:43+09:00",
+      "groups": [
+        "기타 설정"
+      ]
+    },
+    {
+      "time": "2026-12-09T12:21:41+09:00",
+      "groups": [
+        "기타 설정",
+        "세션 기록",
+        "프로젝트 데이터"
+      ]
+    },
     {
       "time": "2026-12-09T12:18:20+09:00",
       "groups": [
