@@ -148,7 +148,7 @@ a {
   text-underline-offset: 0.2em;
 }
 
-#search-wrapper {
+#search {
   border-radius: 3px;
   border: 1px solid #b9c0c2;
   height: 2.1rem;
@@ -160,6 +160,9 @@ a {
 #search-input {
   font-size: 0.9rem;
   color: var(--mm-text);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
 }
 
 /* ── 왼쪽 작성자·분류 ── */
@@ -506,7 +509,7 @@ footer.mm-footer {
     font-size: 0.9rem;
   }
 
-  #search-wrapper {
+  #search {
     max-width: 150px;
   }
 }
