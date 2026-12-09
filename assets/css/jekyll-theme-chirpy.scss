@@ -776,3 +776,138 @@ footer.mm-footer {
     }
   }
 }
+
+/* ───────────── QA 다듬기 (2026-12-09) ───────────── */
+
+/* 하위 페이지에서도 속한 메뉴에 밑줄 (카테고리별 · 태그별 페이지, 업무일지 글) */
+.mm-menu-link[aria-current='true'] {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* 글 설명 줄이 테마 기본 Lato로 나오던 것 → Pretendard */
+#main-wrapper header .post-desc {
+  font-family: var(--mm-font);
+  font-weight: 400;
+  color: var(--mm-muted);
+}
+
+/* 목록형 링크(카테고리 카드, 카테고리·태그별 글 목록, 업무일지 기록 트리)는
+   밑줄 없이, 올렸을 때만 밑줄. 문단 안 링크는 그대로 밑줄 */
+#main-wrapper .card.categories a,
+#main-wrapper #page-category .content a,
+#main-wrapper #page-tag .content a,
+#main-wrapper #worklog-app a {
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/* 포트폴리오 타임라인 (이 페이지 안으로만 한정) */
+#main-wrapper .mm-portfolio {
+  .mm-year {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 2rem 0 0.5rem;
+    padding-bottom: 0.38rem;
+    border-bottom: 1px solid var(--mm-rule);
+
+    &::before {
+      content: '';
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 50%;
+      background: var(--mm-link);
+    }
+
+    &:first-child {
+      margin-top: 0.5rem;
+    }
+  }
+
+  .mm-timeline {
+    list-style: none;
+    margin: 0 0 0 0.3rem;
+    padding: 0.25rem 0 0.25rem 1.1rem;
+    border-left: 2px solid var(--mm-rule);
+
+    li {
+      position: relative;
+      display: grid;
+      grid-template-columns: 4.4rem 1fr;
+      gap: 0.75rem;
+      margin: 0;
+      padding: 0.45rem 0;
+
+      &::before {
+        content: '';
+        position: absolute;
+        left: calc(-1.1rem - 5px);
+        top: 1rem;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--mm-link);
+      }
+    }
+
+    time {
+      color: var(--mm-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    a {
+      color: var(--mm-text);
+      font-weight: 600;
+      text-decoration: none;
+
+      &:hover {
+        color: var(--mm-link);
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+/* 검색 결과 제목: 홈 글 목록과 같은 굵기·색 */
+#search-results {
+  h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 0.3rem;
+
+    a {
+      color: var(--mm-link);
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: 0.16em;
+      }
+    }
+  }
+}
+
+/* 모바일 목차 막대: 제목 부분을 눌러도 목차가 열리게 (버튼의 누르는 영역을 막대 전체로) */
+#toc-bar {
+  .toc-trigger {
+    position: static;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+  }
+
+  .label {
+    pointer-events: none;
+  }
+}
