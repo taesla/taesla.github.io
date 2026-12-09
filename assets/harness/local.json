@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "generated_at": null,
+  "status": "pending",
+  "source": "claude-sync",
+  "tree": {
+    "name": "로컬 PC · Claude Code",
+    "kind": "pc",
+    "note": "Ubuntu · 설치 후 자동 갱신",
+    "children": [
+      {
+        "name": "동기화 대기 중",
+        "kind": "misc",
+        "note": "claude-sync를 설치하면 실제 구조로 바뀌어요"
+      }
+    ]
+  },
+  "stats": {},
+  "activity_14d": [],
+  "changes": []
+}
