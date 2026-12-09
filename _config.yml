@@ -150,6 +150,7 @@ pwa:
     # shares the same domain name as the current website.
     deny_paths:
       # - "/example"  # URLs match `<SITE_URL>/example/*` will not be cached by the PWA
+      - "/assets/harness" # 하네스 트리 데이터는 자주 바뀌어서 캐시하지 않음
 
 paginate: 10
 

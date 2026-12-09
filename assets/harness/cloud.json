@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-09T11:54:32+09:00",
+  "source": "claude.ai 예약 작업",
+  "tree": {
+    "name": "claude.ai 계정",
+    "kind": "cloud",
+    "note": "메모리 · 커넥터 · 예약 작업",
+    "children": [
+      {
+        "name": "메모리",
+        "kind": "memory",
+        "note": "파일 18개",
+        "children": [
+          {
+            "name": "프로필",
+            "kind": "memory",
+            "note": "1개"
+          },
+          {
+            "name": "선호 설정",
+            "kind": "memory",
+            "note": "1개"
+          },
+          {
+            "name": "영역 (areas/)",
+            "kind": "memory",
+            "note": "5개"
+          },
+          {
+            "name": "사람 (people/)",
+            "kind": "memory",
+            "note": "3개"
+          },
+          {
+            "name": "주제 (topics/)",
+            "kind": "memory",
+            "note": "5개"
+          },
+          {
+            "name": "프로젝트 메모리",
+            "kind": "memory",
+            "note": "1곳 · 3개"
+          }
+        ]
+      },
+      {
+        "name": "메모리 정책",
+        "kind": "memory",
+        "children": [
+          {
+            "name": "대화가 끝나면 오래 갈 사실만 기록",
+            "kind": "memory"
+          },
+          {
+            "name": "민감 정보는 저장하지 않음",
+            "kind": "memory"
+          },
+          {
+            "name": "요청하면 바로 저장·수정·삭제",
+            "kind": "memory"
+          },
+          {
+            "name": "매일 새벽 비공개 레포로 백업",
+            "kind": "schedule"
+          }
+        ]
+      },
+      {
+        "name": "커넥터",
+        "kind": "connector",
+        "note": "4개",
+        "children": [
+          {
+            "name": "GitHub",
+            "kind": "connector",
+            "note": "레포 27개"
+          },
+          {
+            "name": "Google Calendar",
+            "kind": "connector"
+          },
+          {
+            "name": "Google Drive",
+            "kind": "connector"
+          },
+          {
+            "name": "Slack",
+            "kind": "connector",
+            "note": "연결 대기"
+          }
+        ]
+      },
+      {
+        "name": "예약 작업",
+        "kind": "schedule",
+        "note": "2개",
+        "children": [
+          {
+            "name": "퇴근 보고 초안",
+            "kind": "schedule",
+            "note": "평일 17:53"
+          },
+          {
+            "name": "새벽 마감 · 메모리 백업",
+            "kind": "schedule",
+            "note": "매일 02:49"
+          }
+        ]
+      },
+      {
+        "name": "GitHub 레포",
+        "kind": "repo",
+        "note": "3개",
+        "children": [
+          {
+            "name": "claude-harness",
+            "kind": "repo",
+            "note": "비공개 · 하네스 백업"
+          },
+          {
+            "name": "private-work-log",
+            "kind": "repo",
+            "note": "비공개 · 업무 원본"
+          },
+          {
+            "name": "taesla.github.io",
+            "kind": "repo",
+            "note": "공개 · 블로그"
+          }
+        ]
+      }
+    ]
+  },
+  "stats": {
+    "memory_files": 18,
+    "connectors": 4,
+    "schedules": 2
+  },
+  "changes": [
+    {
+      "time": "2026-12-09T11:54:32+09:00",
+      "groups": [
+        "초기 구성"
+      ]
+    }
+  ]
+}
