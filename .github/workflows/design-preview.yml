@@ -22,7 +22,7 @@ jobs:
         run: |
           for d in 2026-12-08 2026-12-05 2026-11-28; do
             n=${d//-/}
-            printf -- '---\ntitle: "업무일지 · %s"\ndate: %s 21:00:00 +0900\ncategories: [Worklog]\nhidden: true\ntags: [ros2]\ndescription: "미리보기용 샘플 업무일지 %s"\nwork_hours: {early: 0, morning: 2.8, afternoon: 4.5, overtime: 1.2, total: 8.5, start: "09:05", end: "19:10"}\n---\n\n미리보기용 샘플 글이에요.\n' "$d" "$d" "$d" > "_posts/${d}-worklog-${n}.md"
+            printf -- '---\ntitle: "업무일지 · %s"\ndate: %s 21:00:00 +0900\ncategories: [Worklog]\nhidden: true\ntags: [ROS2]\ndescription: "미리보기용 샘플 업무일지 %s"\nwork_hours: {early: 0, morning: 2.8, afternoon: 4.5, overtime: 1.2, total: 8.5, start: "09:05", end: "19:10"}\n---\n\n미리보기용 샘플 글이에요.\n' "$d" "$d" "$d" > "_posts/${d}-worklog-${n}.md"
           done
       - name: Build site
         run: bundle exec jekyll b -d _site
