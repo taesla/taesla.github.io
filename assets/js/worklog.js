@@ -150,75 +150,94 @@
     var tip = el('div', 'hx-tip');
     tip.hidden = true;
     box.appendChild(tip);
-    var W = 720, H = 240, m = { top: 14, right: 10, bottom: 24, left: 34 };
-    var x = d3.scaleBand().domain(days).range([m.left, W - m.right]).padding(0.22);
-    var maxV = Math.max(10, d3.max(rows, function (r) { return r.total; }) || 0);
-    var y = d3.scaleLinear().domain([0, maxV]).nice().range([H - m.bottom, m.top]);
-    var svg = d3.select(box).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H)
-      .attr('role', 'img').attr('aria-label', '최근 6주 하루별 업무시간 누적 막대그래프 (이른 아침, 오전, 오후, 야근)');
-    svg.append('g').attr('class', 'grid').selectAll('line').data(y.ticks(5)).enter().append('line')
-      .attr('x1', m.left).attr('x2', W - m.right).attr('y1', y).attr('y2', y);
-    svg.append('line').attr('class', 'ref').attr('x1', m.left).attr('x2', W - m.right).attr('y1', y(8)).attr('y2', y(8));
-    svg.append('text').attr('class', 'ref-label').attr('x', W - m.right).attr('y', y(8) - 4).attr('text-anchor', 'end').text('8시간');
-    svg.append('g').attr('class', 'axis').attr('transform', 'translate(' + m.left + ',0)')
-      .call(d3.axisLeft(y).ticks(5).tickSize(0).tickPadding(6).tickFormat(function (v) { return v + 'h'; }))
-      .call(function (g) { g.select('.domain').remove(); });
-    svg.append('g').attr('class', 'axis').attr('transform', 'translate(0,' + (H - m.bottom) + ')')
-      .call(d3.axisBottom(x).tickSize(0).tickPadding(6).tickFormat(function (ds) {
-        var d = parse(ds);
-        return d.getDay() === 1 ? (d.getMonth() + 1) + '/' + d.getDate() : '';
-      }))
-      .call(function (g) { g.select('.domain').remove(); });
+    function drawChart() {
+      // 화면 폭에 맞춰 다시 그려서 모바일에서도 글자가 11px로 보이게
+      var W = Math.max(300, Math.round(box.clientWidth || 720)), H = W < 520 ? 200 : 240;
+      var narrow = W < 520, m = { top: 14, right: 10, bottom: 24, left: 34 };
+      d3.select(box).select('svg').remove();
+      tip.hidden = true;
+      var x = d3.scaleBand().domain(days).range([m.left, W - m.right]).padding(0.22);
+      var maxV = Math.max(10, d3.max(rows, function (r) { return r.total; }) || 0);
+      var y = d3.scaleLinear().domain([0, maxV]).nice().range([H - m.bottom, m.top]);
+      var svg = d3.select(box).append('svg').attr('viewBox', '0 0 ' + W + ' ' + H)
+        .attr('role', 'img').attr('aria-label', '최근 6주 하루별 업무시간 누적 막대그래프 (이른 아침, 오전, 오후, 야근)');
+      svg.append('g').attr('class', 'grid').selectAll('line').data(y.ticks(5)).enter().append('line')
+        .attr('x1', m.left).attr('x2', W - m.right).attr('y1', y).attr('y2', y);
+      svg.append('line').attr('class', 'ref').attr('x1', m.left).attr('x2', W - m.right).attr('y1', y(8)).attr('y2', y(8));
+      svg.append('text').attr('class', 'ref-label').attr('x', W - m.right).attr('y', y(8) - 4).attr('text-anchor', 'end').text('8시간');
+      svg.append('g').attr('class', 'axis').attr('transform', 'translate(' + m.left + ',0)')
+        .call(d3.axisLeft(y).ticks(5).tickSize(0).tickPadding(6).tickFormat(function (v) { return v + 'h'; }))
+        .call(function (g) { g.select('.domain').remove(); });
+      svg.append('g').attr('class', 'axis').attr('transform', 'translate(0,' + (H - m.bottom) + ')')
+        .call(d3.axisBottom(x).tickSize(0).tickPadding(6).tickFormat(function (ds) {
+          var d = parse(ds);
+          if (d.getDay() !== 1) return '';
+          // 좁은 화면은 2주 간격으로만 날짜 표시
+          if (narrow && days.indexOf(ds) % 14 > 6) return '';
+          return (d.getMonth() + 1) + '/' + d.getDate();
+        }))
+        .call(function (g) { g.select('.domain').remove(); });
 
-    var bw = Math.min(x.bandwidth(), 16);
-    var col = svg.append('g').selectAll('g').data(rows).enter().append('g').attr('class', 'col');
-    col.each(function (r) {
-      var g = d3.select(this), y0 = 0, x0 = x(r.date) + (x.bandwidth() - bw) / 2;
-      var segs = SERIES.filter(function (s) { return r[s.key] > 0; });
-      segs.forEach(function (s, i) {
-        var y1 = y0 + r[s.key], top = y(y1), bot = y(y0), h = bot - top;
-        var isTop = i === segs.length - 1, rr = isTop ? Math.min(4, h, bw / 2) : 0;
-        var dpath = 'M' + x0 + ',' + bot + 'V' + (top + rr) +
-          (rr ? 'Q' + x0 + ',' + top + ' ' + (x0 + rr) + ',' + top + 'H' + (x0 + bw - rr) + 'Q' + (x0 + bw) + ',' + top + ' ' + (x0 + bw) + ',' + (top + rr)
-              : 'H' + (x0 + bw)) + 'V' + bot + 'Z';
-        g.append('path').attr('class', 'seg').attr('d', dpath).attr('fill', 'var(--hx-s' + s.slot + ')')
-          .attr('stroke', 'var(--hx-surface)').attr('stroke-width', i ? 1 : 0);
-        y0 = y1;
+      var bw = Math.min(x.bandwidth(), 16);
+      var col = svg.append('g').selectAll('g').data(rows).enter().append('g').attr('class', 'col');
+      col.each(function (r) {
+        var g = d3.select(this), y0 = 0, x0 = x(r.date) + (x.bandwidth() - bw) / 2;
+        var segs = SERIES.filter(function (s) { return r[s.key] > 0; });
+        segs.forEach(function (s, i) {
+          var y1 = y0 + r[s.key], top = y(y1), bot = y(y0), h = bot - top;
+          var isTop = i === segs.length - 1, rr = isTop ? Math.min(4, h, bw / 2) : 0;
+          var dpath = 'M' + x0 + ',' + bot + 'V' + (top + rr) +
+            (rr ? 'Q' + x0 + ',' + top + ' ' + (x0 + rr) + ',' + top + 'H' + (x0 + bw - rr) + 'Q' + (x0 + bw) + ',' + top + ' ' + (x0 + bw) + ',' + (top + rr)
+                : 'H' + (x0 + bw)) + 'V' + bot + 'Z';
+          g.append('path').attr('class', 'seg').attr('d', dpath).attr('fill', 'var(--hx-s' + s.slot + ')')
+            .attr('stroke', 'var(--hx-surface)').attr('stroke-width', i ? 1 : 0);
+          y0 = y1;
+        });
       });
+      col.append('rect').attr('class', 'hit')
+        .attr('x', function (r) { return x(r.date); }).attr('y', m.top)
+        .attr('width', x.bandwidth()).attr('height', H - m.top - m.bottom)
+        .on('mouseenter', function (ev, r) {
+          tip.innerHTML = '';
+          tip.appendChild(el('div', 't', label(r.date)));
+          if (!r.post) {
+            tip.appendChild(el('div', 'r', '기록 없음'));
+          } else {
+            if (r.post.hours && r.post.hours.start) tip.appendChild(el('div', 'r', r.post.hours.start + ' – ' + (r.post.hours.end || '')));
+            SERIES.slice().reverse().forEach(function (s) {
+              if (!r[s.key]) return;
+              var row = el('div', 'r'), k = el('span'), dot = el('i');
+              dot.style.background = 'var(--hx-s' + s.slot + ')';
+              k.appendChild(dot);
+              k.appendChild(document.createTextNode(s.label));
+              row.appendChild(k);
+              row.appendChild(el('span', null, fmtH(r[s.key])));
+              tip.appendChild(row);
+            });
+            var tr = el('div', 'r');
+            tr.appendChild(el('span', null, '합계'));
+            tr.appendChild(el('span', null, fmtH(r.total)));
+            tr.style.fontWeight = '600';
+            tip.appendChild(tr);
+          }
+          tip.hidden = false;
+          var b = box.getBoundingClientRect(), xb = this.getBoundingClientRect();
+          tip.style.left = Math.max(0, Math.min(xb.left - b.left + xb.width + 6, b.width - 170)) + 'px';
+          tip.style.top = '0px';
+        })
+        .on('mouseleave', function () { tip.hidden = true; })
+        .on('click', function (ev, r) { if (r.post) window.location.href = r.post.url; });
+    }
+    drawChart();
+    var lastW = box.clientWidth, rt = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () {
+        if (box.hidden || Math.abs(box.clientWidth - lastW) < 8) return;
+        lastW = box.clientWidth;
+        drawChart();
+      }, 150);
     });
-    col.append('rect').attr('class', 'hit')
-      .attr('x', function (r) { return x(r.date); }).attr('y', m.top)
-      .attr('width', x.bandwidth()).attr('height', H - m.top - m.bottom)
-      .on('mouseenter', function (ev, r) {
-        tip.innerHTML = '';
-        tip.appendChild(el('div', 't', label(r.date)));
-        if (!r.post) {
-          tip.appendChild(el('div', 'r', '기록 없음'));
-        } else {
-          if (r.post.hours && r.post.hours.start) tip.appendChild(el('div', 'r', r.post.hours.start + ' – ' + (r.post.hours.end || '')));
-          SERIES.slice().reverse().forEach(function (s) {
-            if (!r[s.key]) return;
-            var row = el('div', 'r'), k = el('span'), dot = el('i');
-            dot.style.background = 'var(--hx-s' + s.slot + ')';
-            k.appendChild(dot);
-            k.appendChild(document.createTextNode(s.label));
-            row.appendChild(k);
-            row.appendChild(el('span', null, fmtH(r[s.key])));
-            tip.appendChild(row);
-          });
-          var tr = el('div', 'r');
-          tr.appendChild(el('span', null, '합계'));
-          tr.appendChild(el('span', null, fmtH(r.total)));
-          tr.style.fontWeight = '600';
-          tip.appendChild(tr);
-        }
-        tip.hidden = false;
-        var b = box.getBoundingClientRect(), xb = this.getBoundingClientRect();
-        tip.style.left = Math.max(0, Math.min(xb.left - b.left + xb.width + 6, b.width - 170)) + 'px';
-        tip.style.top = '0px';
-      })
-      .on('mouseleave', function () { tip.hidden = true; })
-      .on('click', function (ev, r) { if (r.post) window.location.href = r.post.url; });
 
     var table = el('table', 'hx-table');
     table.hidden = true;
@@ -237,6 +256,7 @@
       var on = table.hidden;
       table.hidden = !on;
       box.hidden = on;
+      if (!on && Math.abs(box.clientWidth - lastW) >= 8) { lastW = box.clientWidth; drawChart(); }
       tableBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
       tableBtn.textContent = on ? '차트로 보기' : '표로 보기';
     });

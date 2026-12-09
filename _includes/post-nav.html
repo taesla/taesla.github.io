@@ -1,0 +1,44 @@
+<!-- 글 하단 이전/다음 버튼 (Chirpy 7.6 post-nav.html 대체)
+     일반 글은 일반 글끼리, 업무일지는 업무일지끼리 이어지게 해요. -->
+{%- assign cur_wl = false -%}
+{%- if page.categories.first == 'Worklog' -%}{%- assign cur_wl = true -%}{%- endif -%}
+{%- assign newer = nil -%}
+{%- assign older = nil -%}
+{%- assign found = false -%}
+{%- for p in site.posts -%}
+  {%- assign p_wl = false -%}
+  {%- if p.categories.first == 'Worklog' -%}{%- assign p_wl = true -%}{%- endif -%}
+  {%- if p_wl != cur_wl -%}{%- continue -%}{%- endif -%}
+  {%- if p.url == page.url -%}{%- assign found = true -%}{%- continue -%}{%- endif -%}
+  {%- if found -%}
+    {%- assign older = p -%}
+    {%- break -%}
+  {%- else -%}
+    {%- assign newer = p -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<nav class="post-navigation d-flex justify-content-between" aria-label="Post Navigation">
+  {% assign previous = site.data.locales[include.lang].post.button.previous %}
+  {% assign next = site.data.locales[include.lang].post.button.next %}
+
+  {% if older %}
+    <a href="{{ older.url | relative_url }}" class="btn btn-outline-primary" aria-label="{{ previous }}">
+      <p>{{ older.title }}</p>
+    </a>
+  {% else %}
+    <div class="btn btn-outline-primary disabled" aria-label="{{ previous }}">
+      <p>-</p>
+    </div>
+  {% endif %}
+
+  {% if newer %}
+    <a href="{{ newer.url | relative_url }}" class="btn btn-outline-primary" aria-label="{{ next }}">
+      <p>{{ newer.title }}</p>
+    </a>
+  {% else %}
+    <div class="btn btn-outline-primary disabled" aria-label="{{ next }}">
+      <p>-</p>
+    </div>
+  {% endif %}
+</nav>
