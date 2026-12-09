@@ -351,7 +351,16 @@
     document.addEventListener('fullscreenchange', function () { setTimeout(function () { fit(false); }, 120); });
 
     function fit(animate) {
-      var box = stage.node().getBBox();
+      /* 애니메이션 중인 화면 대신 최종 배치 좌표로 범위를 계산 (처음 열 때도 정확히 맞춤) */
+      var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      hroot.descendants().forEach(function (d) {
+        var w = 40 + (clip(d.data.name, 34).length + clip(d.data.note, 18).length) * 7.5;
+        if (d.x < minX) minX = d.x;
+        if (d.x > maxX) maxX = d.x;
+        if (d.y < minY) minY = d.y;
+        if (d.y + w > maxY) maxY = d.y + w;
+      });
+      var box = { x: minY - 12, y: minX - 20, width: maxY - minY + 24, height: maxX - minX + 44 };
       var W = view.clientWidth, H = view.clientHeight;
       if (!box.width || !W || !H) return;
       var pad = 36;

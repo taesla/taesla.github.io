@@ -64,6 +64,12 @@ script_includes:
       </button>
     </div>
 
+    <!-- Chirpy 7.6 목차 스크립트가 찾는 버튼 (없으면 모바일 글 페이지에서 메뉴·목차가 동작하지 않음) -->
+    <button id="toc-solo-trigger" type="button" class="toc-trigger btn btn-outline-secondary btn-sm">
+      <span class="label ps-2 pe-1">{{- site.data.locales[lang].panel.toc -}}</span>
+      <i class="fa-solid fa-angle-right fa-fw"></i>
+    </button>
+
     <dialog id="toc-popup" class="p-0 rounded-2">
       <div class="header d-flex flex-row align-items-center justify-content-between">
         <div class="label text-truncate py-2 ms-4">{{- page.title -}}</div>
