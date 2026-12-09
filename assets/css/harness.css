@@ -19,7 +19,7 @@
   font-size: 0.95rem;
 }
 @media (prefers-color-scheme: dark) {
-  html:not([data-mode="light"]) .hx {
+  html:not([data-bs-theme]):not([data-mode]) .hx {
     color-scheme: dark;
     --hx-surface: var(--main-bg, #191919);
     --hx-card: var(--card-bg, #222226);
@@ -31,6 +31,7 @@
     --hx-grid: rgba(255, 255, 255, 0.08);
   }
 }
+html[data-bs-theme="dark"] .hx,
 html[data-mode="dark"] .hx {
   color-scheme: dark;
   --hx-surface: var(--main-bg, #191919);

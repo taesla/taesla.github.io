@@ -1,0 +1,28 @@
+<!-- The Footer: '하루 10분 자율주행' 스타일. 댓글(utterances)이 이 footer 바로 앞에 붙으므로 <footer> 태그는 그대로 둠 -->
+
+<footer aria-label="Site Info" class="mm-footer">
+  <nav class="mm-footer-links" aria-label="프로필 링크">
+    <a href="https://github.com/{{ site.github.username }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+    {% for entry in site.data.contact %}
+      {% if entry.url %}
+        {%- assign label = entry.type | capitalize -%}
+        {%- if entry.type == 'linkedin' -%}{%- assign label = 'LinkedIn' -%}{%- endif -%}
+        {%- if entry.type == 'youtube' -%}{%- assign label = 'YouTube' -%}{%- endif -%}
+        <a href="{{ entry.url }}" target="_blank" rel="noopener noreferrer">{{ label }}</a>
+      {% endif %}
+    {% endfor %}
+    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+  </nav>
+
+  <p>
+    {{- '©' }} <time>{{ 'now' | date: '%Y' }}</time>
+    {% if site.social.links %}
+      <a href="{{ site.social.links[0] }}">{{ site.social.name }}</a>
+    {% else %}
+      {{ site.social.name }}
+    {% endif %}
+    · <a href="https://jekyllrb.com" target="_blank" rel="noopener">Jekyll</a> +
+    <a href="https://github.com/cotes2020/jekyll-theme-chirpy" target="_blank" rel="noopener">Chirpy</a> 기능 ·
+    <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" target="_blank" rel="noopener">Minimal Mistakes</a> 스타일 레이아웃
+  </p>
+</footer>
