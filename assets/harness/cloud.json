@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-09T11:54:32+09:00",
+  "generated_at": "2026-12-10T02:53:36+09:00",
   "source": "claude.ai 예약 작업",
   "tree": {
     "name": "claude.ai 계정",
@@ -10,7 +10,7 @@
       {
         "name": "메모리",
         "kind": "memory",
-        "note": "파일 18개",
+        "note": "파일 20개",
         "children": [
           {
             "name": "프로필",
@@ -25,7 +25,7 @@
           {
             "name": "영역 (areas/)",
             "kind": "memory",
-            "note": "5개"
+            "note": "7개"
           },
           {
             "name": "사람 (people/)",
@@ -133,11 +133,17 @@
     ]
   },
   "stats": {
-    "memory_files": 18,
+    "memory_files": 20,
     "connectors": 4,
     "schedules": 2
   },
   "changes": [
+    {
+      "time": "2026-12-10T02:53:36+09:00",
+      "groups": [
+        "claude.ai 메모리"
+      ]
+    },
     {
       "time": "2026-12-09T11:54:32+09:00",
       "groups": [
