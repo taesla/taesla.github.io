@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-15T10:01:34+09:00",
+  "generated_at": "2026-12-15T10:45:12+09:00",
   "source": "claude-sync",
   "tree": {
     "name": "로컬 PC · Claude Code",
@@ -34,7 +34,7 @@
             "note": "allow 1"
           },
           {
-            "name": "model: claude-fable-5-1",
+            "name": "model: opus",
             "kind": "settings"
           },
           {
@@ -68,8 +68,12 @@
       {
         "name": "스킬 (skills/)",
         "kind": "skill",
-        "note": "15개",
+        "note": "17개",
         "children": [
+          {
+            "name": "android-widget-builder (synced)",
+            "kind": "skill"
+          },
           {
             "name": "annotated-pdf (synced)",
             "kind": "skill"
@@ -104,6 +108,10 @@
           },
           {
             "name": "import-memory (synced)",
+            "kind": "skill"
+          },
+          {
+            "name": "iphone-widget-builder (synced)",
             "kind": "skill"
           },
           {
@@ -176,7 +184,7 @@
       {
         "name": "Claude Code 메모리 (memory/)",
         "kind": "memory",
-        "note": "파일 396개 · 대화하면서 자동으로 쌓임"
+        "note": "파일 397개 · 대화하면서 자동으로 쌓임"
       },
       {
         "name": "자동 메모리 (projects/*/memory)",
@@ -623,10 +631,10 @@
     ]
   },
   "stats": {
-    "skills": 15,
+    "skills": 17,
     "agents": 0,
     "commands": 0,
-    "memory_files": 396,
+    "memory_files": 397,
     "hook_events": 1,
     "projects": 33,
     "sessions_archived": 61,
@@ -684,14 +692,44 @@
     },
     {
       "date": "2026-12-14",
-      "sessions": 3
+      "sessions": 2
     },
     {
       "date": "2026-12-15",
-      "sessions": 0
+      "sessions": 1
     }
   ],
   "changes": [
+    {
+      "time": "2026-12-15T10:45:12+09:00",
+      "groups": [
+        "Claude Code 메모리"
+      ]
+    },
+    {
+      "time": "2026-12-15T10:17:16+09:00",
+      "groups": [
+        "Claude Code 메모리"
+      ]
+    },
+    {
+      "time": "2026-12-15T10:15:41+09:00",
+      "groups": [
+        "Claude Code 메모리"
+      ]
+    },
+    {
+      "time": "2026-12-15T10:12:35+09:00",
+      "groups": [
+        "settings"
+      ]
+    },
+    {
+      "time": "2026-12-15T10:09:58+09:00",
+      "groups": [
+        "skills"
+      ]
+    },
     {
       "time": "2026-12-15T10:01:34+09:00",
       "groups": [
@@ -783,38 +821,6 @@
     },
     {
       "time": "2026-12-14T17:39:25+09:00",
-      "groups": [
-        "Claude Code 메모리"
-      ]
-    },
-    {
-      "time": "2026-12-14T17:33:11+09:00",
-      "groups": [
-        "Claude Code 메모리"
-      ]
-    },
-    {
-      "time": "2026-12-14T17:28:04+09:00",
-      "groups": [
-        "Claude Code 메모리",
-        "세션 기록",
-        "프로젝트 데이터"
-      ]
-    },
-    {
-      "time": "2026-12-14T17:22:53+09:00",
-      "groups": [
-        "Claude Code 메모리"
-      ]
-    },
-    {
-      "time": "2026-12-14T17:20:17+09:00",
-      "groups": [
-        "Claude Code 메모리"
-      ]
-    },
-    {
-      "time": "2026-12-14T17:10:35+09:00",
       "groups": [
         "Claude Code 메모리"
       ]
