@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-15T23:29:22+09:00",
+  "generated_at": "2026-12-16T00:16:33+09:00",
   "source": "claude-sync",
   "tree": {
     "name": "로컬 PC · Claude Code",
@@ -648,7 +648,7 @@
       {
         "name": "세션 기록",
         "kind": "session",
-        "note": "보관 63개 · 최근 7일 14개 · 압축 610.6MB"
+        "note": "보관 63개 · 최근 7일 11개 · 압축 610.6MB"
       },
       {
         "name": "기록",
@@ -671,14 +671,10 @@
     "hook_events": 1,
     "projects": 36,
     "sessions_archived": 63,
-    "sessions_recent7": 14,
+    "sessions_recent7": 11,
     "mcp_servers": 0
   },
   "activity_14d": [
-    {
-      "date": "2026-12-02",
-      "sessions": 0
-    },
     {
       "date": "2026-12-03",
       "sessions": 4
@@ -730,9 +726,19 @@
     {
       "date": "2026-12-15",
       "sessions": 7
+    },
+    {
+      "date": "2026-12-16",
+      "sessions": 0
     }
   ],
   "changes": [
+    {
+      "time": "2026-12-16T00:16:33+09:00",
+      "groups": [
+        "skills"
+      ]
+    },
     {
       "time": "2026-12-15T23:29:21+09:00",
       "groups": [
@@ -848,12 +854,6 @@
     },
     {
       "time": "2026-12-15T19:23:55+09:00",
-      "groups": [
-        "프로젝트 데이터"
-      ]
-    },
-    {
-      "time": "2026-12-15T19:22:18+09:00",
       "groups": [
         "프로젝트 데이터"
       ]
