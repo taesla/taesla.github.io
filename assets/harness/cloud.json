@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-10T02:53:36+09:00",
+  "generated_at": "2026-12-17T02:53:38+09:00",
   "source": "claude.ai 예약 작업",
   "tree": {
     "name": "claude.ai 계정",
@@ -87,7 +87,7 @@
           {
             "name": "Slack",
             "kind": "connector",
-            "note": "연결 대기"
+            "note": "연결됨"
           }
         ]
       },
