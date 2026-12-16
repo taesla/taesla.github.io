@@ -18,6 +18,16 @@
 - type: rss
   icon: "fas fa-rss"
   noblank: true
+
+- type: privacy
+  icon: "fas fa-shield-alt"
+  url: "/privacy/"
+  noblank: true
+
+- type: terms
+  icon: "fas fa-file-contract"
+  url: "/terms/"
+  noblank: true
 # Uncomment and complete the url below to enable more contact options
 #
 # - type: mastodon
