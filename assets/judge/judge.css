@@ -1,0 +1,17 @@
+/* 손코딩 채점기 */
+.judge { border: 1px solid rgba(128,128,128,.35); border-radius: 8px; margin: 1rem 0; overflow: hidden; }
+.judge .jg-bar { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; padding: .5rem; background: rgba(128,128,128,.08); }
+.judge button { border: 1px solid rgba(128,128,128,.45); border-radius: 6px; padding: .2rem .7rem; background: transparent; color: inherit; font-size: .9rem; cursor: pointer; }
+.judge button.jg-submit { background: #25487b; color: #fff; border-color: #25487b; }
+.judge button:disabled { opacity: .5; cursor: wait; }
+.judge .jg-over { color: #c0392b; border-color: #c0392b; }
+.judge .jg-status { font-size: .85rem; opacity: .75; }
+.judge .CodeMirror { height: auto; min-height: 220px; font-size: .9rem; border-top: 1px solid rgba(128,128,128,.25); border-bottom: 1px solid rgba(128,128,128,.25); }
+.judge textarea { width: 100%; min-height: 220px; font-family: monospace; }
+.judge .jg-out { padding: .5rem .8rem; font-size: .9rem; }
+.judge .jg-out:empty { display: none; }
+.judge .jg-ok { color: #1e8449; font-weight: 700; margin: .3rem 0; }
+.judge .jg-bad { color: #c0392b; font-weight: 700; margin: .3rem 0; }
+.judge .jg-case { margin: .25rem 0; }
+.judge .jg-case code { word-break: break-all; }
+.judge pre { white-space: pre-wrap; font-size: .8rem; margin: .3rem 0; }
