@@ -1,0 +1,1680 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//taesla//study//KO
+CALSCALE:GREGORIAN
+X-WR-CALNAME:공부(블로그)
+X-WR-TIMEZONE:Asia/Seoul
+REFRESH-INTERVAL;VALUE=DURATION:PT6H
+BEGIN:VTIMEZONE
+TZID:Asia/Seoul
+BEGIN:STANDARD
+DTSTART:19700101T000000
+TZOFFSETFROM:+0900
+TZOFFSETTO:+0900
+TZNAME:KST
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:20261217-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20261217T210000
+DTEND;TZID=Asia/Seoul:20261217T214500
+SUMMARY:[손 코딩] 1일차 · 셀 편차 짝짓기 쌍 개수
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20261217/
+URL:https://taesla.github.io/posts/study-20261217/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 1일차 · 셀 편차 짝짓기 쌍 개수
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261218-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20261218T210000
+DTEND;TZID=Asia/Seoul:20261218T214500
+SUMMARY:[손 코딩] 2일차 · 가장 많이 들어온 토픽 k개
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20261218/
+URL:https://taesla.github.io/posts/study-20261218/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 2일차 · 가장 많이 들어온 토픽 k개
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261219-paper@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20261219T140000
+DTEND;TZID=Asia/Seoul:20261219T170000
+SUMMARY:[논문] 원고·실기 정리 3시간
+DESCRIPTION:커리어 설계 4순위 논문 작업
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[논문] 원고·실기 정리 3시간
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261220-theory@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20261220T140000
+DTEND;TZID=Asia/Seoul:20261220T160000
+SUMMARY:[이론] M1 4수업 · 3D 회전\, 오일러각\, 짐벌락 + 숙제
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20261220/
+URL:https://taesla.github.io/posts/study-20261220/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[이론] M1 4수업 · 3D 회전\, 오일러각\, 짐벌락 + 숙제
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261221-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20261221T210000
+DTEND;TZID=Asia/Seoul:20261221T214500
+SUMMARY:[손 코딩] 3일차 · 주행 거리 구간 합 질의
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20261221/
+URL:https://taesla.github.io/posts/study-20261221/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 3일차 · 주행 거리 구간 합 질의
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261222-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20261222T210000
+DTEND;TZID=Asia/Seoul:20261222T214500
+SUMMARY:[손 코딩] 4일차 · 엔코더 틱 합이 k 인 구간 수
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20261222/
+URL:https://taesla.github.io/posts/study-20261222/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 4일차 · 엔코더 틱 합이 k 인 구간 수
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261223-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20261223T210000
+DTEND;TZID=Asia/Seoul:20261223T214500
+SUMMARY:[손 코딩] 5일차 · 같은 구역을 다시 안 지난 가장 긴 구간
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20261223/
+URL:https://taesla.github.io/posts/study-20261223/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 5일차 · 같은 구역을 다시 안 지난 가장 긴 구간
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261224-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20261224T210000
+DTEND;TZID=Asia/Seoul:20261224T214500
+SUMMARY:[손 코딩] 6일차 · 시간 도장과 우선순위로 메시지 정렬
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20261224/
+URL:https://taesla.github.io/posts/study-20261224/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 6일차 · 시간 도장과 우선순위로 메시지 정렬
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261225-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20261225T210000
+DTEND;TZID=Asia/Seoul:20261225T214500
+SUMMARY:[손 코딩] 7일차 · 가장 가까운 시간 도장 짝짓기
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20261225/
+URL:https://taesla.github.io/posts/study-20261225/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 7일차 · 가장 가까운 시간 도장 짝짓기
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261226-paper@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20261226T140000
+DTEND;TZID=Asia/Seoul:20261226T170000
+SUMMARY:[논문] 원고·실기 정리 3시간
+DESCRIPTION:커리어 설계 4순위 논문 작업
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[논문] 원고·실기 정리 3시간
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261227-theory@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20261227T140000
+DTEND;TZID=Asia/Seoul:20261227T160000
+SUMMARY:[이론] M1 5수업 · 쿼터니언과 slerp + 숙제
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20261227/
+URL:https://taesla.github.io/posts/study-20261227/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[이론] M1 5수업 · 쿼터니언과 slerp + 숙제
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261228-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20261228T210000
+DTEND;TZID=Asia/Seoul:20261228T214500
+SUMMARY:[손 코딩] 8일차 · 시작 각도가 돌아간 스캔에서 각도 찾기
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20261228/
+URL:https://taesla.github.io/posts/study-20261228/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 8일차 · 시작 각도가 돌아간 스캔에서 각도 찾기
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261229-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20261229T210000
+DTEND;TZID=Asia/Seoul:20261229T214500
+SUMMARY:[손 코딩] 9일차 · 제한 시간 안에 도착하는 최소 순항 속도
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20261229/
+URL:https://taesla.github.io/posts/study-20261229/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 9일차 · 제한 시간 안에 도착하는 최소 순항 속도
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261230-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20261230T210000
+DTEND;TZID=Asia/Seoul:20261230T214500
+SUMMARY:[손 코딩] 10일차 · 로봇 k대에 연속 구간 나누기
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20261230/
+URL:https://taesla.github.io/posts/study-20261230/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 10일차 · 로봇 k대에 연속 구간 나누기
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20261231-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20261231T210000
+DTEND;TZID=Asia/Seoul:20261231T214500
+SUMMARY:[손 코딩] 11일차 · 설정 문자열 괄호 짝 검사
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20261231/
+URL:https://taesla.github.io/posts/study-20261231/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 11일차 · 설정 문자열 괄호 짝 검사
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270101-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270101T210000
+DTEND;TZID=Asia/Seoul:20270101T214500
+SUMMARY:[손 코딩] 12일차 · 더 센 와이파이 신호까지 몇 걸음
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270101/
+URL:https://taesla.github.io/posts/study-20270101/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 12일차 · 더 센 와이파이 신호까지 몇 걸음
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270102-paper@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270102T140000
+DTEND;TZID=Asia/Seoul:20270102T170000
+SUMMARY:[논문] 원고·실기 정리 3시간
+DESCRIPTION:커리어 설계 4순위 논문 작업
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[논문] 원고·실기 정리 3시간
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270103-theory@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270103T140000
+DTEND;TZID=Asia/Seoul:20270103T160000
+SUMMARY:[이론] M1 6수업 · SO(3)·SE(3)와 exp/log + 숙제
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270103/
+URL:https://taesla.github.io/posts/study-20270103/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[이론] M1 6수업 · SO(3)·SE(3)와 exp/log + 숙제
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270104-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270104T210000
+DTEND;TZID=Asia/Seoul:20270104T214500
+SUMMARY:[손 코딩] 13일차 · 격자 지도 한 줄 위 가장 큰 빈 직사각형
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270104/
+URL:https://taesla.github.io/posts/study-20270104/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 13일차 · 격자 지도 한 줄 위 가장 큰 빈 직사각형
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270105-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270105T210000
+DTEND;TZID=Asia/Seoul:20270105T214500
+SUMMARY:[손 코딩] 14일차 · 최근 k개 거리 측정의 흔들림 폭
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270105/
+URL:https://taesla.github.io/posts/study-20270105/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 14일차 · 최근 k개 거리 측정의 흔들림 폭
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270106-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270106T210000
+DTEND;TZID=Asia/Seoul:20270106T214500
+SUMMARY:[손 코딩] 15일차 · 복도 금지 구간 합치기
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270106/
+URL:https://taesla.github.io/posts/study-20270106/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 15일차 · 복도 금지 구간 합치기
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270107-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270107T210000
+DTEND;TZID=Asia/Seoul:20270107T214500
+SUMMARY:[손 코딩] 16일차 · 필요한 충전대 최소 개수
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270107/
+URL:https://taesla.github.io/posts/study-20270107/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 16일차 · 필요한 충전대 최소 개수
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270108-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270108T210000
+DTEND;TZID=Asia/Seoul:20270108T214500
+SUMMARY:[손 코딩] 17일차 · 목표 충전량을 채우는 가장 짧은 연속 구간
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270108/
+URL:https://taesla.github.io/posts/study-20270108/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 17일차 · 목표 충전량을 채우는 가장 짧은 연속 구간
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270109-paper@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270109T140000
+DTEND;TZID=Asia/Seoul:20270109T170000
+SUMMARY:[논문] 원고·실기 정리 3시간
+DESCRIPTION:커리어 설계 4순위 논문 작업
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[논문] 원고·실기 정리 3시간
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270110-theory@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270110T140000
+DTEND;TZID=Asia/Seoul:20270110T160000
+SUMMARY:[이론] M1 7수업 · map·odom·base_link 프레임 규약과 변환 코드 + 숙제
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270110/
+URL:https://taesla.github.io/posts/study-20270110/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[이론] M1 7수업 · map·odom·base_link 프레임 규약과 변환 코드 + 숙제
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270111-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270111T210000
+DTEND;TZID=Asia/Seoul:20270111T214500
+SUMMARY:[손 코딩] 18일차 · 로봇에 가장 가까운 장애물 점 k개
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270111/
+URL:https://taesla.github.io/posts/study-20270111/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 18일차 · 로봇에 가장 가까운 장애물 점 k개
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270112-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270112T210000
+DTEND;TZID=Asia/Seoul:20270112T214500
+SUMMARY:[손 코딩] 19일차 · 경로 위 누적 거리 지점 좌표 구하기
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270112/
+URL:https://taesla.github.io/posts/study-20270112/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 19일차 · 경로 위 누적 거리 지점 좌표 구하기
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270113-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270113T210000
+DTEND;TZID=Asia/Seoul:20270113T214500
+SUMMARY:[손 코딩] 20일차 · 라이다 스캔을 장애물 덩어리로 나누기 (모의 라이브 코딩)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270113/
+URL:https://taesla.github.io/posts/study-20270113/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 20일차 · 라이다 스캔을 장애물 덩어리로 나누기 (모의 라이브 코딩)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270114-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270114T210000
+DTEND;TZID=Asia/Seoul:20270114T214500
+SUMMARY:[손 코딩] 21일차 · 점유 격자에서 최단 칸 수
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270114/
+URL:https://taesla.github.io/posts/study-20270114/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 21일차 · 점유 격자에서 최단 칸 수
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270115-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270115T210000
+DTEND;TZID=Asia/Seoul:20270115T214500
+SUMMARY:[손 코딩] 22일차 · 지도에서 끊긴 빈 공간 구역 세기
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270115/
+URL:https://taesla.github.io/posts/study-20270115/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 22일차 · 지도에서 끊긴 빈 공간 구역 세기
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270116-paper@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270116T140000
+DTEND;TZID=Asia/Seoul:20270116T170000
+SUMMARY:[논문] 원고·실기 정리 3시간
+DESCRIPTION:커리어 설계 4순위 논문 작업
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[논문] 원고·실기 정리 3시간
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270117-theory@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270117T140000
+DTEND;TZID=Asia/Seoul:20270117T160000
+SUMMARY:[이론] M2 1수업 · 미분·적분의 뜻\, 연쇄법칙\, 편미분 + 숙제
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270117/
+URL:https://taesla.github.io/posts/study-20270117/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[이론] M2 1수업 · 미분·적분의 뜻\, 연쇄법칙\, 편미분 + 숙제
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270118-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270118T210000
+DTEND;TZID=Asia/Seoul:20270118T214500
+SUMMARY:[손 코딩] 23일차 · 웨이포인트 이동 규칙의 순환 찾기
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270118/
+URL:https://taesla.github.io/posts/study-20270118/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 23일차 · 웨이포인트 이동 규칙의 순환 찾기
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270119-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270119T210000
+DTEND;TZID=Asia/Seoul:20270119T214500
+SUMMARY:[손 코딩] 24일차 · 로봇 기동 작업 순서 정하기
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270119/
+URL:https://taesla.github.io/posts/study-20270119/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 24일차 · 로봇 기동 작업 순서 정하기
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270120-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270120T210000
+DTEND;TZID=Asia/Seoul:20270120T214500
+SUMMARY:[손 코딩] 25일차 · 닫힌 문을 k 개까지 열고 가는 최단 이동
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270120/
+URL:https://taesla.github.io/posts/study-20270120/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 25일차 · 닫힌 문을 k 개까지 열고 가는 최단 이동
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270121-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270121T210000
+DTEND;TZID=Asia/Seoul:20270121T214500
+SUMMARY:[손 코딩] 26일차 · 여러 로봇의 정렬된 로그를 시간순으로 합치기
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270121/
+URL:https://taesla.github.io/posts/study-20270121/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 26일차 · 여러 로봇의 정렬된 로그를 시간순으로 합치기
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270122-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270122T210000
+DTEND;TZID=Asia/Seoul:20270122T214500
+SUMMARY:[손 코딩] 27일차 · 바닥 상태별 비용이 다른 격자의 최소 비용
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270122/
+URL:https://taesla.github.io/posts/study-20270122/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 27일차 · 바닥 상태별 비용이 다른 격자의 최소 비용
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270123-paper@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270123T140000
+DTEND;TZID=Asia/Seoul:20270123T170000
+SUMMARY:[논문] 원고·실기 정리 3시간
+DESCRIPTION:커리어 설계 4순위 논문 작업
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[논문] 원고·실기 정리 3시간
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270124-theory@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270124T140000
+DTEND;TZID=Asia/Seoul:20270124T160000
+SUMMARY:[이론] M2 2수업 · 상미분방정식과 수치적분 + 숙제
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270124/
+URL:https://taesla.github.io/posts/study-20270124/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[이론] M2 2수업 · 상미분방정식과 수치적분 + 숙제
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270125-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270125T210000
+DTEND;TZID=Asia/Seoul:20270125T214500
+SUMMARY:[손 코딩] 28일차 · 비용 지도에서 두 칸 평균 비용으로 최소 비용
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270125/
+URL:https://taesla.github.io/posts/study-20270125/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 28일차 · 비용 지도에서 두 칸 평균 비용으로 최소 비용
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270126-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270126T210000
+DTEND;TZID=Asia/Seoul:20270126T214500
+SUMMARY:[손 코딩] 29일차 · 모든 칸에서 가장 가까운 충전소까지 비용
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270126/
+URL:https://taesla.github.io/posts/study-20270126/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 29일차 · 모든 칸에서 가장 가까운 충전소까지 비용
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270127-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270127T210000
+DTEND;TZID=Asia/Seoul:20270127T214500
+SUMMARY:[손 코딩] 30일차 · 제자리 회전 비용이 있는 로봇의 최소 비용
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270127/
+URL:https://taesla.github.io/posts/study-20270127/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 30일차 · 제자리 회전 비용이 있는 로봇의 최소 비용
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270128-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270128T210000
+DTEND;TZID=Asia/Seoul:20270128T214500
+SUMMARY:[손 코딩] 31일차 · 8방향 격자 A* 와 옥타일 휴리스틱
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270128/
+URL:https://taesla.github.io/posts/study-20270128/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 31일차 · 8방향 격자 A* 와 옥타일 휴리스틱
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270129-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270129T210000
+DTEND;TZID=Asia/Seoul:20270129T214500
+SUMMARY:[손 코딩] 32일차 · 장애물을 로봇 반경만큼 부풀린 뒤 A*
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270129/
+URL:https://taesla.github.io/posts/study-20270129/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 32일차 · 장애물을 로봇 반경만큼 부풀린 뒤 A*
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270130-paper@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270130T140000
+DTEND;TZID=Asia/Seoul:20270130T170000
+SUMMARY:[논문] 원고·실기 정리 3시간
+DESCRIPTION:커리어 설계 4순위 논문 작업
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[논문] 원고·실기 정리 3시간
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270131-theory@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270131T140000
+DTEND;TZID=Asia/Seoul:20270131T160000
+SUMMARY:[이론] M2 3수업 · 차동구동 운동학 + 숙제
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270131/
+URL:https://taesla.github.io/posts/study-20270131/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[이론] M2 3수업 · 차동구동 운동학 + 숙제
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270201-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270201T210000
+DTEND;TZID=Asia/Seoul:20270201T214500
+SUMMARY:[손 코딩] 33일차 · 최단 경로 복원과 사전순 동점 규칙
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270201/
+URL:https://taesla.github.io/posts/study-20270201/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 33일차 · 최단 경로 복원과 사전순 동점 규칙
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270202-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270202T210000
+DTEND;TZID=Asia/Seoul:20270202T214500
+SUMMARY:[손 코딩] 34일차 · A* 휴리스틱이 허용적·일관적인지 검사
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270202/
+URL:https://taesla.github.io/posts/study-20270202/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 34일차 · A* 휴리스틱이 허용적·일관적인지 검사
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270203-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270203T210000
+DTEND;TZID=Asia/Seoul:20270203T214500
+SUMMARY:[손 코딩] 35일차 · A* 와 다익스트라의 비용·확장 수 대조
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270203/
+URL:https://taesla.github.io/posts/study-20270203/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 35일차 · A* 와 다익스트라의 비용·확장 수 대조
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270204-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270204T210000
+DTEND;TZID=Asia/Seoul:20270204T214500
+SUMMARY:[손 코딩] 36일차 · 오른쪽·아래로만 가는 경로의 수
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270204/
+URL:https://taesla.github.io/posts/study-20270204/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 36일차 · 오른쪽·아래로만 가는 경로의 수
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270205-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270205T210000
+DTEND;TZID=Asia/Seoul:20270205T214500
+SUMMARY:[손 코딩] 37일차 · 오른쪽·아래 최소 비용 경로와 이동 명령 복원
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270205/
+URL:https://taesla.github.io/posts/study-20270205/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 37일차 · 오른쪽·아래 최소 비용 경로와 이동 명령 복원
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270206-paper@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270206T140000
+DTEND;TZID=Asia/Seoul:20270206T170000
+SUMMARY:[논문] 원고·실기 정리 3시간
+DESCRIPTION:커리어 설계 4순위 논문 작업
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[논문] 원고·실기 정리 3시간
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270207-theory@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270207T140000
+DTEND;TZID=Asia/Seoul:20270207T160000
+SUMMARY:[이론] M2 4수업 · 자전거 모델과 아커만 조향 + 숙제
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270207/
+URL:https://taesla.github.io/posts/study-20270207/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[이론] M2 4수업 · 자전거 모델과 아커만 조향 + 숙제
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270208-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270208T210000
+DTEND;TZID=Asia/Seoul:20270208T214500
+SUMMARY:[손 코딩] 38일차 · 적재 한도 안에서 배송 가치 최대
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270208/
+URL:https://taesla.github.io/posts/study-20270208/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 38일차 · 적재 한도 안에서 배송 가치 최대
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270209-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270209T210000
+DTEND;TZID=Asia/Seoul:20270209T214500
+SUMMARY:[손 코딩] 39일차 · 계획 명령열과 실행 로그의 편집 거리
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270209/
+URL:https://taesla.github.io/posts/study-20270209/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 39일차 · 계획 명령열과 실행 로그의 편집 거리
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270210-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270210T210000
+DTEND;TZID=Asia/Seoul:20270210T214500
+SUMMARY:[손 코딩] 40일차 · [모의 라이브 코딩] 비용 지도에서 목표까지 최소 비용과 경로
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270210/
+URL:https://taesla.github.io/posts/study-20270210/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 40일차 · [모의 라이브 코딩] 비용 지도에서 목표까지 최소 비용과 경로
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270211-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270211T210000
+DTEND;TZID=Asia/Seoul:20270211T214500
+SUMMARY:[손 코딩] 41일차 · 점과 선분 사이 최소 거리
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270211/
+URL:https://taesla.github.io/posts/study-20270211/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 41일차 · 점과 선분 사이 최소 거리
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270212-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270212T210000
+DTEND;TZID=Asia/Seoul:20270212T214500
+SUMMARY:[손 코딩] 42일차 · 두 선분이 만나는지 판정
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270212/
+URL:https://taesla.github.io/posts/study-20270212/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 42일차 · 두 선분이 만나는지 판정
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270213-paper@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270213T140000
+DTEND;TZID=Asia/Seoul:20270213T170000
+SUMMARY:[논문] 원고·실기 정리 3시간
+DESCRIPTION:커리어 설계 4순위 논문 작업
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[논문] 원고·실기 정리 3시간
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270214-theory@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270214T140000
+DTEND;TZID=Asia/Seoul:20270214T160000
+SUMMARY:[이론] M2 5수업 · 인코더와 휠 오도메트리 + 숙제
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270214/
+URL:https://taesla.github.io/posts/study-20270214/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[이론] M2 5수업 · 인코더와 휠 오도메트리 + 숙제
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270215-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270215T210000
+DTEND;TZID=Asia/Seoul:20270215T214500
+SUMMARY:[손 코딩] 43일차 · 점이 다각형 안에 있는지 판정
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270215/
+URL:https://taesla.github.io/posts/study-20270215/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 43일차 · 점이 다각형 안에 있는지 판정
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270216-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270216T210000
+DTEND;TZID=Asia/Seoul:20270216T214500
+SUMMARY:[손 코딩] 44일차 · 원형 로봇과 다각형 장애물 충돌 검사
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270216/
+URL:https://taesla.github.io/posts/study-20270216/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 44일차 · 원형 로봇과 다각형 장애물 충돌 검사
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270217-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270217T210000
+DTEND;TZID=Asia/Seoul:20270217T214500
+SUMMARY:[손 코딩] 45일차 · 각도 정규화와 최단 회전 차이
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270217/
+URL:https://taesla.github.io/posts/study-20270217/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 45일차 · 각도 정규화와 최단 회전 차이
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270218-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270218T210000
+DTEND;TZID=Asia/Seoul:20270218T214500
+SUMMARY:[손 코딩] 46일차 · 차동구동 엔코더 오도메트리 적분
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270218/
+URL:https://taesla.github.io/posts/study-20270218/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 46일차 · 차동구동 엔코더 오도메트리 적분
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270219-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270219T210000
+DTEND;TZID=Asia/Seoul:20270219T214500
+SUMMARY:[손 코딩] 47일차 · Pure Pursuit 목표점 찾기와 곡률
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270219/
+URL:https://taesla.github.io/posts/study-20270219/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 47일차 · Pure Pursuit 목표점 찾기와 곡률
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270220-paper@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270220T140000
+DTEND;TZID=Asia/Seoul:20270220T170000
+SUMMARY:[논문] 원고·실기 정리 3시간
+DESCRIPTION:커리어 설계 4순위 논문 작업
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[논문] 원고·실기 정리 3시간
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270221-theory@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270221T140000
+DTEND;TZID=Asia/Seoul:20270221T160000
+SUMMARY:[이론] M2 6수업 · 오차는 왜 누적되는가 + 숙제
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270221/
+URL:https://taesla.github.io/posts/study-20270221/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[이론] M2 6수업 · 오차는 왜 누적되는가 + 숙제
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270222-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270222T210000
+DTEND;TZID=Asia/Seoul:20270222T214500
+SUMMARY:[손 코딩] 48일차 · 경로 위 가장 가까운 점과 진행 거리
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270222/
+URL:https://taesla.github.io/posts/study-20270222/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 48일차 · 경로 위 가장 가까운 점과 진행 거리
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270223-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270223T210000
+DTEND;TZID=Asia/Seoul:20270223T214500
+SUMMARY:[손 코딩] 49일차 · 사다리꼴 속도 프로파일
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270223/
+URL:https://taesla.github.io/posts/study-20270223/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 49일차 · 사다리꼴 속도 프로파일
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270224-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270224T210000
+DTEND;TZID=Asia/Seoul:20270224T214500
+SUMMARY:[손 코딩] 50일차 · 자전거 모델 한 스텝 적분
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270224/
+URL:https://taesla.github.io/posts/study-20270224/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 50일차 · 자전거 모델 한 스텝 적분
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270225-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270225T210000
+DTEND;TZID=Asia/Seoul:20270225T214500
+SUMMARY:[손 코딩] 51일차 · Hybrid A* 노드 확장(조향 3개·원호·셀 키)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270225/
+URL:https://taesla.github.io/posts/study-20270225/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 51일차 · Hybrid A* 노드 확장(조향 3개·원호·셀 키)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270226-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270226T210000
+DTEND;TZID=Asia/Seoul:20270226T214500
+SUMMARY:[손 코딩] 52일차 · 점유 격자에서 Bresenham 직선 충돌 검사
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270226/
+URL:https://taesla.github.io/posts/study-20270226/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 52일차 · 점유 격자에서 Bresenham 직선 충돌 검사
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270227-paper@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270227T140000
+DTEND;TZID=Asia/Seoul:20270227T170000
+SUMMARY:[논문] 원고·실기 정리 3시간
+DESCRIPTION:커리어 설계 4순위 논문 작업
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[논문] 원고·실기 정리 3시간
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270228-theory@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270228T140000
+DTEND;TZID=Asia/Seoul:20270228T160000
+SUMMARY:[이론] M3 1수업 · 확률변수\, 기댓값\, 분산\, 공분산 행렬 + 숙제
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270228/
+URL:https://taesla.github.io/posts/study-20270228/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[이론] M3 1수업 · 확률변수\, 기댓값\, 분산\, 공분산 행렬 + 숙제
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270301-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270301T210000
+DTEND;TZID=Asia/Seoul:20270301T214500
+SUMMARY:[손 코딩] 53일차 · RRT 트리 키우기(최근접·steer·충돌 검사)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270301/
+URL:https://taesla.github.io/posts/study-20270301/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 53일차 · RRT 트리 키우기(최근접·steer·충돌 검사)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270302-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270302T210000
+DTEND;TZID=Asia/Seoul:20270302T214500
+SUMMARY:[손 코딩] 54일차 · 가시선으로 격자 경로 단순화
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270302/
+URL:https://taesla.github.io/posts/study-20270302/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 54일차 · 가시선으로 격자 경로 단순화
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270303-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270303T210000
+DTEND;TZID=Asia/Seoul:20270303T214500
+SUMMARY:[손 코딩] 55일차 · 경사 하강으로 경로 매끄럽게 하기
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270303/
+URL:https://taesla.github.io/posts/study-20270303/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 55일차 · 경사 하강으로 경로 매끄럽게 하기
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270304-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270304T210000
+DTEND;TZID=Asia/Seoul:20270304T214500
+SUMMARY:[손 코딩] 56일차 · 칼만 필터 한 번 예측·갱신(위치·속도)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270304/
+URL:https://taesla.github.io/posts/study-20270304/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 56일차 · 칼만 필터 한 번 예측·갱신(위치·속도)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270305-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270305T210000
+DTEND;TZID=Asia/Seoul:20270305T214500
+SUMMARY:[손 코딩] 57일차 · 라이다 스캔을 점유 격자에 표시
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270305/
+URL:https://taesla.github.io/posts/study-20270305/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 57일차 · 라이다 스캔을 점유 격자에 표시
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270306-paper@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270306T140000
+DTEND;TZID=Asia/Seoul:20270306T170000
+SUMMARY:[논문] 원고·실기 정리 3시간
+DESCRIPTION:커리어 설계 4순위 논문 작업
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[논문] 원고·실기 정리 3시간
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270307-theory@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270307T140000
+DTEND;TZID=Asia/Seoul:20270307T160000
+SUMMARY:[이론] M3 2수업 · 가우시안\, 주변·조건부 분포\, 베이즈 정리 + 숙제
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270307/
+URL:https://taesla.github.io/posts/study-20270307/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[이론] M3 2수업 · 가우시안\, 주변·조건부 분포\, 베이즈 정리 + 숙제
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270308-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270308T210000
+DTEND;TZID=Asia/Seoul:20270308T214500
+SUMMARY:[손 코딩] 58일차 · 동적 장애물 등속 예측과 첫 충돌 시각
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270308/
+URL:https://taesla.github.io/posts/study-20270308/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 58일차 · 동적 장애물 등속 예측과 첫 충돌 시각
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270309-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270309T210000
+DTEND;TZID=Asia/Seoul:20270309T214500
+SUMMARY:[손 코딩] 59일차 · 모의 라이브 코딩: 격자 A* 경로를 가시선으로 줄여 길이 보고
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270309/
+URL:https://taesla.github.io/posts/study-20270309/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 59일차 · 모의 라이브 코딩: 격자 A* 경로를 가시선으로 줄여 길이 보고
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270310-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270310T210000
+DTEND;TZID=Asia/Seoul:20270310T214500
+SUMMARY:[손 코딩] 60일차 · 모의 라이브 코딩: DWA 식 속도 후보 평가와 선택
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270310/
+URL:https://taesla.github.io/posts/study-20270310/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 60일차 · 모의 라이브 코딩: DWA 식 속도 후보 평가와 선택
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270311-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270311T210000
+DTEND;TZID=Asia/Seoul:20270311T214500
+SUMMARY:[손 코딩] 61일차 · (문제 준비 중)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270311/
+URL:https://taesla.github.io/posts/study-20270311/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 61일차 · (문제 준비 중)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270312-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270312T210000
+DTEND;TZID=Asia/Seoul:20270312T214500
+SUMMARY:[손 코딩] 62일차 · (문제 준비 중)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270312/
+URL:https://taesla.github.io/posts/study-20270312/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 62일차 · (문제 준비 중)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270313-paper@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270313T140000
+DTEND;TZID=Asia/Seoul:20270313T170000
+SUMMARY:[논문] 원고·실기 정리 3시간
+DESCRIPTION:커리어 설계 4순위 논문 작업
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[논문] 원고·실기 정리 3시간
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270314-theory@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270314T140000
+DTEND;TZID=Asia/Seoul:20270314T160000
+SUMMARY:[이론] M3 3수업 · 공분산 전파와 1차원 칼만필터 + 숙제
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270314/
+URL:https://taesla.github.io/posts/study-20270314/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[이론] M3 3수업 · 공분산 전파와 1차원 칼만필터 + 숙제
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270315-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270315T210000
+DTEND;TZID=Asia/Seoul:20270315T214500
+SUMMARY:[손 코딩] 63일차 · (문제 준비 중)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270315/
+URL:https://taesla.github.io/posts/study-20270315/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 63일차 · (문제 준비 중)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270316-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270316T210000
+DTEND;TZID=Asia/Seoul:20270316T214500
+SUMMARY:[손 코딩] 64일차 · (문제 준비 중)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270316/
+URL:https://taesla.github.io/posts/study-20270316/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 64일차 · (문제 준비 중)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270317-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270317T210000
+DTEND;TZID=Asia/Seoul:20270317T214500
+SUMMARY:[손 코딩] 65일차 · (문제 준비 중)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270317/
+URL:https://taesla.github.io/posts/study-20270317/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 65일차 · (문제 준비 중)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270318-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270318T210000
+DTEND;TZID=Asia/Seoul:20270318T214500
+SUMMARY:[손 코딩] 66일차 · (문제 준비 중)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270318/
+URL:https://taesla.github.io/posts/study-20270318/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 66일차 · (문제 준비 중)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270319-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270319T210000
+DTEND;TZID=Asia/Seoul:20270319T214500
+SUMMARY:[손 코딩] 67일차 · (문제 준비 중)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270319/
+URL:https://taesla.github.io/posts/study-20270319/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 67일차 · (문제 준비 중)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270320-paper@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270320T140000
+DTEND;TZID=Asia/Seoul:20270320T170000
+SUMMARY:[논문] 원고·실기 정리 3시간
+DESCRIPTION:커리어 설계 4순위 논문 작업
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[논문] 원고·실기 정리 3시간
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270321-theory@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270321T140000
+DTEND;TZID=Asia/Seoul:20270321T160000
+SUMMARY:[이론] M3 4수업 · 행렬 칼만필터와 칼만 이득 유도 + 숙제
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270321/
+URL:https://taesla.github.io/posts/study-20270321/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[이론] M3 4수업 · 행렬 칼만필터와 칼만 이득 유도 + 숙제
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270322-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270322T210000
+DTEND;TZID=Asia/Seoul:20270322T214500
+SUMMARY:[손 코딩] 68일차 · (문제 준비 중)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270322/
+URL:https://taesla.github.io/posts/study-20270322/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 68일차 · (문제 준비 중)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270323-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270323T210000
+DTEND;TZID=Asia/Seoul:20270323T214500
+SUMMARY:[손 코딩] 69일차 · (문제 준비 중)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270323/
+URL:https://taesla.github.io/posts/study-20270323/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 69일차 · (문제 준비 중)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270324-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270324T210000
+DTEND;TZID=Asia/Seoul:20270324T214500
+SUMMARY:[손 코딩] 70일차 · (문제 준비 중)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270324/
+URL:https://taesla.github.io/posts/study-20270324/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 70일차 · (문제 준비 중)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270325-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270325T210000
+DTEND;TZID=Asia/Seoul:20270325T214500
+SUMMARY:[손 코딩] 71일차 · (문제 준비 중)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270325/
+URL:https://taesla.github.io/posts/study-20270325/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 71일차 · (문제 준비 중)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270326-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270326T210000
+DTEND;TZID=Asia/Seoul:20270326T214500
+SUMMARY:[손 코딩] 72일차 · (문제 준비 중)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270326/
+URL:https://taesla.github.io/posts/study-20270326/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 72일차 · (문제 준비 중)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270327-paper@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270327T140000
+DTEND;TZID=Asia/Seoul:20270327T170000
+SUMMARY:[논문] 원고·실기 정리 3시간
+DESCRIPTION:커리어 설계 4순위 논문 작업
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[논문] 원고·실기 정리 3시간
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270328-theory@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270328T140000
+DTEND;TZID=Asia/Seoul:20270328T160000
+SUMMARY:[이론] M3 5수업 · 테일러 전개\, 야코비안\, EKF (휠 + IMU) + 숙제
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270328/
+URL:https://taesla.github.io/posts/study-20270328/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[이론] M3 5수업 · 테일러 전개\, 야코비안\, EKF (휠 + IMU) + 숙제
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270329-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270329T210000
+DTEND;TZID=Asia/Seoul:20270329T214500
+SUMMARY:[손 코딩] 73일차 · (문제 준비 중)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270329/
+URL:https://taesla.github.io/posts/study-20270329/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 73일차 · (문제 준비 중)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270330-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270330T210000
+DTEND;TZID=Asia/Seoul:20270330T214500
+SUMMARY:[손 코딩] 74일차 · (문제 준비 중)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270330/
+URL:https://taesla.github.io/posts/study-20270330/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 74일차 · (문제 준비 중)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270331-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270331T210000
+DTEND;TZID=Asia/Seoul:20270331T214500
+SUMMARY:[손 코딩] 75일차 · (문제 준비 중)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270331/
+URL:https://taesla.github.io/posts/study-20270331/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 75일차 · (문제 준비 중)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270401-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270401T210000
+DTEND;TZID=Asia/Seoul:20270401T214500
+SUMMARY:[손 코딩] 76일차 · (문제 준비 중)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270401/
+URL:https://taesla.github.io/posts/study-20270401/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 76일차 · (문제 준비 중)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270402-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270402T210000
+DTEND;TZID=Asia/Seoul:20270402T214500
+SUMMARY:[손 코딩] 77일차 · (문제 준비 중)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270402/
+URL:https://taesla.github.io/posts/study-20270402/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 77일차 · (문제 준비 중)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270403-paper@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270403T140000
+DTEND;TZID=Asia/Seoul:20270403T170000
+SUMMARY:[논문] 원고·실기 정리 3시간
+DESCRIPTION:커리어 설계 4순위 논문 작업
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[논문] 원고·실기 정리 3시간
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270404-theory@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270404T140000
+DTEND;TZID=Asia/Seoul:20270404T160000
+SUMMARY:[이론] M3 6수업 · 마할라노비스 게이팅\, 가관측성\, 오차상태 KF\, 발산 진단 + 숙제
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270404/
+URL:https://taesla.github.io/posts/study-20270404/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[이론] M3 6수업 · 마할라노비스 게이팅\, 가관측성\, 오차상태 KF\, 발산 진단 + 숙제
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270405-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270405T210000
+DTEND;TZID=Asia/Seoul:20270405T214500
+SUMMARY:[손 코딩] 78일차 · (문제 준비 중)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270405/
+URL:https://taesla.github.io/posts/study-20270405/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 78일차 · (문제 준비 중)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270406-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270406T210000
+DTEND;TZID=Asia/Seoul:20270406T214500
+SUMMARY:[손 코딩] 79일차 · (문제 준비 중)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270406/
+URL:https://taesla.github.io/posts/study-20270406/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 79일차 · (문제 준비 중)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270407-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270407T210000
+DTEND;TZID=Asia/Seoul:20270407T214500
+SUMMARY:[손 코딩] 80일차 · (문제 준비 중)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270407/
+URL:https://taesla.github.io/posts/study-20270407/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 80일차 · (문제 준비 중)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270408-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270408T210000
+DTEND;TZID=Asia/Seoul:20270408T214500
+SUMMARY:[손 코딩] 81일차 · (문제 준비 중)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270408/
+URL:https://taesla.github.io/posts/study-20270408/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 81일차 · (문제 준비 중)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270409-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270409T210000
+DTEND;TZID=Asia/Seoul:20270409T214500
+SUMMARY:[손 코딩] 82일차 · (문제 준비 중)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270409/
+URL:https://taesla.github.io/posts/study-20270409/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 82일차 · (문제 준비 중)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270410-paper@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270410T140000
+DTEND;TZID=Asia/Seoul:20270410T170000
+SUMMARY:[논문] 원고·실기 정리 3시간
+DESCRIPTION:커리어 설계 4순위 논문 작업
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[논문] 원고·실기 정리 3시간
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270411-theory@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270411T140000
+DTEND;TZID=Asia/Seoul:20270411T160000
+SUMMARY:[이론] M4 1수업 · 몬테카를로와 중요도 샘플링 + 숙제
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270411/
+URL:https://taesla.github.io/posts/study-20270411/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[이론] M4 1수업 · 몬테카를로와 중요도 샘플링 + 숙제
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270412-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270412T210000
+DTEND;TZID=Asia/Seoul:20270412T214500
+SUMMARY:[손 코딩] 83일차 · (문제 준비 중)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270412/
+URL:https://taesla.github.io/posts/study-20270412/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 83일차 · (문제 준비 중)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270413-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270413T210000
+DTEND;TZID=Asia/Seoul:20270413T214500
+SUMMARY:[손 코딩] 84일차 · (문제 준비 중)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270413/
+URL:https://taesla.github.io/posts/study-20270413/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 84일차 · (문제 준비 중)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270414-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270414T210000
+DTEND;TZID=Asia/Seoul:20270414T214500
+SUMMARY:[손 코딩] 85일차 · (문제 준비 중)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270414/
+URL:https://taesla.github.io/posts/study-20270414/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 85일차 · (문제 준비 중)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:20270415-coding@taesla-study
+DTSTAMP:20261216T104622Z
+DTSTART;TZID=Asia/Seoul:20270415T210000
+DTEND;TZID=Asia/Seoul:20270415T214500
+SUMMARY:[손 코딩] 86일차 · (문제 준비 중)
+DESCRIPTION:오늘 글: https://taesla.github.io/posts/study-20270415/
+URL:https://taesla.github.io/posts/study-20270415/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:[손 코딩] 86일차 · (문제 준비 중)
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
