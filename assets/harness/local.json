@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-16T23:18:22+09:00",
+  "generated_at": "2026-12-17T00:09:42+09:00",
   "source": "claude-sync",
   "tree": {
     "name": "로컬 PC · Claude Code",
@@ -648,7 +648,7 @@
       {
         "name": "세션 기록",
         "kind": "session",
-        "note": "보관 67개 · 최근 7일 14개 · 압축 712.4MB"
+        "note": "보관 67개 · 최근 7일 11개 · 압축 728.5MB"
       },
       {
         "name": "기록",
@@ -671,14 +671,10 @@
     "hook_events": 1,
     "projects": 36,
     "sessions_archived": 67,
-    "sessions_recent7": 14,
+    "sessions_recent7": 11,
     "mcp_servers": 0
   },
   "activity_14d": [
-    {
-      "date": "2026-12-03",
-      "sessions": 4
-    },
     {
       "date": "2026-12-04",
       "sessions": 9
@@ -730,9 +726,19 @@
     {
       "date": "2026-12-16",
       "sessions": 10
+    },
+    {
+      "date": "2026-12-17",
+      "sessions": 0
     }
   ],
   "changes": [
+    {
+      "time": "2026-12-17T00:09:41+09:00",
+      "groups": [
+        "세션 기록"
+      ]
+    },
     {
       "time": "2026-12-16T23:18:21+09:00",
       "groups": [
@@ -846,12 +852,6 @@
     },
     {
       "time": "2026-12-16T21:28:53+09:00",
-      "groups": [
-        "Claude Code 메모리"
-      ]
-    },
-    {
-      "time": "2026-12-16T21:21:04+09:00",
       "groups": [
         "Claude Code 메모리"
       ]
