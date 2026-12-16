@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-17T05:10:13+09:00",
+  "generated_at": "2026-12-17T06:46:03+09:00",
   "source": "claude-sync",
   "tree": {
     "name": "로컬 PC · Claude Code",
@@ -734,6 +734,12 @@
   ],
   "changes": [
     {
+      "time": "2026-12-17T06:46:02+09:00",
+      "groups": [
+        "skills"
+      ]
+    },
+    {
       "time": "2026-12-17T05:10:13+09:00",
       "groups": [
         "세션 기록"
@@ -845,12 +851,6 @@
     },
     {
       "time": "2026-12-16T22:05:50+09:00",
-      "groups": [
-        "Claude Code 메모리"
-      ]
-    },
-    {
-      "time": "2026-12-16T22:03:10+09:00",
       "groups": [
         "Claude Code 메모리"
       ]
