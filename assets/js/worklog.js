@@ -8,6 +8,10 @@
   try { posts = JSON.parse(src ? src.textContent : '[]') || []; } catch (e) { posts = []; }
   posts = posts.filter(function (p) { return p && p.date; })
     .sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+  // 날짜 글(그날 목차)과 그 아래 작업별 글을 나눔. 날짜 수·업무시간은 날짜 글로만 셈
+  var parts = {};
+  posts.filter(function (p) { return p.part; }).forEach(function (p) { (parts[p.date] = parts[p.date] || []).push(p); });
+  posts = posts.filter(function (p) { return !p.part; });
   app.innerHTML = '';
 
   var WD = '일월화수목금토';
@@ -99,6 +103,16 @@
         a.href = p.url;
         li.appendChild(a);
         if (p.hours) li.appendChild(el('span', 'h', fmtH(total(p.hours))));
+        if (parts[p.date]) {
+          var pul = el('ul');
+          parts[p.date].sort(function (a, b) { return a.part - b.part; }).forEach(function (q) {
+            var qli = el('li'), qa = el('a', null, q.title);
+            qa.href = q.url;
+            qli.appendChild(qa);
+            pul.appendChild(qli);
+          });
+          li.appendChild(pul);
+        }
         dul.appendChild(li);
       });
       md.appendChild(dul);

@@ -81,7 +81,8 @@
   </nav>
 
   <!-- 자동 기록 바로가기 (위쪽 메뉴에도 있음) -->
-  {% assign worklog_posts = site.categories.Worklog %}
+  {% assign worklog_posts = site.categories.Worklog | where_exp: 'p', 'p.worklog_part == nil' %}
+  {% assign worklog_parts = site.categories.Worklog | where_exp: 'p', 'p.worklog_part' | sort: 'worklog_part' %}
   <nav class="mm-quick" aria-label="자동 기록">
     <a href="{{ '/worklog/' | relative_url }}"{% if page.url == '/worklog/' %} aria-current="page"{% endif %}>
       <i class="fas fa-clipboard-list fa-fw"></i>업무일지
@@ -153,11 +154,25 @@
                       </summary>
                       <ul>
                         {% for p in s.items %}
+                          {% if p.worklog_part %}{% continue %}{% endif %}
                           <li class="mm-post">
                             <a href="{{ p.url | relative_url }}" title="{{ p.title | escape }}"{% if p.url == page.url %} aria-current="page"{% endif %}>
                               {%- if g.name == 'Worklog' -%}{{ p.date | date: '%m/%d' }} · {% endif -%}
                               {{- p.description | default: p.title -}}
                             </a>
+                            {% if g.name == 'Worklog' %}
+                              {% assign p_day = p.date | date: '%Y-%m-%d' %}
+                              {% assign p_parts = worklog_parts | where_exp: 'q', 'q.path contains p_day' %}
+                              {% if p_parts.size > 0 %}
+                                <ul>
+                                  {% for q in p_parts %}
+                                    <li class="mm-post">
+                                      <a href="{{ q.url | relative_url }}" title="{{ q.description | escape }}"{% if q.url == page.url %} aria-current="page"{% endif %}>{{ q.title }}</a>
+                                    </li>
+                                  {% endfor %}
+                                </ul>
+                              {% endif %}
+                            {% endif %}
                           </li>
                         {% endfor %}
                       </ul>

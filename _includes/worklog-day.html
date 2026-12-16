@@ -1,0 +1,11 @@
+<!-- 같은 날짜의 작업별 글 목록 (worklog_part 순서) -->
+{%- assign day = page.date | date: '%Y-%m-%d' -%}
+{%- assign parts = site.categories.Worklog | where_exp: 'p', 'p.worklog_part' | sort: 'worklog_part' -%}
+<ul>
+{%- for p in parts -%}
+  {%- assign d = p.date | date: '%Y-%m-%d' -%}
+  {%- if d == day -%}
+  <li><a href="{{ p.url | relative_url }}"><strong>{{ p.title }}</strong></a><br>{{ p.description }}</li>
+  {%- endif -%}
+{%- endfor -%}
+</ul>
