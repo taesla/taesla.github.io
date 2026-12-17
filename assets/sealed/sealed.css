@@ -1,0 +1,5 @@
+/* 업무일지 잠금 글 */
+.sealed-msg { padding: 1rem 1.2rem; border: 1px dashed rgba(128,128,128,.5); border-radius: 8px; opacity: .85; }
+.sealed-yt iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 6px; }
+#sealed img, #sealed video { max-width: 100%; height: auto; }
+#sealed table { display: block; overflow-x: auto; }

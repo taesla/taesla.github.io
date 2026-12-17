@@ -81,12 +81,10 @@
   </nav>
 
   <!-- 자동 기록 바로가기 (위쪽 메뉴에도 있음) -->
-  {% assign worklog_posts = site.categories.Worklog | where_exp: 'p', 'p.worklog_part == nil' %}
   {% assign worklog_parts = site.categories.Worklog | where_exp: 'p', 'p.worklog_part' | sort: 'worklog_part' %}
   <nav class="mm-quick" aria-label="자동 기록">
     <a href="{{ '/worklog/' | relative_url }}"{% if page.url == '/worklog/' %} aria-current="page"{% endif %}>
       <i class="fas fa-clipboard-list fa-fw"></i>업무일지
-      <span class="mm-count">{{ worklog_posts | size }}</span>
     </a>
     <a href="{{ '/harness/' | relative_url }}"{% if page.url == '/harness/' %} aria-current="page"{% endif %}>
       <i class="fas fa-sitemap fa-fw"></i>하네스
@@ -105,7 +103,7 @@
     {% assign top_groups = site.posts | group_by_exp: 'p', 'p.categories | first' | sort: 'name', 'last' %}
     <ul class="mm-tree">
       {% for g in top_groups %}
-        {% if g.name == nil or g.name == '' %}{% continue %}{% endif %}
+        {% if g.name == nil or g.name == '' or g.name == 'Worklog' %}{% continue %}{% endif %}{%- comment -%} 업무일지는 잠금 글이라 트리에 안 보임 {%- endcomment -%}
         {% assign g_url = g.name | slugify | url_encode %}
         {% assign g_open = false %}
         {% if cur_top == g.name %}{% assign g_open = true %}{% endif %}
