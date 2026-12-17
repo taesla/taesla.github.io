@@ -33,6 +33,10 @@
       const h1 = document.querySelector("h1"); if (h1) h1.textContent = post.title;
       const sub = document.querySelector(".post-desc, header p.text-muted"); if (sub) sub.textContent = post.description || "";
       box.innerHTML = marked.parse(post.md);
+      for (const t of box.querySelectorAll("table")) {  // 테마 표 모양은 .table-wrapper 안의 표에만 붙음
+        const w = document.createElement("div"); w.className = "table-wrapper";
+        t.replaceWith(w); w.appendChild(t);
+      }
       for (const el of box.querySelectorAll("[data-sealed]")) {  // 그림·영상도 같은 키로 풀어서 붙임
         const m = post.media[el.dataset.sealed];
         if (!m) continue;

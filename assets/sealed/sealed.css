@@ -2,5 +2,9 @@
 .sealed-msg { padding: 1rem 1.2rem; border: 1px dashed rgba(128,128,128,.5); border-radius: 8px; opacity: .85; }
 .sealed-yt iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 6px; }
 #sealed img, #sealed video { max-width: 100%; height: auto; }
-#sealed table { display: block; overflow-x: auto; }
+#sealed .table-wrapper > table { border-collapse: collapse; }
+#sealed .table-wrapper > table td { white-space: normal; min-width: 8rem; vertical-align: top; }  /* 긴 설명 칸은 줄바꿈 */
+#sealed .table-wrapper > table th { background: rgba(37,72,123,.08); }
+#sealed .table-wrapper > table th, #sealed .table-wrapper > table td { border: 1px solid rgba(128,128,128,.3); }
+#sealed .table-wrapper > table tbody tr:nth-child(2n) { background: rgba(128,128,128,.06); }
 .sealed-note { font-size: .85rem; color: var(--text-muted-color, #6c757d); margin-top: 1rem; }
