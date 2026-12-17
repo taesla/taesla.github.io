@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-17T06:46:03+09:00",
+  "generated_at": "2026-12-17T09:53:04+09:00",
   "source": "claude-sync",
   "tree": {
     "name": "로컬 PC · Claude Code",
@@ -184,7 +184,7 @@
       {
         "name": "Claude Code 메모리 (memory/)",
         "kind": "memory",
-        "note": "파일 420개 · 대화하면서 자동으로 쌓임"
+        "note": "파일 421개 · 대화하면서 자동으로 쌓임"
       },
       {
         "name": "자동 메모리 (projects/*/memory)",
@@ -667,7 +667,7 @@
     "skills": 17,
     "agents": 0,
     "commands": 0,
-    "memory_files": 420,
+    "memory_files": 421,
     "hook_events": 1,
     "projects": 36,
     "sessions_archived": 67,
@@ -733,6 +733,12 @@
     }
   ],
   "changes": [
+    {
+      "time": "2026-12-17T09:53:03+09:00",
+      "groups": [
+        "Claude Code 메모리"
+      ]
+    },
     {
       "time": "2026-12-17T06:46:02+09:00",
       "groups": [
@@ -847,12 +853,6 @@
       "groups": [
         "Claude Code 메모리",
         "세션 기록"
-      ]
-    },
-    {
-      "time": "2026-12-16T22:05:50+09:00",
-      "groups": [
-        "Claude Code 메모리"
       ]
     }
   ]
