@@ -44,9 +44,12 @@ layout: page
   <h1 class="ps-lg-2">
     <i class="far fa-folder-open fa-fw text-muted"></i>
     {{ page.title }}
-    <span class="lead text-muted ps-2">{{ page.posts | size }}</span>
+    {% unless page.title == 'Worklog' %}<span class="lead text-muted ps-2">{{ page.posts | size }}</span>{% endunless %}
   </h1>
 
+  {% if page.title == 'Worklog' %}{%- comment -%} 업무일지는 잠금 글: 제목 목록 대신 탭으로 {%- endcomment -%}
+  <p class="px-md-3">업무일지는 링크를 받은 사람만 볼 수 있어요. <a href="{{ '/worklog/' | relative_url }}">업무일지 탭</a></p>
+  {% else %}
   <ul class="content ps-0">
     {% for post in page.posts %}
       <li class="d-flex justify-content-between px-md-3">
@@ -56,4 +59,5 @@ layout: page
       </li>
     {% endfor %}
   </ul>
+  {% endif %}
 </div>

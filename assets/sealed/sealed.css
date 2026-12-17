@@ -3,3 +3,4 @@
 .sealed-yt iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 6px; }
 #sealed img, #sealed video { max-width: 100%; height: auto; }
 #sealed table { display: block; overflow-x: auto; }
+.sealed-note { font-size: .85rem; color: var(--text-muted-color, #6c757d); margin-top: 1rem; }
