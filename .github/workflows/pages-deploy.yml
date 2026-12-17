@@ -35,6 +35,12 @@ jobs:
           # If using the 'assets' git submodule from Chirpy Starter, uncomment above
           # (See: https://github.com/cotes2020/chirpy-starter/tree/main/assets)
 
+      # 업무일지 평문이 들어오면 배포 막음 (원본은 비공개 레포, 여기엔 잠금 글만)
+      - name: Block plaintext worklog
+        run: |
+          bad=$(git ls-files | grep -E '^_posts/.*worklog|^assets/(img|video|files)/worklog/' || true)
+          if [ -n "$bad" ]; then echo "::error::업무일지 평문 파일: $bad"; exit 1; fi
+
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v4
