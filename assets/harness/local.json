@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-18T00:41:39+09:00",
+  "generated_at": "2026-12-18T10:18:31+09:00",
   "source": "claude-sync",
   "tree": {
     "name": "로컬 PC · Claude Code",
@@ -758,14 +758,23 @@
     },
     {
       "date": "2026-12-17",
-      "sessions": 7
+      "sessions": 5
     },
     {
       "date": "2026-12-18",
-      "sessions": 0
+      "sessions": 2
     }
   ],
   "changes": [
+    {
+      "time": "2026-12-18T10:18:31+09:00",
+      "groups": [
+        "claude.json",
+        "plugins",
+        "skills",
+        "기타 설정"
+      ]
+    },
     {
       "time": "2026-12-18T00:41:39+09:00",
       "groups": [
@@ -878,12 +887,6 @@
     },
     {
       "time": "2026-12-17T18:12:33+09:00",
-      "groups": [
-        "프로젝트 데이터"
-      ]
-    },
-    {
-      "time": "2026-12-17T18:06:50+09:00",
       "groups": [
         "프로젝트 데이터"
       ]
