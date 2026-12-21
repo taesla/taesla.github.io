@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-21T10:50:44+09:00",
+  "generated_at": "2026-12-21T11:50:46+09:00",
   "source": "claude-sync",
   "tree": {
     "name": "로컬 PC · Claude Code",
@@ -184,7 +184,7 @@
       {
         "name": "Claude Code 메모리 (memory/)",
         "kind": "memory",
-        "note": "파일 427개 · 대화하면서 자동으로 쌓임"
+        "note": "파일 428개 · 대화하면서 자동으로 쌓임"
       },
       {
         "name": "자동 메모리 (projects/*/memory)",
@@ -692,7 +692,7 @@
       {
         "name": "세션 기록",
         "kind": "session",
-        "note": "보관 70개 · 최근 7일 15개 · 압축 797.6MB"
+        "note": "보관 71개 · 최근 7일 15개 · 압축 798.3MB"
       },
       {
         "name": "기록",
@@ -711,10 +711,10 @@
     "skills": 17,
     "agents": 0,
     "commands": 0,
-    "memory_files": 427,
+    "memory_files": 428,
     "hook_events": 1,
     "projects": 40,
-    "sessions_archived": 70,
+    "sessions_archived": 71,
     "sessions_recent7": 15,
     "mcp_servers": 0
   },
@@ -777,6 +777,49 @@
     }
   ],
   "changes": [
+    {
+      "time": "2026-12-21T11:50:45+09:00",
+      "groups": [
+        "세션 기록"
+      ]
+    },
+    {
+      "time": "2026-12-21T11:43:58+09:00",
+      "groups": [
+        "Claude Code 메모리"
+      ]
+    },
+    {
+      "time": "2026-12-21T11:40:21+09:00",
+      "groups": [
+        "Claude Code 메모리"
+      ]
+    },
+    {
+      "time": "2026-12-21T11:27:07+09:00",
+      "groups": [
+        "Claude Code 메모리"
+      ]
+    },
+    {
+      "time": "2026-12-21T11:23:30+09:00",
+      "groups": [
+        "Claude Code 메모리",
+        "프로젝트 데이터"
+      ]
+    },
+    {
+      "time": "2026-12-21T11:20:20+09:00",
+      "groups": [
+        "Claude Code 메모리"
+      ]
+    },
+    {
+      "time": "2026-12-21T11:00:03+09:00",
+      "groups": [
+        "Claude Code 메모리"
+      ]
+    },
     {
       "time": "2026-12-21T10:50:44+09:00",
       "groups": [
@@ -861,52 +904,6 @@
       "time": "2026-12-21T09:57:09+09:00",
       "groups": [
         "plugins"
-      ]
-    },
-    {
-      "time": "2026-12-21T09:52:58+09:00",
-      "groups": [
-        "claude.json",
-        "plugins",
-        "skills",
-        "기타 설정",
-        "프로젝트 데이터"
-      ]
-    },
-    {
-      "time": "2026-12-21T09:50:38+09:00",
-      "groups": [
-        "세션 기록"
-      ]
-    },
-    {
-      "time": "2026-12-18T19:35:34+09:00",
-      "groups": [
-        "세션 기록"
-      ]
-    },
-    {
-      "time": "2026-12-18T19:37:37+09:00",
-      "groups": [
-        "Claude Code 메모리"
-      ]
-    },
-    {
-      "time": "2026-12-18T19:36:01+09:00",
-      "groups": [
-        "프로젝트 데이터"
-      ]
-    },
-    {
-      "time": "2026-12-18T19:34:26+09:00",
-      "groups": [
-        "프로젝트 데이터"
-      ]
-    },
-    {
-      "time": "2026-12-18T19:32:50+09:00",
-      "groups": [
-        "Claude Code 메모리"
       ]
     }
   ]
