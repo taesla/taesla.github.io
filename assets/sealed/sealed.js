@@ -35,6 +35,62 @@
     return { md: parts.join(""), restore: (html) => html.replace(/MATHSLOT(\d+)X/g, (_, k) => esc(saved[+k])) };
   }
 
+  // 나무위키식 각주: 본문 [^이름] → [1], 정의 줄 [^이름]: 설명 → 글 끝 각주 목록
+  function footnotes(md) {
+    const defs = {}, order = [];
+    md = md.replace(/^\[\^([^\]]+)\]:[ \t]*(.+)$/gm, (_, id, t) => { defs[id] = t; return ""; });
+    md = md.replace(/\[\^([^\]]+)\](?!:)/g, (m, id) => {
+      if (!(id in defs)) return m;
+      if (!order.includes(id)) order.push(id);
+      const n = order.indexOf(id) + 1;
+      return `<sup class="wiki-fn-ref"><a href="#fn-${n}" id="fnref-${n}">[${n}]</a></sup>`;
+    });
+    if (order.length) md += '\n\n<div class="wiki-fn">' + order.map((id, i) =>
+      `<p id="fn-${i + 1}"><a href="#fnref-${i + 1}">[${i + 1}]</a> ${marked.parseInline(defs[id])}</p>`).join("") + "</div>\n";
+    return md;
+  }
+
+  // 나무위키식 화면: 번호 제목 · 목차 상자 · 글 안 이동(주소 # 는 키라서 바꾸지 않음)
+  function wikify(box) {
+    const hs = [...box.querySelectorAll("h2, h3, h4")];
+    const NUM = /^(\d+(?:\.\d+)*)\.?\s+/;
+    const authored = hs.some((h) => NUM.test(h.textContent));
+    const cnt = [0, 0, 0];
+    const items = [];
+    for (const h of hs) {
+      const lv = +h.tagName[1] - 2;
+      let num;
+      const m = h.textContent.match(NUM);
+      if (authored) {
+        if (!m) continue;  // 번호 없는 제목(지도·영상 등)은 목차에서 뺌
+        num = m[1];
+        h.innerHTML = h.innerHTML.replace(/^(\d+(?:\.\d+)*)\.?\s+/, "");
+      } else {
+        cnt[lv]++; for (let k = lv + 1; k < 3; k++) cnt[k] = 0;
+        num = cnt.slice(0, lv + 1).join(".");
+      }
+      h.id = "s-" + num;
+      h.insertAdjacentHTML("afterbegin", `<a class="wiki-num" href="#wiki-toc">${num}.</a> `);
+      items.push({ lv, num, text: h.textContent.replace(/^\S+\s/, "") });
+    }
+    if (items.filter((i) => i.lv === 0).length >= 3) {
+      const toc = document.createElement("nav");
+      toc.className = "wiki-toc"; toc.id = "wiki-toc";
+      toc.innerHTML = '<div class="wiki-toc-title">목차</div>' + items.map((i) =>
+        `<div class="wiki-toc-l${i.lv}"><a href="#s-${i.num}">${i.num}.</a> ${i.text}</div>`).join("");
+      const first = box.querySelector("h2");
+      first.before(toc);
+    }
+    box.addEventListener("click", (e) => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      const t = document.getElementById(decodeURIComponent(a.getAttribute("href").slice(1)));
+      if (!t) return;
+      e.preventDefault();
+      t.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
+
   async function openPost(box) {
     if (!keyText && remembered) keyText = await postKeyFromMaster(box.dataset.src.split("/").slice(-2)[0]);
     if (!keyText) { box.innerHTML = LOCK; return; }
@@ -45,11 +101,12 @@
       const h1 = document.querySelector("h1"); if (h1) h1.textContent = post.title;
       const sub = document.querySelector(".post-desc, header p.text-muted"); if (sub) sub.textContent = post.description || "";
       const math = protectMath(post.md);
-      box.innerHTML = math.restore(marked.parse(math.md));
+      box.innerHTML = math.restore(marked.parse(footnotes(math.md)));
       for (const t of box.querySelectorAll("table")) {  // 테마 표 모양은 .table-wrapper 안의 표에만 붙음
         const w = document.createElement("div"); w.className = "table-wrapper";
         t.replaceWith(w); w.appendChild(t);
       }
+      wikify(box);
       for (const el of box.querySelectorAll("[data-sealed]")) {  // 그림·영상도 같은 키로 풀어서 붙임
         const m = post.media[el.dataset.sealed];
         if (!m) continue;

@@ -8,3 +8,28 @@
 #sealed .table-wrapper > table th, #sealed .table-wrapper > table td { border: 1px solid rgba(128,128,128,.3); }
 #sealed .table-wrapper > table tbody tr:nth-child(2n) { background: rgba(128,128,128,.06); }
 .sealed-note { font-size: .85rem; color: var(--text-muted-color, #6c757d); margin-top: 1rem; }
+/* 나무위키식 글 모양: 정보 상자 · 목차 · 번호 제목 · 각주 · 접기 */
+#sealed h2 { border-bottom: 1px solid rgba(128,128,128,.35); padding-bottom: .3rem; margin-top: 2.2rem; }
+#sealed h3 { margin-top: 1.6rem; }
+#sealed .wiki-num { color: #25487b; text-decoration: none; margin-right: .25rem; }
+[data-mode="dark"] #sealed .wiki-num { color: #7fa6dc; }
+#sealed .wiki-toc { display: inline-block; min-width: 16rem; max-width: 100%; border: 1px solid rgba(128,128,128,.35); border-radius: 6px; padding: .7rem 1.1rem; margin: .5rem 0 1rem; background: rgba(128,128,128,.04); }
+#sealed .wiki-toc-title { font-weight: 700; margin-bottom: .35rem; }
+#sealed .wiki-toc a { color: #25487b; text-decoration: none; }
+[data-mode="dark"] #sealed .wiki-toc a { color: #7fa6dc; }
+#sealed .wiki-toc-l0 { margin: .15rem 0; }
+#sealed .wiki-toc-l1 { margin: .1rem 0 .1rem 1.3rem; font-size: .95em; }
+#sealed .wiki-toc-l2 { margin: .1rem 0 .1rem 2.6rem; font-size: .9em; }
+#sealed .wiki-info { float: right; width: 22rem; max-width: 100%; margin: 0 0 1rem 1.2rem; }
+#sealed .wiki-info table { width: 100%; font-size: .9rem; }
+#sealed .wiki-info td { min-width: 0; }
+#sealed .wiki-info th { text-align: center; background: #25487b; color: #fff; }
+#sealed h2 { clear: both; }
+@media (max-width: 768px) { #sealed .wiki-info { float: none; width: 100%; margin: 0 0 1rem; } }
+#sealed .wiki-fn-ref a { text-decoration: none; font-size: .8em; }
+#sealed .wiki-fn { margin-top: 2.5rem; padding-top: .8rem; border-top: 1px solid rgba(128,128,128,.35); font-size: .88rem; }
+#sealed .wiki-fn p { margin: .25rem 0; }
+#sealed details { border: 1px solid rgba(128,128,128,.35); border-radius: 6px; padding: .4rem .9rem; margin: .8rem 0; }
+#sealed details > summary { cursor: pointer; font-weight: 600; color: #25487b; }
+[data-mode="dark"] #sealed details > summary { color: #7fa6dc; }
+#sealed details[open] > summary { margin-bottom: .5rem; }
