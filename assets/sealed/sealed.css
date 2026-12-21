@@ -20,12 +20,11 @@
 #sealed .wiki-toc-l0 { margin: .15rem 0; }
 #sealed .wiki-toc-l1 { margin: .1rem 0 .1rem 1.3rem; font-size: .95em; }
 #sealed .wiki-toc-l2 { margin: .1rem 0 .1rem 2.6rem; font-size: .9em; }
-#sealed .wiki-info { float: right; width: 22rem; max-width: 100%; margin: 0 0 1rem 1.2rem; }
+#sealed .wiki-info { max-width: 38rem; margin: .5rem 0 1rem; }
 #sealed .wiki-info table { width: 100%; font-size: .9rem; }
-#sealed .wiki-info td { min-width: 0; }
-#sealed .wiki-info th { text-align: center; background: #25487b; color: #fff; }
-#sealed h2 { clear: both; }
-@media (max-width: 768px) { #sealed .wiki-info { float: none; width: 100%; margin: 0 0 1rem; } }
+#sealed .wiki-info .table-wrapper > table td { min-width: 0; }
+#sealed .wiki-info .table-wrapper > table td:first-child { width: 6rem; font-weight: 600; white-space: nowrap; }
+#sealed .wiki-info .table-wrapper > table th { text-align: center; background: #25487b; color: #fff; font-size: 1rem; }
 #sealed .wiki-fn-ref a { text-decoration: none; font-size: .8em; }
 #sealed .wiki-fn { margin-top: 2.5rem; padding-top: .8rem; border-top: 1px solid rgba(128,128,128,.35); font-size: .88rem; }
 #sealed .wiki-fn p { margin: .25rem 0; }
