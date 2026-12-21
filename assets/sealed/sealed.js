@@ -23,6 +23,18 @@
   const text = (buf) => new TextDecoder().decode(buf);
   const loadScript = (src) => new Promise((ok, fail) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = fail; document.body.appendChild(s); });
 
+  // 수식은 marked 가 건드리기 전에 떼어 두었다가 그대로 돌려놓는다(\\ · \, · _ · | 가 깨지지 않게). 코드는 건드리지 않는다.
+  function protectMath(md) {
+    const saved = [];
+    const keep = (m) => { saved.push(m); return "MATHSLOT" + (saved.length - 1) + "X"; };
+    const parts = md.split(/(```[\s\S]*?```|`[^`\n]*`)/);
+    for (let i = 0; i < parts.length; i += 2) {
+      parts[i] = parts[i].replace(/\$\$[\s\S]+?\$\$/g, keep).replace(/\$(?!\s)[^$\n]+?(?<!\s)\$/g, keep);
+    }
+    const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return { md: parts.join(""), restore: (html) => html.replace(/MATHSLOT(\d+)X/g, (_, k) => esc(saved[+k])) };
+  }
+
   async function openPost(box) {
     if (!keyText && remembered) keyText = await postKeyFromMaster(box.dataset.src.split("/").slice(-2)[0]);
     if (!keyText) { box.innerHTML = LOCK; return; }
@@ -32,7 +44,8 @@
       document.title = post.title + " | " + document.title.split(" | ").pop();
       const h1 = document.querySelector("h1"); if (h1) h1.textContent = post.title;
       const sub = document.querySelector(".post-desc, header p.text-muted"); if (sub) sub.textContent = post.description || "";
-      box.innerHTML = marked.parse(post.md);
+      const math = protectMath(post.md);
+      box.innerHTML = math.restore(marked.parse(math.md));
       for (const t of box.querySelectorAll("table")) {  // 테마 표 모양은 .table-wrapper 안의 표에만 붙음
         const w = document.createElement("div"); w.className = "table-wrapper";
         t.replaceWith(w); w.appendChild(t);
