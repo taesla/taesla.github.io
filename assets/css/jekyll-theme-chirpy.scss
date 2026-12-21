@@ -510,6 +510,35 @@ main > h1,
     overflow-wrap: anywhere;
   }
 
+  /* 본문 글줄: 17px·줄 간격 1.7·한 줄 한글 약 40자(글쓰기_가이드 4.7).
+     넓은 화면에서도 글줄만 이 폭으로 두고, 그림·표·코드는 본문 폭 전체를 씀 */
+  font-size: 1.0625rem;
+  line-height: 1.7;
+
+  > p, > ul, > ol, > blockquote, > dl, > details,
+  > div:not(.table-wrapper):not([class*='language-']) > p {
+    max-width: 42em;
+  }
+
+  > p {
+    margin-bottom: 1.25em;
+  }
+
+  li + li {
+    margin-top: 0.3em;
+  }
+
+  /* 코드 블록: 15px·줄 간격 1.6 */
+  div[class*='language-'] pre,
+  div[class*='language-'] code {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 576px) {
+    font-size: 1rem;
+  }
+
   /* 안내 상자: 진한 색 대신 옅은 배경 + 왼쪽 색 띠 */
   blockquote[class^='prompt-'] {
     border-left: 3px solid var(--mm-rule);
