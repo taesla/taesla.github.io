@@ -126,6 +126,15 @@
   }
 
   // 말풍선: 밑줄 말(.eqref 식, .tip 용어)에 마우스를 올리거나 누르면 화면 위 떠 있는 상자로 보여 줌(표 안에서도 안 잘리게 고정 위치)
+  // 「12-07~12-11 … 0.1~0.2」 처럼 물결표 두 개가 취소선이 되지 않게: 취소선은 ~~두 개~~ 만
+  function tildeOnlyDouble() {
+    if (marked.__wlTilde) return; marked.__wlTilde = true;
+    marked.use({ tokenizer: { del(src) {
+      const m = /^~~(?=[^\s~])([\s\S]*?[^\s~])~~(?!~)/.exec(src);
+      return m ? { type: "del", raw: m[0], text: m[1], tokens: this.lexer.inlineTokens(m[1]) } : undefined;
+    } } });
+  }
+
   function tooltips(box) {
     const pop = document.createElement("div"); pop.id = "wl-pop"; document.body.appendChild(pop);
     let timer = 0;
@@ -143,7 +152,7 @@
     // 식·용어 말풍선: 숨겨 둔 풀이를 보여 줌
     for (const el of box.querySelectorAll(".eqref, .tip")) {
       const body = el.querySelector(":scope > .eqref-tip, :scope > .tip-body"); if (!body) continue;
-      const show = () => { keep(); pop.classList.remove("wl-pop-link"); pop.innerHTML = body.innerHTML; place(el); };
+      const show = () => { keep(); pop.classList.toggle("wl-pop-link", !!body.querySelector("a")); pop.innerHTML = body.innerHTML; place(el); };
       el.addEventListener("mouseenter", show); el.addEventListener("mouseleave", later);
       el.addEventListener("focus", show); el.addEventListener("blur", later);
     }
@@ -171,6 +180,7 @@
       const h1 = document.querySelector("h1"); if (h1) h1.textContent = post.title;
       const sub = document.querySelector(".post-desc, header p.text-muted"); if (sub) sub.textContent = post.description || "";
       const math = protectMath(post.md);
+      tildeOnlyDouble();
       box.innerHTML = math.restore(marked.parse(footnotes(math.md)));
       for (const t of box.querySelectorAll("table")) {  // 테마 표 모양은 .table-wrapper 안의 표에만 붙음
         const w = document.createElement("div"); w.className = "table-wrapper";
