@@ -32,3 +32,34 @@
 #sealed details > summary { cursor: pointer; font-weight: 600; color: #25487b; }
 [data-mode="dark"] #sealed details > summary { color: #7fa6dc; }
 #sealed details[open] > summary { margin-bottom: .5rem; }
+/* 앞 절 식 다시 부르기: 밑줄 말에 마우스를 올리면(또는 눌러 초점) 그 식이 말풍선으로 뜬다 */
+#sealed .eqref { position: relative; border-bottom: 1px dashed #25487b; cursor: help; }
+#sealed .eqref-tip { visibility: hidden; opacity: 0; position: absolute; left: 0; bottom: calc(100% + 6px); z-index: 30;
+  min-width: 14rem; max-width: min(36rem, 90vw); padding: .45rem .75rem; border-radius: 6px; white-space: normal;
+  background: var(--main-bg, #fff); border: 1px solid #25487b; box-shadow: 0 2px 8px rgba(0,0,0,.18);
+  font-size: .95rem; transition: opacity .12s; }
+#sealed .eqref:hover .eqref-tip, #sealed .eqref:focus .eqref-tip { visibility: visible; opacity: 1; }
+[data-mode="dark"] #sealed .eqref { border-bottom-color: #7fa6dc; }
+[data-mode="dark"] #sealed .eqref-tip { border-color: #7fa6dc; }
+/* 코드 상자: 머리띠(언어·복사) + 줄 번호 + 색. 한글 주석이 벌어지지 않게 한글 고정폭 글꼴 */
+#sealed .codebox { margin: 1rem 0 1.2rem; border: 1px solid rgba(128,128,128,.3); border-radius: 8px; overflow: hidden; background: #f7f8fa; }
+#sealed .codebox-head { display: flex; justify-content: space-between; align-items: center; padding: .3rem .8rem; background: #25487b; color: #fff; font-size: .8rem; font-weight: 600; }
+#sealed .codebox-head button { border: 1px solid rgba(255,255,255,.5); background: transparent; color: #fff; border-radius: 4px; font-size: .75rem; padding: .05rem .5rem; cursor: pointer; }
+#sealed .codebox-body { display: flex; }
+#sealed .codebox pre { margin: 0; padding: .75rem .9rem; background: transparent; border: 0; border-radius: 0; overflow-x: auto; flex: 1;
+  font-family: "Nanum Gothic Coding", "D2Coding", "Noto Sans Mono CJK KR", monospace; font-size: .9rem; line-height: 1.65; }
+#sealed .codebox pre code { font-family: inherit; font-size: inherit; background: none; padding: 0; white-space: pre; }
+#sealed .codebox pre.codebox-num { flex: 0 0 auto; padding-right: .6rem; text-align: right; color: #9aa3ad; user-select: none; border-right: 1px solid rgba(128,128,128,.25); overflow: hidden; }
+#sealed .hljs-comment { color: #6a737d; font-style: normal; }
+#sealed .hljs-keyword, #sealed .hljs-type, #sealed .hljs-meta { color: #c0392b; }
+#sealed .hljs-built_in, #sealed .hljs-literal { color: #005cc5; }
+#sealed .hljs-number { color: #b35900; }
+#sealed .hljs-string { color: #22863a; }
+#sealed .hljs-title, #sealed .hljs-title.function_ { color: #6f42c1; }
+[data-mode="dark"] #sealed .codebox { background: #1e2228; }
+[data-mode="dark"] #sealed .hljs-comment { color: #8b949e; }
+[data-mode="dark"] #sealed .hljs-keyword, [data-mode="dark"] #sealed .hljs-type, [data-mode="dark"] #sealed .hljs-meta { color: #ff7b72; }
+[data-mode="dark"] #sealed .hljs-built_in, [data-mode="dark"] #sealed .hljs-literal { color: #79c0ff; }
+[data-mode="dark"] #sealed .hljs-number { color: #ffa657; }
+[data-mode="dark"] #sealed .hljs-string { color: #a5d6ff; }
+[data-mode="dark"] #sealed .hljs-title, [data-mode="dark"] #sealed .hljs-title.function_ { color: #d2a8ff; }

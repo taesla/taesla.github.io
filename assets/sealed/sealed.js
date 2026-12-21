@@ -91,6 +91,36 @@
     });
   }
 
+  // 코드 상자: 색 입히기(highlight.js) · 줄 번호 · 언어 이름 · 복사 단추 (코드 설명 사이트들이 흔히 쓰는 모양)
+  const HLJS = "https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js";
+  const CODE_FONT = "https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding:wght@400;700&display=swap";
+  const LANG = { cpp: "C++", c: "C", python: "Python", py: "Python", bash: "Bash", sh: "Shell", yaml: "YAML", json: "JSON", js: "JavaScript", rust: "Rust" };
+  async function decorateCode(box) {
+    const codes = [...box.querySelectorAll("pre > code")];
+    if (!codes.length) return;
+    if (!document.querySelector(`link[href="${CODE_FONT}"]`)) {
+      const l = document.createElement("link"); l.rel = "stylesheet"; l.href = CODE_FONT; document.head.appendChild(l);
+    }
+    if (!window.hljs) { try { await loadScript(HLJS); } catch (e) { /* 색 없이 보여 줌 */ } }
+    for (const code of codes) {
+      const pre = code.parentElement;
+      const lang = (code.className.match(/language-(\S+)/) || [])[1] || "";
+      if (window.hljs && lang && hljs.getLanguage(lang)) hljs.highlightElement(code);
+      const n = code.textContent.replace(/\n$/, "").split("\n").length;
+      const wrap = document.createElement("div"); wrap.className = "codebox";
+      const head = document.createElement("div"); head.className = "codebox-head";
+      head.innerHTML = `<span>${LANG[lang] || lang || "코드"}</span><button type="button">복사</button>`;
+      head.querySelector("button").onclick = async (e) => {
+        await navigator.clipboard.writeText(code.textContent);
+        e.target.textContent = "복사됨"; setTimeout(() => (e.target.textContent = "복사"), 1200);
+      };
+      const body = document.createElement("div"); body.className = "codebox-body";
+      const gutter = document.createElement("pre"); gutter.className = "codebox-num"; gutter.setAttribute("aria-hidden", "true");
+      gutter.textContent = Array.from({ length: n }, (_, i) => i + 1).join("\n");
+      pre.replaceWith(wrap); body.append(gutter, pre); wrap.append(head, body);
+    }
+  }
+
   async function openPost(box) {
     if (!keyText && remembered) keyText = await postKeyFromMaster(box.dataset.src.split("/").slice(-2)[0]);
     if (!keyText) { box.innerHTML = LOCK; return; }
@@ -107,6 +137,7 @@
         t.replaceWith(w); w.appendChild(t);
       }
       wikify(box);
+      await decorateCode(box);
       for (const el of box.querySelectorAll("[data-sealed]")) {  // 그림·영상도 같은 키로 풀어서 붙임
         const m = post.media[el.dataset.sealed];
         if (!m) continue;
