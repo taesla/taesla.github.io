@@ -93,7 +93,7 @@
 
   // 코드 상자: 색 입히기(highlight.js) · 줄 번호 · 언어 이름 · 복사 단추 (코드 설명 사이트들이 흔히 쓰는 모양)
   const HLJS = "https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js";
-  const CODE_FONT = "https://fonts.googleapis.com/css2?family=Nanum+Gothic+Coding:wght@400;700&display=swap";
+  const CODE_FONT = "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Nanum+Gothic+Coding:wght@400;700&display=swap";
   const LANG = { cpp: "C++", c: "C", python: "Python", py: "Python", bash: "Bash", sh: "Shell", yaml: "YAML", json: "JSON", js: "JavaScript", rust: "Rust" };
   async function decorateCode(box) {
     const codes = [...box.querySelectorAll("pre > code")];
@@ -106,19 +106,59 @@
       const pre = code.parentElement;
       const lang = (code.className.match(/language-(\S+)/) || [])[1] || "";
       if (window.hljs && lang && hljs.getLanguage(lang)) hljs.highlightElement(code);
-      const n = code.textContent.replace(/\n$/, "").split("\n").length;
+      // 줄마다 감싸 줄 번호를 같은 줄 상자 안에 둠(한글 글꼴이 섞여도 번호와 코드 높이가 어긋나지 않게)
+      const raw = code.textContent;  // 복사용 원문(줄바꿈 그대로)
+      const open = [];
+      code.innerHTML = code.innerHTML.replace(/\n$/, "").split("\n").map((line) => {
+        const pre = open.join("");
+        for (const m of line.matchAll(/<span[^>]*>|<\/span>/g)) m[0][1] === "/" ? open.pop() : open.push(m[0]);
+        return `<span class="ln">${pre}${line}${"</span>".repeat(open.length)}</span>`;
+      }).join("");
       const wrap = document.createElement("div"); wrap.className = "codebox";
       const head = document.createElement("div"); head.className = "codebox-head";
-      head.innerHTML = `<span>${LANG[lang] || lang || "코드"}</span><button type="button">복사</button>`;
+      head.innerHTML = `<span class="codebox-dots"><i></i><i></i><i></i></span><span class="codebox-lang">${LANG[lang] || lang || "코드"}</span><button type="button">복사</button>`;
       head.querySelector("button").onclick = async (e) => {
-        await navigator.clipboard.writeText(code.textContent);
+        await navigator.clipboard.writeText(raw);
         e.target.textContent = "복사됨"; setTimeout(() => (e.target.textContent = "복사"), 1200);
       };
-      const body = document.createElement("div"); body.className = "codebox-body";
-      const gutter = document.createElement("pre"); gutter.className = "codebox-num"; gutter.setAttribute("aria-hidden", "true");
-      gutter.textContent = Array.from({ length: n }, (_, i) => i + 1).join("\n");
-      pre.replaceWith(wrap); body.append(gutter, pre); wrap.append(head, body);
+      pre.replaceWith(wrap); wrap.append(head, pre);
     }
+  }
+
+  // 말풍선: 밑줄 말(.eqref 식, .tip 용어)에 마우스를 올리거나 누르면 화면 위 떠 있는 상자로 보여 줌(표 안에서도 안 잘리게 고정 위치)
+  function tooltips(box) {
+    const pop = document.createElement("div"); pop.id = "wl-pop"; document.body.appendChild(pop);
+    let timer = 0;
+    const place = (el) => {
+      pop.style.display = "block";
+      const r = el.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, m = 8;
+      pop.style.left = Math.min(Math.max(m, r.left), window.innerWidth - w - m) + "px";
+      let y = r.top - h - 8; if (y < m) y = r.bottom + 8;
+      pop.style.top = y + "px";
+    };
+    const hide = () => { pop.style.display = "none"; pop.classList.remove("wl-pop-link"); };
+    const later = () => { clearTimeout(timer); timer = setTimeout(hide, 250); };
+    const keep = () => clearTimeout(timer);
+    pop.addEventListener("mouseenter", keep); pop.addEventListener("mouseleave", later);
+    // 식·용어 말풍선: 숨겨 둔 풀이를 보여 줌
+    for (const el of box.querySelectorAll(".eqref, .tip")) {
+      const body = el.querySelector(":scope > .eqref-tip, :scope > .tip-body"); if (!body) continue;
+      const show = () => { keep(); pop.classList.remove("wl-pop-link"); pop.innerHTML = body.innerHTML; place(el); };
+      el.addEventListener("mouseenter", show); el.addEventListener("mouseleave", later);
+      el.addEventListener("focus", show); el.addEventListener("blur", later);
+    }
+    // 출처 각주 [n]: 글 끝 각주 내용(설명 + 누를 수 있는 링크)을 말풍선으로
+    for (const a of box.querySelectorAll(".wiki-fn-ref a")) {
+      const fn = document.getElementById(a.getAttribute("href").slice(1)); if (!fn) continue;
+      const show = () => {
+        keep(); const c = fn.cloneNode(true); c.querySelector("a[href^='#fnref']")?.remove();
+        pop.innerHTML = `<div class="wl-pop-head">출처 ${a.textContent}</div>` + c.innerHTML;
+        pop.classList.add("wl-pop-link"); place(a);
+      };
+      a.addEventListener("mouseenter", show); a.addEventListener("mouseleave", later);
+      a.addEventListener("focus", show); a.addEventListener("blur", later);
+    }
+    window.addEventListener("scroll", hide, { passive: true });
   }
 
   async function openPost(box) {
@@ -144,6 +184,7 @@
         const url = URL.createObjectURL(new Blob([await dec(m.src)], { type: m.type }));
         el.tagName === "A" ? (el.href = url) : (el.src = url);
       }
+      tooltips(box);
       if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([box]);
     } catch (err) {
       box.innerHTML = '<p class="sealed-msg">🔒 키가 맞지 않아 열 수 없습니다. 받은 링크 전체(# 뒤까지)를 확인하세요.</p>';
