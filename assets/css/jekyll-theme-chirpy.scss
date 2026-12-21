@@ -578,7 +578,25 @@ blockquote {
   border-left-color: var(--mm-rule);
 }
 
-/* ── 오른쪽 패널 (최근 글 · 인기 태그 · 목차) ── */
+/* ── 오른쪽 패널: 최근 업데이트·인기 태그는 빼고 글 목차만 남김 ── */
+#panel-wrapper > .access {
+  display: none !important;
+}
+
+/* 목차 없는 화면(홈·업무일지·분류)은 오른쪽 칸을 없애고 본문을 끝까지 넓힘 */
+#main-wrapper:not(:has(#toc-wrapper)) {
+  #panel-wrapper {
+    display: none !important;
+  }
+
+  main,
+  #tail-wrapper {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
 #panel-wrapper {
   font-size: 0.85rem;
 
