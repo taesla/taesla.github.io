@@ -9,3 +9,7 @@
     });
   });
 </script>
+<!-- 말풍선(앞 식 다시 보기·용어 풀이·출처): 머리말에 tips: true 인 글만 -->
+{% if page.tips %}
+<script defer src="{{ '/assets/js/tips.js' | relative_url }}"></script>
+{% endif %}

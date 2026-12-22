@@ -962,3 +962,49 @@ footer.mm-footer {
     pointer-events: none;
   }
 }
+
+/* ── 본문 말풍선(tips.js)·유도 접기 ── */
+.content .eqref,
+.content .tip {
+  border-bottom: 1.5px dashed var(--mm-link);
+  cursor: help;
+}
+
+.content .tip {
+  border-bottom-style: dotted;
+}
+
+.content .eqref-tip,
+.content .tip-body {
+  display: none;
+}
+
+#tip-pop {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  max-width: min(34rem, 92vw);
+  max-height: 60vh;
+  overflow: auto;
+  padding: .6rem .85rem;
+  border: 1px solid var(--mm-link);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--mm-text);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, .18);
+  font-size: .92rem;
+  line-height: 1.6;
+
+  p { margin: 0; }
+  a { color: var(--mm-link); text-decoration: underline; word-break: break-all; }
+  .tip-pop-head { font-size: .78rem; font-weight: 700; color: var(--mm-muted); }
+}
+
+.content details.deriv {
+  margin: .8rem 0 1.2rem;
+  padding: .4rem .9rem;
+  border: 1px solid var(--mm-rule);
+  border-radius: 6px;
+
+  > summary { cursor: pointer; font-weight: 600; color: var(--mm-link); }
+}
