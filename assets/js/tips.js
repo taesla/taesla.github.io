@@ -6,14 +6,18 @@ document.addEventListener('DOMContentLoaded', () => {
   pop.id = 'tip-pop';
   document.body.appendChild(pop);
   let timer = 0;
+  let shownAt = 0;   // 띄운 직후의 스크롤(포커스 이동)은 닫지 않으려고 적어 둠
+  let owner = null;  // 지금 말풍선을 띄운 요소
 
-  const hide = () => { pop.style.display = 'none'; };
+  const hide = () => { pop.style.display = 'none'; owner = null; };
   const later = () => { clearTimeout(timer); timer = setTimeout(hide, 250); };
   const keep = () => clearTimeout(timer);
 
   // 화면 밖으로 안 나가게 위(자리 없으면 아래)에 놓음
   const place = (el) => {
     pop.style.display = 'block';
+    // 앞에 놓였던 자리가 남아 있으면 폭이 좁게 재져서 먼저 비움
+    pop.style.left = '0'; pop.style.top = '0';
     const r = el.getClientRects()[0], gap = 8;
     pop.style.left = Math.max(gap, Math.min(r.left, innerWidth - pop.offsetWidth - gap)) + 'px';
     const above = r.top - pop.offsetHeight - gap;
@@ -21,9 +25,12 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   const bind = (el, fill) => {
-    const show = () => { keep(); fill(); place(el); };
+    const show = () => { keep(); fill(); place(el); owner = el; shownAt = performance.now(); };
+    if (el.tagName !== 'A' && el.tabIndex < 0) el.tabIndex = 0;
     el.addEventListener('mouseenter', show);
     el.addEventListener('focus', show);
+    // 터치·키보드: 누르면 열고, 열린 것을 다시 누르면 닫음(각주 링크는 원래대로 이동)
+    if (el.tagName !== 'A') el.addEventListener('click', () => (owner === el && performance.now() - shownAt > 300 ? hide() : show()));
     el.addEventListener('mouseleave', later);
     el.addEventListener('blur', later);
   };
@@ -45,6 +52,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   pop.addEventListener('mouseenter', keep);
   pop.addEventListener('mouseleave', later);
-  addEventListener('scroll', hide, { passive: true });
+  addEventListener('scroll', () => { if (performance.now() - shownAt > 300) hide(); }, { passive: true });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });
 });
