@@ -14,6 +14,9 @@
 .lrn-cell.out { background: var(--l-floor); color: #66718a; border-style: dashed; text-decoration: line-through; }
 .lrn-idx, .lrn-mark { display: block; min-height: 1.35em; font-size: .8125rem; line-height: 1.35; color: var(--l-sub); }
 .lrn-mark { color: var(--l-ink); font-weight: 700; white-space: pre-line; }
+.lrn-grid { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 3px; max-width: calc(var(--cols) * 54px); margin: 0 0 .7rem; text-align: center; }
+.lrn-cell.wall { background: #56637a; border-color: #56637a; color: #fff; }
+.lrn-stage svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 0 .7rem; font: 600 14px/1 inherit; }
 .lrn-vars { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin: .4rem 0 0; font-size: .9375rem; }
 .lrn-vars b { font-family: var(--l-code); }
 .lrn-note { min-height: 3.2em; margin: .7rem 0; }
@@ -36,3 +39,9 @@
 .lrn-why b.ok { color: var(--l-green); } .lrn-why b.no { color: var(--l-red); }
 @media (max-width: 600px) { .lrn-row { grid-template-columns: minmax(0, 1fr); gap: .1rem; } .lrn-name { padding: 0; } .lrn-cell { font-size: .9rem; } }
 @media (prefers-reduced-motion: reduce) { .lrn-cell { transition: none; } }
+/* 휴대폰에서 긴 식은 그 자리에서 옆으로 밀어 봄(새 블로그 틀에서는 .math 상자가 같은 일을 함) */
+:not(.math) > mjx-container[display="true"] { max-width: 100%; padding: 3px 0; overflow-x: auto; overflow-y: hidden; }
+/* 표 칸의 긴 글은 줄을 바꿔 마지막 칸까지 보이게 함(테마는 한 줄로 늘어놓아 뒤 칸이 가려짐) */
+.content .table-wrapper > table td { white-space: normal; word-break: keep-all; }
+.content .table-wrapper > table code { word-break: keep-all; overflow-wrap: normal; }
+@media (max-width: 600px) { .content .table-wrapper > table th { white-space: normal; word-break: keep-all; } }
