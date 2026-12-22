@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-22T11:34:52+09:00",
+  "generated_at": "2026-12-22T12:35:36+09:00",
   "source": "claude-sync",
   "tree": {
     "name": "로컬 PC · Claude Code",
@@ -43,6 +43,29 @@
             "note": "사용자 상태줄"
           },
           {
+            "name": "enabledPlugins",
+            "kind": "plugin",
+            "note": "4개",
+            "children": [
+              {
+                "name": "frontend-design@claude-plugins-official",
+                "kind": "plugin"
+              },
+              {
+                "name": "engineering@knowledge-work-plugins",
+                "kind": "plugin"
+              },
+              {
+                "name": "data@knowledge-work-plugins",
+                "kind": "plugin"
+              },
+              {
+                "name": "design@knowledge-work-plugins",
+                "kind": "plugin"
+              }
+            ]
+          },
+          {
             "name": "env",
             "kind": "settings",
             "note": "환경변수 3개"
@@ -50,7 +73,7 @@
           {
             "name": "기타 설정",
             "kind": "settings",
-            "note": "attribution, includeCoAuthoredBy, subagentPromptCacheTtl, modelSettings, tui, autoMemoryDirectory, theme, switchModelsOnFlag, remoteControlAtStartup, agentPushN"
+            "note": "attribution, includeCoAuthoredBy, extraKnownMarketplaces, subagentPromptCacheTtl, modelSettings, fastMode, tui, autoMemoryDirectory, theme, switchModelsOnFlag, "
           }
         ]
       },
@@ -166,15 +189,35 @@
       {
         "name": "플러그인 (plugins/)",
         "kind": "plugin",
-        "note": "설치 0개",
+        "note": "설치 4개",
         "children": [
+          {
+            "name": "data@knowledge-work-plugins",
+            "kind": "plugin"
+          },
+          {
+            "name": "design@knowledge-work-plugins",
+            "kind": "plugin"
+          },
+          {
+            "name": "engineering@knowledge-work-plugins",
+            "kind": "plugin"
+          },
+          {
+            "name": "frontend-design@claude-plugins-official",
+            "kind": "plugin"
+          },
           {
             "name": "마켓플레이스",
             "kind": "plugin",
-            "note": "1개",
+            "note": "2개",
             "children": [
               {
                 "name": "claude-plugins-official",
+                "kind": "plugin"
+              },
+              {
+                "name": "knowledge-work-plugins",
                 "kind": "plugin"
               }
             ]
@@ -184,7 +227,7 @@
       {
         "name": "Claude Code 메모리 (memory/)",
         "kind": "memory",
-        "note": "파일 452개 · 대화하면서 자동으로 쌓임"
+        "note": "파일 454개 · 대화하면서 자동으로 쌓임"
       },
       {
         "name": "자동 메모리 (projects/*/memory)",
@@ -692,7 +735,7 @@
       {
         "name": "세션 기록",
         "kind": "session",
-        "note": "보관 72개 · 최근 7일 17개 · 압축 864.6MB"
+        "note": "보관 72개 · 최근 7일 17개 · 압축 870.1MB"
       },
       {
         "name": "기록",
@@ -711,7 +754,7 @@
     "skills": 17,
     "agents": 0,
     "commands": 0,
-    "memory_files": 452,
+    "memory_files": 454,
     "hook_events": 1,
     "projects": 40,
     "sessions_archived": 72,
@@ -778,136 +821,126 @@
   ],
   "changes": [
     {
-      "time": "2026-12-22T11:34:52+09:00",
+      "time": "2026-12-22T12:35:36+09:00",
       "groups": [
-        "프로젝트 데이터"
+        "Claude Code 메모리"
       ]
     },
     {
-      "time": "2026-12-22T11:31:44+09:00",
-      "groups": [
-        "Claude Code 메모리",
-        "프로젝트 데이터"
-      ]
-    },
-    {
-      "time": "2026-12-22T11:27:40+09:00",
-      "groups": [
-        "프로젝트 데이터"
-      ]
-    },
-    {
-      "time": "2026-12-22T11:24:32+09:00",
-      "groups": [
-        "기타 설정",
-        "프로젝트 데이터"
-      ]
-    },
-    {
-      "time": "2026-12-22T11:22:55+09:00",
+      "time": "2026-12-22T12:33:28+09:00",
       "groups": [
         "plugins",
-        "프로젝트 데이터"
-      ]
-    },
-    {
-      "time": "2026-12-22T11:20:18+09:00",
-      "groups": [
-        "프로젝트 데이터"
-      ]
-    },
-    {
-      "time": "2026-12-22T11:17:41+09:00",
-      "groups": [
-        "프로젝트 데이터"
-      ]
-    },
-    {
-      "time": "2026-12-22T11:16:01+09:00",
-      "groups": [
-        "Claude Code 메모리",
         "settings",
-        "프로젝트 데이터"
+        "기타 설정"
       ]
     },
     {
-      "time": "2026-12-22T11:14:24+09:00",
-      "groups": [
-        "claude.json",
-        "plugins"
-      ]
-    },
-    {
-      "time": "2026-12-22T11:12:13+09:00",
+      "time": "2026-12-22T12:31:17+09:00",
       "groups": [
         "프로젝트 데이터"
       ]
     },
     {
-      "time": "2026-12-22T11:09:35+09:00",
+      "time": "2026-12-22T12:29:09+09:00",
       "groups": [
         "프로젝트 데이터"
       ]
     },
     {
-      "time": "2026-12-22T11:03:57+09:00",
+      "time": "2026-12-22T12:23:57+09:00",
+      "groups": [
+        "프로젝트 데이터"
+      ]
+    },
+    {
+      "time": "2026-12-22T12:21:50+09:00",
+      "groups": [
+        "프로젝트 데이터"
+      ]
+    },
+    {
+      "time": "2026-12-22T12:18:41+09:00",
+      "groups": [
+        "Claude Code 메모리"
+      ]
+    },
+    {
+      "time": "2026-12-22T12:13:27+09:00",
+      "groups": [
+        "Claude Code 메모리"
+      ]
+    },
+    {
+      "time": "2026-12-22T12:10:41+09:00",
+      "groups": [
+        "프로젝트 데이터"
+      ]
+    },
+    {
+      "time": "2026-12-22T12:09:05+09:00",
+      "groups": [
+        "프로젝트 데이터"
+      ]
+    },
+    {
+      "time": "2026-12-22T12:07:28+09:00",
+      "groups": [
+        "프로젝트 데이터"
+      ]
+    },
+    {
+      "time": "2026-12-22T12:05:50+09:00",
+      "groups": [
+        "프로젝트 데이터"
+      ]
+    },
+    {
+      "time": "2026-12-22T12:03:43+09:00",
+      "groups": [
+        "프로젝트 데이터"
+      ]
+    },
+    {
+      "time": "2026-12-22T12:02:04+09:00",
+      "groups": [
+        "프로젝트 데이터"
+      ]
+    },
+    {
+      "time": "2026-12-22T11:57:57+09:00",
+      "groups": [
+        "Claude Code 메모리"
+      ]
+    },
+    {
+      "time": "2026-12-22T11:55:50+09:00",
       "groups": [
         "Claude Code 메모리",
-        "기타 설정",
         "프로젝트 데이터"
       ]
     },
     {
-      "time": "2026-12-22T11:02:20+09:00",
+      "time": "2026-12-22T11:53:43+09:00",
       "groups": [
         "프로젝트 데이터"
       ]
     },
     {
-      "time": "2026-12-22T11:00:44+09:00",
+      "time": "2026-12-22T11:52:07+09:00",
       "groups": [
         "프로젝트 데이터"
       ]
     },
     {
-      "time": "2026-12-22T10:59:08+09:00",
+      "time": "2026-12-22T11:50:01+09:00",
       "groups": [
         "프로젝트 데이터"
       ]
     },
     {
-      "time": "2026-12-22T10:56:31+09:00",
-      "groups": [
-        "Claude Code 메모리",
-        "plugins",
-        "프로젝트 데이터"
-      ]
-    },
-    {
-      "time": "2026-12-22T10:54:53+09:00",
+      "time": "2026-12-22T11:48:25+09:00",
       "groups": [
         "Claude Code 메모리",
-        "claude.json",
-        "프로젝트 데이터"
-      ]
-    },
-    {
-      "time": "2026-12-22T10:53:17+09:00",
-      "groups": [
-        "claude.json",
-        "plugins",
-        "프로젝트 데이터"
-      ]
-    },
-    {
-      "time": "2026-12-22T10:51:40+09:00",
-      "groups": [
-        "프로젝트 데이터"
-      ]
-    },
-    {
-      "time": "2026-12-22T10:50:04+09:00",
-      "groups": [
         "프로젝트 데이터"
       ]
     }
