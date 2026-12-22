@@ -1,0 +1,38 @@
+/* 손코딩 강의 그림(.lrn-step)과 퀴즈(.lrn-quiz) */
+.lrn-step, .lrn-quiz { --l-line: var(--line, #d8dee8); --l-floor: var(--floor, #f2f5f9); --l-ink: #17243a; --l-sub: #56637a;
+  --l-blue: #2b62b8; --l-green: #0b7a61; --l-red: #b82a2e; --l-code: var(--code, "JetBrains Mono", "Nanum Gothic Coding", D2Coding, ui-monospace, monospace);
+  margin: 1.5rem 0; padding: 1rem; border: 1px solid var(--l-line); border-radius: 8px; background: #fff; color: var(--l-ink); font-size: 1rem; line-height: 1.6; }
+.lrn-title { font-weight: 700; margin: 0 0 .8rem; }
+.lrn-row { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); gap: .5rem; margin: 0 0 .5rem; }
+.lrn-name { padding-top: .45rem; font-size: .9rem; color: var(--l-sub); }
+.lrn-cells { display: flex; gap: 3px; }
+.lrn-col { flex: 1 1 0; min-width: 0; max-width: 72px; text-align: center; }
+.lrn-cell { padding: .4rem 0; border: 2px solid var(--l-line); border-radius: 5px; font: 600 1rem/1.4 var(--l-code); transition: background-color .25s, border-color .25s, color .25s; overflow: hidden; }
+.lrn-cell.in { background: #dfe9f8; border-color: var(--l-blue); }
+.lrn-cell.cur { background: var(--l-blue); border-color: var(--l-blue); color: #fff; }
+.lrn-cell.hit { background: #d8f0e9; border-color: var(--l-green); }
+.lrn-cell.out { background: var(--l-floor); color: #66718a; border-style: dashed; text-decoration: line-through; }
+.lrn-idx, .lrn-mark { display: block; min-height: 1.35em; font-size: .8125rem; line-height: 1.35; color: var(--l-sub); }
+.lrn-mark { color: var(--l-ink); font-weight: 700; white-space: pre-line; }
+.lrn-vars { display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; margin: .4rem 0 0; font-size: .9375rem; }
+.lrn-vars b { font-family: var(--l-code); }
+.lrn-note { min-height: 3.2em; margin: .7rem 0; }
+.lrn-bar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.lrn-step button, .lrn-quiz button { min-height: 40px; padding: .35rem .9rem; border: 1px solid #76839a; border-radius: 6px; background: #fff; color: inherit; font: inherit; font-size: .9375rem; cursor: pointer; }
+.lrn-step button:hover:enabled, .lrn-q:not([data-done]) button:hover:enabled { background: var(--l-floor); }
+.lrn-step button:disabled { opacity: .45; cursor: default; }
+.lrn-step button:focus-visible, .lrn-quiz button:focus-visible { outline: 3px solid var(--l-blue); outline-offset: 2px; }
+.lrn-step button.lrn-main, .lrn-quiz button.lrn-main, .lrn-step button.lrn-main:hover:enabled, .lrn-quiz button.lrn-main:hover:enabled { background: #25487b; border-color: #25487b; color: #fff; }
+.lrn-count { font-size: .9rem; color: var(--l-sub); }
+.lrn-q + .lrn-q { margin-top: 1.4rem; padding-top: 1.4rem; border-top: 1px solid var(--l-line); }
+.lrn-q p { margin: 0 0 .7rem; }
+.lrn-quiz code { padding: .1em .3em; border-radius: 4px; background: var(--l-floor); color: inherit; font-family: var(--l-code); font-size: .9em; }
+.lrn-quiz pre { margin: 0 0 .8rem; padding: .8rem; overflow-x: auto; border-radius: 6px; background: var(--l-floor); font: .9rem/1.55 var(--l-code); color: inherit; }
+.lrn-choices { display: grid; gap: .4rem; }
+.lrn-quiz .lrn-choices button { text-align: left; }
+.lrn-quiz .lrn-choices button.ok, .lrn-quiz .lrn-choices button.ok:hover { border: 2px solid var(--l-green); background: #d8f0e9; }
+.lrn-quiz .lrn-choices button.no, .lrn-quiz .lrn-choices button.no:hover { border: 2px solid var(--l-red); background: #fbe9e9; }
+.lrn-why { margin-top: .8rem; }
+.lrn-why b.ok { color: var(--l-green); } .lrn-why b.no { color: var(--l-red); }
+@media (max-width: 600px) { .lrn-row { grid-template-columns: minmax(0, 1fr); gap: .1rem; } .lrn-name { padding: 0; } .lrn-cell { font-size: .9rem; } }
+@media (prefers-reduced-motion: reduce) { .lrn-cell { transition: none; } }
