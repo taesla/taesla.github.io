@@ -134,7 +134,7 @@
         for (const [t] of line.matchAll(/<span[^>]*>|<\/span>/g)) t[1] === '/' ? open.pop() : open.push(t);
         return `<span class="ln">${pre}${line}${'</span>'.repeat(open.length)}</span>`;
       });
-      code.parentElement.replaceWith(make(`<div class="code${plain ? ' plain' : ''}"><div class="code-head"><i></i><i></i><i></i><span>${LANG[lang] || '텍스트'}</span><button type="button" class="copy">복사</button></div><pre tabindex="0"><code>${lines.join('')}</code></pre></div>`));
+      code.parentElement.replaceWith(make(`<div class="code${plain ? ' plain' : ''}" translate="no"><div class="code-head"><i></i><i></i><i></i><span>${LANG[lang] || '텍스트'}</span><button type="button" class="copy">복사</button></div><pre tabindex="0"><code>${lines.join('')}</code></pre></div>`));
     }
   };
 

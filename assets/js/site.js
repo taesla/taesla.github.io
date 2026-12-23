@@ -107,8 +107,8 @@
     range.oninput = () => { me.hold = true; v.pause(); v.classList.add('on'); if (v.duration) v.currentTime = v.duration * range.value / 1000; else v.load(); };
     v.onplay = v.onpause = paint;
     v.onplaying = () => v.classList.add('on');
-    const tick = () => { if (!v.paused && v.duration) range.value = 1000 * v.currentTime / v.duration; requestAnimationFrame(tick); };
-    v.addEventListener('play', tick, { once: true });
+    const tick = () => { if (v.paused) return; if (v.duration) range.value = 1000 * v.currentTime / v.duration; requestAnimationFrame(tick); };
+    v.addEventListener('play', tick);
     me.run = run; me.box = box; videos.push(me);
   };
   const eye = new IntersectionObserver((es) => {

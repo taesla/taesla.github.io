@@ -108,7 +108,7 @@ module BlogContent
       line.scan(%r{<span[^>]*>|</span>}) { |t| t.start_with?("</") ? open.pop : open.push(t) }
       %(<span class="ln">#{pre}#{line}#{'</span>' * open.size}</span>)
     end
-    %(<div class="code#{' plain' if plain}"><div class="code-head"><i></i><i></i><i></i><span>#{esc(LANGS[lang] || (plain ? '텍스트' : lang))}</span><button type="button" class="copy">복사</button></div><pre tabindex="0"><code>#{lines.join}</code></pre></div>)
+    %(<div class="code#{' plain' if plain}" translate="no"><div class="code-head"><i></i><i></i><i></i><span>#{esc(LANGS[lang] || (plain ? '텍스트' : lang))}</span><button type="button" class="copy">복사</button></div><pre tabindex="0"><code>#{lines.join}</code></pre></div>)
   end
 
   def polish(doc)

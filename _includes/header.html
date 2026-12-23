@@ -1,7 +1,7 @@
 <a class="skip" href="#main">본문으로 바로 가기</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/">{% include mark.svg %}<span>{{ site.title }}</span></a>
+    <a class="brand" href="/" translate="no">{% include mark.svg %}<span>{{ site.title }}</span></a>
     <nav class="menu" id="menu" aria-label="주 메뉴">
       {%- for n in site.data.nav %}
       {%- assign on = false -%}
@@ -15,7 +15,7 @@
 </header>
 <dialog id="find" aria-label="글 찾기">
   <form method="dialog">
-    <input type="search" id="find-q" placeholder="제목이나 내용으로 찾기" autocomplete="off" aria-label="찾을 말" aria-controls="find-list">
+    <input type="search" id="find-q" placeholder="예: 칼만필터, 스워브…" autocomplete="off" aria-label="찾을 말" aria-controls="find-list">
     <button aria-label="닫기">닫기</button>
   </form>
   <div id="find-list" role="listbox" aria-label="찾은 글"></div>
