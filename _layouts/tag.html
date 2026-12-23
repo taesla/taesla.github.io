@@ -1,0 +1,9 @@
+---
+layout: base
+---
+<div class="wrap page">
+  <header class="head"><p class="crumb"><a href="/tags/">태그</a></p><h1>{{ page.title }}</h1></header>
+  <ul class="entries">
+    {%- for p in page.posts %}{% unless p.hidden %}{% include entry.html post=p h='h2' %}{% endunless %}{% endfor %}
+  </ul>
+</div>

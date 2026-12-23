@@ -1,0 +1,42 @@
+{%- assign title = page.title | default: site.title -%}
+{%- if page.layout == 'home' -%}
+  {%- assign full = site.title | append: ', ' | append: site.tagline -%}
+{%- else -%}
+  {%- assign full = title | append: ' | ' | append: site.title -%}
+{%- endif -%}
+{%- assign desc = page.description | default: site.description | strip_html | strip_newlines -%}
+{%- assign cover = page.image.path | default: page.image | default: '/assets/img/covers/site.png' -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ full | escape }}</title>
+<meta name="description" content="{{ desc | escape }}">
+<link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+{%- if page.sitemap == false %}<meta name="robots" content="noindex">{% endif %}
+<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}website{% endif %}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="{{ title | escape }}">
+<meta property="og:description" content="{{ desc | escape }}">
+<meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+<meta property="og:image" content="{{ cover | absolute_url }}">
+<meta name="twitter:card" content="summary_large_image">
+{%- if page.layout == 'post' %}
+<meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ page.title | jsonify }},"description":{{ desc | jsonify }},"datePublished":"{{ page.date | date_to_xmlschema }}","dateModified":"{{ page.last_modified_at | default: page.date | date_to_xmlschema }}","image":"{{ cover | absolute_url }}","author":{"@type":"Person","name":{{ site.author | jsonify }},"url":"{{ '/about/' | absolute_url }}"},"mainEntityOfPage":"{{ page.url | absolute_url }}"}</script>
+{%- endif %}
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="/feed.xml">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" href="https://cdn.jsdelivr.net/gh/projectnoonnu/2501-1@1.1/KOROADB.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+{%- if content contains '<pre' or page.layout == 'sealed' or page.layout == 'post' %}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Nanum+Gothic+Coding:wght@400;700&display=swap">
+{%- endif %}
+<link rel="stylesheet" href="/assets/css/site.css?v={{ site.time | date: '%s' }}">
+{%- if page.layout == 'lesson' or page.layout == 'module' %}
+<link rel="stylesheet" href="/study/assets/katex/katex.min.css">
+<link rel="stylesheet" href="/assets/css/study.css?v={{ site.time | date: '%s' }}">
+{%- endif %}

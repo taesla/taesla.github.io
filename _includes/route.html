@@ -1,0 +1,13 @@
+{%- comment -%} 차례가 있는 글 묶음의 노선. include.series, include.big(첫 화면용) {%- endcomment -%}
+<ol class="route{% if include.big %} big{% endif %}">
+  {%- for i in include.series.items %}
+  {%- if include.big %}{% assign p = site.posts | where: 'url', i.url | first %}{% endif %}
+  <li{% if i.url == page.url %} class="here"{% endif %}>
+    <a href="{{ i.url }}"{% if i.url == page.url %} aria-current="page"{% endif %}>
+      {%- if include.big and p.image %}<img src="{{ p.image.path | default: p.image }}" alt="" width="600" height="315" loading="lazy" decoding="async">{% endif -%}
+      <span class="rail"><span class="stop">{{ i.step }}</span></span><span class="name">{{ i.name }}</span>
+      {%- if include.big %}<span class="ask">{{ i.ask }}</span>{% endif -%}
+    </a>
+  </li>
+  {%- endfor %}
+</ol>

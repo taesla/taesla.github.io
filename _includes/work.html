@@ -1,0 +1,3 @@
+{%- comment -%} 표지가 위에 있는 글 하나. include.post, include.note = 아래 한 줄 {%- endcomment -%}
+{%- assign p = include.post -%}
+<li><a href="{{ p.url }}"><img src="{{ p.image.path | default: p.image | default: '/assets/img/covers/site.png' }}" alt="" width="1200" height="630" loading="lazy" decoding="async"><div><h3>{{ p.title | dots }}</h3><p>{{ include.note }}</p></div></a></li>

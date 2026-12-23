@@ -22,7 +22,7 @@ def short(v, n=300):
 def user_trace():  # 내 코드 줄만 남긴 오류 내용
     lines = traceback.format_exc().splitlines()
     keep = [l for i, l in enumerate(lines) if "solution.py" in l or (i and "solution.py" in lines[i - 1])]
-    return "\\n".join(keep + lines[-1:])
+    return "\\n".join(keep + [l for l in lines[-1:] if l not in keep])
 
 def run(mode):
     bank, user = {}, {}
@@ -35,6 +35,8 @@ def run(mode):
     f = user.get("solve")
     if f is None:
         out["error"] = "solve 함수가 없습니다."; return out
+    names = bank["solve"].__code__.co_varnames
+    show = lambda args: ", ".join(f"{n} = {short(v, 200)}" for n, v in zip(names, args))
     cases = [("예시", c) for c in bank["EXAMPLES"]]
     if mode == "submit":
         cases += [("숨은 시험", c) for c in bank["TESTS"]]
@@ -46,11 +48,11 @@ def run(mode):
             with contextlib.redirect_stdout(buf):
                 got = f(*a)
         except Exception:
-            out["cases"].append({"kind": kind, "ok": False, "input": short(args), "error": user_trace(), "stdout": buf.getvalue()[-500:]})
+            out["cases"].append({"kind": kind, "ok": False, "input": show(args), "error": user_trace(), "stdout": buf.getvalue()[-500:]})
             break
         ms = (time.perf_counter() - t0) * 1000
         ok = same(got, want)
-        out["cases"].append({"kind": kind, "ok": ok, "ms": round(ms, 1), "input": short(args), "got": short(got), "want": short(want), "stdout": buf.getvalue()[-500:]})
+        out["cases"].append({"kind": kind, "ok": ok, "ms": round(ms, 1), "input": show(args), "got": short(got), "want": short(want), "stdout": buf.getvalue()[-500:]})
         if not ok and mode == "submit":
             break
     if mode == "submit" and all(c["ok"] for c in out["cases"]) and "brute" in bank and "gen" in bank:
@@ -65,9 +67,9 @@ def run(mode):
                 with contextlib.redirect_stdout(io.StringIO()):
                     got = f(*json.loads(json.dumps(args)))
             except Exception:
-                out["stress"] = {"ok": False, "n": n, "input": short(args), "error": user_trace()}; break
+                out["stress"] = {"ok": False, "n": n, "input": show(args), "error": user_trace()}; break
             if not same(got, want):
-                out["stress"] = {"ok": False, "n": n, "input": short(args), "got": short(got), "want": short(want)}; break
+                out["stress"] = {"ok": False, "n": n, "input": show(args), "got": short(got), "want": short(want)}; break
             n += 1
         if out["stress"] is None:
             out["stress"] = {"ok": True, "n": n}

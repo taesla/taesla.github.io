@@ -1,30 +1,23 @@
 ---
-layout: page
+layout: base
 ---
-
-{%- comment -%}
-  포트폴리오: Project 카테고리 글을 연도별 타임라인으로.
-  스타일은 .mm-portfolio 안으로만 한정 (예전엔 .list-unstyled 전체에 걸려서 오른쪽 "최근 업데이트"까지 타임라인 모양이 됐음)
-{%- endcomment -%}
-{% assign sorted_posts = site.posts | where_exp: "post", "post.categories contains 'Project'" | sort: 'date' | reverse %}
-
-<div class="mm-portfolio">
-  {% assign year_now = 'nil' %}
-  {% for post in sorted_posts %}
-    {% capture post_year %}{{ post.date | date: '%Y' }}{% endcapture %}
-
-    {% if year_now != post_year %}
-      {% unless forloop.first %}</ul>{% endunless %}
-      {% assign year_now = post_year %}
-      <h2 id="{{ post_year }}" class="mm-year">{{ post_year }}</h2>
-      <ul class="mm-timeline">
-    {% endif %}
-
+<div class="wrap page">
+  <header class="head"><h1>{{ page.title }}</h1><p class="lead">{{ page.lead | dots }}</p></header>
+  <ol class="cases">
+    {%- for p in site.categories.Project %}{% unless p.hidden %}
     <li>
-      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m / %d' }}</time>
-      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      <a class="pic" href="{{ p.url }}" tabindex="-1" aria-hidden="true"><img src="{{ p.image.path | default: p.image }}" alt="" width="1200" height="630" loading="lazy" decoding="async"></a>
+      <div>
+        <p class="when">{% if p.period %}{{ p.period }}{% else %}{{ p.date | date: '%Y' }}{% endif %}</p>
+        <h2><a href="{{ p.url }}">{{ p.title | dots }}</a></h2>
+        <p>{{ p.description | dots }}</p>
+        <dl>
+          {%- if p.role %}<div><dt>맡은 일</dt><dd>{{ p.role }}</dd></div>{% endif %}
+          {%- if p.result %}<div><dt>결과</dt><dd>{{ p.result | dots }}</dd></div>{% endif %}
+          {%- if p.stack %}<div><dt>쓴 것</dt><dd>{{ p.stack }}</dd></div>{% endif %}
+        </dl>
+      </div>
     </li>
-
-    {% if forloop.last %}</ul>{% endif %}
-  {% endfor %}
+    {%- endunless %}{% endfor %}
+  </ol>
 </div>

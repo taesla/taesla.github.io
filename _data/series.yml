@@ -1,0 +1,10 @@
+# 차례가 있는 글 묶음. 첫 화면의 노선과 글 위아래의 이동에 씀
+- key: swerve
+  name: 스워브 구동
+  desc: 옆으로 못 가는 바퀴에서 출발해, 각도 명령이 모터 전압이 되기까지 다섯 편으로 잇습니다. 앞 글의 식을 뒤 글이 쓰므로 차례로 읽으면 가장 편합니다.
+  items:
+    - { step: 1, url: /posts/swerve-drive-overview/, name: 왜 스워브인가, ask: 보통 바퀴는 왜 옆으로 못 가나 }
+    - { step: 2, url: /posts/swerve-kinematics/, name: 기구학, ask: 바퀴마다 어느 쪽으로 얼마나 굴러야 하나 }
+    - { step: 3, url: /posts/swerve-dynamics/, name: 동역학, ask: 그 속도를 내려면 전압과 힘이 얼마나 드나 }
+    - { step: 4, url: /posts/swerve-steer-drive-coupling/, name: 조향과 구동의 짝, ask: 두 모터는 어떤 식으로 서로 묶이나 }
+    - { step: 5, url: /posts/swerve-steering-control/, name: 조향 제어, ask: 각도 명령은 어떻게 전압이 되나 }

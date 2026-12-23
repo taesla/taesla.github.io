@@ -1,0 +1,12 @@
+---
+layout: base
+---
+<article class="wrap page">
+  <header class="head">
+    <h1>{{ page.title }}</h1>
+    {%- if page.lead %}<p class="lead">{{ page.lead }}</p>{% endif %}
+  </header>
+  <div class="content">
+{{ content }}
+  </div>
+</article>

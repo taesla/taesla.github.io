@@ -1,0 +1,7 @@
+{%- comment -%} 하루 한 문제 목록. include.limit = 보일 개수, include.posts = 보일 글(안 주면 손코딩·이론 모두) {%- endcomment -%}
+{%- assign n = include.limit | default: 9 -%}{%- assign daily = include.posts | default: site.categories.Study -%}
+<ul class="days">
+  {%- for p in daily limit: n %}
+  <li><a href="{{ p.url }}"><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%-m월 %-d일' }}</time><b>{{ p.title | split: '· ' | last | dots }}</b><span>{{ p.tags | join: ', ' }}</span></a></li>
+  {%- endfor %}
+</ul>

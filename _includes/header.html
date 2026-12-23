@@ -1,0 +1,23 @@
+<a class="skip" href="#main">본문으로 바로 가기</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">{% include mark.svg %}<span>{{ site.title }}</span></a>
+    <nav class="menu" id="menu" aria-label="주 메뉴">
+      {%- for n in site.data.nav %}
+      {%- assign on = false -%}
+      {%- if page.url == n.url or n.also contains page.layout -%}{%- assign on = true -%}{%- endif -%}
+      <a href="{{ n.url }}"{% if on %} aria-current="{% if page.url == n.url %}page{% else %}true{% endif %}"{% endif %}>{{ n.name }}</a>
+      {%- endfor %}
+    </nav>
+    <button class="icon" id="find-open" type="button" aria-label="글 찾기" title="글 찾기 (/)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+    <button class="icon" id="menu-open" type="button" aria-label="메뉴" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+  </div>
+</header>
+<dialog id="find" aria-label="글 찾기">
+  <form method="dialog">
+    <input type="search" id="find-q" placeholder="제목이나 내용으로 찾기" autocomplete="off" aria-label="찾을 말" aria-controls="find-list">
+    <button aria-label="닫기">닫기</button>
+  </form>
+  <div id="find-list" role="listbox" aria-label="찾은 글"></div>
+  <p id="find-note" role="status">찾을 말을 두 글자 이상 적으면 글이 나옵니다.</p>
+</dialog>

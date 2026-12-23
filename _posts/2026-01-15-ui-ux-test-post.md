@@ -7,6 +7,7 @@ image:
   path: https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=1200
   alt: 코딩 이미지 (Unsplash)
 pin: true
+published: false
 ---
 
 ## 📝 이 포스트의 목적

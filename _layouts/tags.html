@@ -1,0 +1,14 @@
+---
+layout: base
+---
+<div class="wrap page">
+  <header class="head"><h1>{{ page.title }}</h1><p class="lead">{{ page.lead }}</p></header>
+  <div class="layers">
+    {%- assign groups = site.tags | tag_groups %}{% for g in groups %}
+    <section>
+      <h2>{{ g[0] }}</h2>
+      <ul class="tagset">{% for t in g[1] %}<li><a href="/tags/{{ t[0] | slugify }}/">{{ t[0] }} <small>{{ t[1] }}</small></a></li>{% endfor %}</ul>
+    </section>
+    {%- endfor %}
+  </div>
+</div>

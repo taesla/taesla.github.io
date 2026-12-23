@@ -1,0 +1,5 @@
+- { name: 글, url: /categories/, also: [category, tag, post] }
+- { name: 프로젝트, url: /portfolio/ }
+- { name: 공부, url: /study/ }
+- { name: 업무일지, url: /worklog/, also: [sealed] }
+- { name: 소개, url: /about/ }

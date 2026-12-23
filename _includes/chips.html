@@ -1,0 +1,12 @@
+{%- comment -%} 분류 고르기. include.on = 지금 분류 slug {%- endcomment -%}
+<nav class="chips" aria-label="글 분류">
+  <a href="/categories/"{% if include.on == 'all' %} aria-current="page"{% endif %}>모든 글</a>
+  {%- for c in site.data.categories %}{% if c.hidden %}{% continue %}{% endif %}
+    {%- for g in c.groups %}{% if site.categories[g.key] %}
+  <a href="/categories/{{ g.slug }}/"{% if include.on == g.slug %} aria-current="page"{% endif %}>{{ g.name }} <small>{{ site.categories[g.key].size }}</small></a>
+    {%- endif %}{% endfor %}
+    {%- unless c.groups %}{% if site.categories[c.key] %}
+  <a href="/categories/{{ c.slug }}/"{% if include.on == c.slug %} aria-current="page"{% endif %}>{{ c.name }} <small>{{ site.categories[c.key].size }}</small></a>
+    {%- endif %}{% endunless %}
+  {%- endfor %}
+</nav>

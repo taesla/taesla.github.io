@@ -1,0 +1,37 @@
+---
+layout: base
+---
+{%- for l in site.data.study.layers -%}{%- for m in l.modules -%}{%- if m.id == page.module -%}{%- assign mod = m -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+<article class="wrap post lesson has-toc">
+  <header class="head">
+    <p class="crumb"><a href="/study/">공부 자료</a> <span aria-hidden="true">/</span> <a href="{{ mod.url }}">{{ mod.id }} {{ mod.name }}</a></p>
+    <h1>{{ page.title | dots }}</h1>
+    <p class="meta">{{ mod.lessons.size }}수업 가운데 {{ page.n }}번째 <span>그림 {{ page.figs }}개</span> <span>연습문제 {{ page.probs }}개</span></p>
+  </header>
+  <aside class="toc" aria-label="목차">
+    <details open>
+      <summary>{{ mod.name }}</summary>
+      <ol>
+        {%- for s in mod.lessons %}
+        <li{% if s.n == page.n %} class="this"{% endif %}><a href="{{ s.url }}"{% if s.n == page.n %} aria-current="page"{% endif %}><i>{{ s.n }}</i>{{ s.title | dots }}</a>
+          {%- if s.n == page.n %}
+          <ol>{% for t in page.toc_items %}<li><a href="#{{ t.id }}">{{ t.title | escape }}</a></li>{% endfor %}</ol>
+          {%- endif %}</li>
+        {%- endfor %}
+      </ol>
+    </details>
+  </aside>
+  <div class="content">
+{{ content }}
+  </div>
+  <footer class="tail">
+    <nav class="turn" aria-label="앞뒤 수업">
+      {%- for s in mod.lessons %}{% assign d = s.n | minus: page.n %}
+      {%- if d == -1 %}<a class="prev" href="{{ s.url }}"><small>앞 수업</small>{{ s.title | dots }}</a>{% endif %}
+      {%- if d == 1 %}<a class="next" href="{{ s.url }}"><small>다음 수업</small>{{ s.title | dots }}</a>{% endif %}
+      {%- endfor %}
+      {%- if page.n == mod.lessons.size %}<a class="next" href="{{ mod.url }}#done"><small>마지막 수업</small>다 할 수 있는지 확인하기</a>{% endif %}
+    </nav>
+    <p class="after"><button type="button" class="copy-link">이 수업 주소 복사</button> <a href="https://github.com/{{ site.repository }}/issues/new?title={{ mod.id | append: ' ' | append: page.title | url_encode }}">틀린 곳 알려 주기</a></p>
+  </footer>
+</article>

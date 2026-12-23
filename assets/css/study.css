@@ -1,0 +1,113 @@
+/* 공부 자료(수업·자료 첫 화면)에만 쓰는 것. 유도·상자·문제와 그림(SVG)의 색 이름 */
+.lesson {
+  --bg: var(--paper); --fg: var(--ink); --card: var(--paper); --border: var(--line); --accent: var(--blue); --accent2: var(--navy); --amber: var(--orange); --violet: #7a4fb5;
+  --grid: #e3e8f0; --axis: #8a94a3; --codebg: var(--floor); --ok: var(--green); --warn: var(--red); --fill1: rgba(43, 98, 184, .11); --fill2: rgba(221, 114, 16, .14); --hl: var(--tint);
+}
+/* 글자는 바탕과 4.5:1 이 되게 한 단계 짙게, 그림 안은 원래 색 */
+.lesson .content { --amber: #a85206; --green: #0c7a62; --axis: var(--muted); }
+.lesson .content svg { --amber: var(--orange); --green: #12997a; --axis: #8a94a3; }
+.katex { font-size: 1.08em; position: relative; } /* 낭독기용 숨은 식이 옆으로 미는 상자 밖으로 나가 쪽 너비를 늘리지 않게 */
+.katex-display { margin: .3em 0; }
+.lesson .content .mi { white-space: nowrap; }
+.lesson .content .mi.long { white-space: normal; }
+
+/* 목차: 자료의 모든 수업, 지금 수업만 절까지 펼침 */
+.lesson .toc a { display: flex; gap: 8px; }
+.lesson .toc i { flex: none; width: 1.2em; font-style: normal; font-weight: 700; }
+.lesson .toc .this > a { color: var(--ink); font-weight: 700; border-color: var(--navy); }
+.lesson .toc ol ol { margin: 0 0 8px; }
+.lesson .toc ol ol a { display: block; padding: 4px 0 4px 32px; font-size: .875rem; }
+
+.lesson .content > :is(.co, .deriv, .pb, .panels, figure, .eqrow, .tw, .eq) { max-width: var(--wide); }
+.lesson:not(.module) .content h2, .module .content h3 { margin-top: 2.6em; padding-top: 0; font: 700 1.4375rem/1.45 var(--body); letter-spacing: -.01em; }
+.lesson .content p.sub { color: var(--muted); font-size: .9688rem; }
+
+/* 식 */
+.eqrow { display: flex; align-items: center; gap: 12px; }
+.eqbody, .eq, .tw, .hs, .scroll, .lgwrap { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; }
+.eqno { color: var(--muted); font-size: .9375rem; }
+.eq { display: block; line-height: 2.2; }
+.mat { display: inline-grid; position: relative; gap: 2px 14px; padding: 4px 12px; text-align: center; vertical-align: middle; font: .95em var(--code); }
+.mat::before, .mat::after { content: ""; position: absolute; top: 0; bottom: 0; width: 7px; border: 2px solid currentColor; }
+.mat::before { left: 0; border-right: 0; border-radius: 3px 0 0 3px; } .mat::after { right: 0; border-left: 0; border-radius: 0 3px 3px 0; }
+.mat.blocks span:is(:nth-child(1), :nth-child(2), :nth-child(4), :nth-child(5)) { background: var(--fill1); border-radius: 4px; }
+.mat.blocks span:is(:nth-child(3), :nth-child(6)) { background: var(--fill2); border-radius: 4px; }
+
+/* 유도: 번호, 식, 그 줄로 넘어온 까닭 */
+.deriv { margin-block: 2em; border-block: 1px solid var(--line); }
+.deriv .dt { padding: 14px 0 10px; font-weight: 700; } .deriv .dt b { margin-right: .5em; color: var(--navy); }
+.lesson .content .deriv ol { padding: 0; list-style: none; }
+.deriv li { display: grid; grid-template-columns: 26px minmax(0, 1.7fr) minmax(0, 1fr); gap: 16px; align-items: center; margin: 0 !important; padding: 10px 0; border-top: 1px solid var(--line); }
+.deriv .dn { color: var(--muted); font-weight: 700; font-size: .9375rem; text-align: center; }
+.deriv .dm { overflow-x: auto; overflow-y: hidden; }
+.deriv .dw { color: var(--muted); font-size: .9688rem; line-height: 1.6; }
+.deriv .dres { display: flex; align-items: center; gap: 18px; padding: 10px 18px; background: var(--tint); overflow-x: auto; } .deriv .dres > b { flex: none; color: var(--navy); } .deriv .dres > :last-child { flex: 1; }
+
+/* 상자 */
+.co { margin-block: 1.8em; padding: 20px 24px; border-radius: 12px; background: var(--floor); }
+.co-h { margin-bottom: 6px; font-weight: 700; }
+.co-b > * + * { margin-top: .7em; }
+.co-goal { background: #e8effa; } .co-goal .co-b { font-size: 1.125rem; line-height: 1.7; }
+.co-key { background: #e6f4f0; } .co-warn { background: #fdf0e3; }
+.co .table { background: none; }
+.co .table td { border-color: #17243a22; }
+
+/* 연습문제 */
+.pb { margin-block: 0 !important; padding: 26px 0; border-top: 1px solid var(--line); }
+.pb-h { font-weight: 700; font-size: 1.125rem; }
+.lv { display: inline-block; margin-right: 10px; padding: 1px 10px; border-radius: 20px; background: var(--tint); color: var(--navy); font-size: .875rem; vertical-align: 1px; }
+.lv-응용 { background: #fbe6d0; color: #8a4300; } .lv-실무 { background: #f6dede; color: #8f1d21; }
+.pb-s { margin-top: 6px; max-width: var(--text); }
+.pb details { margin-top: 14px; }
+.pb-a > * + * { margin-top: .9em; }
+
+/* 그림 */
+.lesson figure { margin-block: 2.2em; }
+.lesson figure img { max-height: 460px; width: auto; }
+.lesson figcaption { margin-top: 14px; max-width: 46em; font-size: .9688rem; line-height: 1.6; }
+.lesson figcaption > b { margin-right: .4em; color: var(--navy); }
+.lesson figcaption > span:not(.mi) { color: var(--muted); font-size: .9375rem; }
+.lesson .credit { display: block; margin-top: 4px !important; font-size: .875rem !important; }
+.fig-bar { display: flex; gap: 8px; margin-top: 10px; }
+.fig-bar button { min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 9px; background: none; color: var(--navy); font-size: .9063rem; font-weight: 600; }
+.fig-bar button:hover { border-color: var(--navy); }
+#zoom .view > .sheet { width: max(min(100%, 1400px), 860px); } #zoom .sheet svg { max-width: none !important; max-height: calc(100dvh - 130px); }
+svg.fig { width: 100%; height: auto; font-family: var(--body); } svg.fig.phone, #zoom svg.fig.phone { display: none; }
+.panels { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.panels svg.panel { flex: 1 1 220px; min-width: 0; margin: 0; }
+svg .grid { stroke: var(--grid); stroke-width: 1; } svg .axis { stroke: var(--axis); stroke-width: 1.6; }
+svg .tick { fill: var(--muted); font-size: calc(11.5px * var(--f, 1)); } svg .axlabel { fill: var(--muted); font-size: calc(13px * var(--f, 1)); } svg .note { fill: var(--muted); font-size: calc(12.5px * var(--f, 1)); }
+svg .paneltitle { fill: var(--fg); font-size: calc(14px * var(--f, 1)); font-weight: 700; } svg :is(.ptlabel, .arclabel) { fill: var(--fg); font-size: calc(13px * var(--f, 1)); }
+svg .ptlabel2 { fill: #a85206; font-size: calc(13px * var(--f, 1)); font-weight: 600; } svg .xrlabel { fill: var(--red); font-size: calc(13px * var(--f, 1)); font-weight: 600; } svg .yrlabel { fill: #0c7a62; font-size: calc(13px * var(--f, 1)); font-weight: 600; } svg .sub { font-size: calc(10px * var(--f, 1)); }
+svg :is(.w2, .w3) { stroke: var(--axis); stroke-width: 1.5; } svg .ghost { stroke: var(--axis); stroke-width: 1.6; } svg :is(.w2-head, .w3-head, .ghost-head) { fill: var(--axis); }
+svg .vec { stroke: var(--accent); stroke-width: 2.4; } svg .vec-head { fill: var(--accent); } svg .vec2 { stroke: var(--amber); stroke-width: 2.4; } svg .vec2-head { fill: var(--amber); }
+svg .xr { stroke: var(--red); stroke-width: 2.6; } svg .xr-head { fill: var(--red); } svg .yr { stroke: var(--green); stroke-width: 2.6; } svg .yr-head { fill: var(--green); }
+svg .lid { stroke: var(--violet); stroke-width: 2.4; } svg :is(.lid-head, .lidar) { fill: var(--violet); }
+svg .robot { fill: var(--card); stroke: var(--fg); stroke-width: 1.8; } svg .pt { fill: var(--accent); } svg .pt2 { fill: var(--amber); } svg .thin { stroke: var(--axis); stroke-width: 1; }
+svg .circle { fill: none; stroke: var(--grid); stroke-width: 1.6; } svg .arc { fill: none; stroke: var(--accent); stroke-width: 1.8; } svg .arc2 { fill: none; stroke: var(--amber); stroke-width: 1.8; }
+svg .shape0 { fill: none; stroke: var(--axis); stroke-width: 1.5; stroke-dasharray: 4 4; } svg .shape1 { fill: var(--fill1); stroke: var(--accent); stroke-width: 1.8; } svg .shape2 { fill: var(--fill2); stroke: var(--amber); stroke-width: 1.8; }
+svg .box { fill: var(--card); stroke: var(--accent); stroke-width: 1.8; } svg .boxtext { fill: var(--fg); font-size: calc(13px * var(--f, 1)); }
+svg .axisbold { stroke: var(--violet); stroke-width: 5; stroke-linecap: round; opacity: .45; } svg .yawaxis { stroke: var(--violet); stroke-width: 6; stroke-linecap: round; opacity: .35; } svg :is(.axisbold-head, .yawaxis-head) { fill: none; }
+svg .rollaxis { stroke: var(--amber); stroke-width: 3; } svg .rollaxis-head { fill: var(--amber); }
+
+/* 자료 첫 화면 */
+.module .head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 28px 56px; align-items: center; } .module .head img { border-radius: 14px; }
+.module .content > :is(.co, .lessons, .task-list) { max-width: var(--wide); }
+.lesson .content .lessons { padding: 0; list-style: none; }
+.lessons li { position: relative; margin: 0 !important; padding: 0 0 30px 56px; }
+.lessons li::before { content: ""; position: absolute; left: 12px; top: 0; bottom: 0; width: 8px; background: linear-gradient(#fff 60%, transparent 0) 50% 4px / 2px 14px repeat-y, var(--navy); }
+.lessons li:last-child { padding-bottom: 0; } .lessons li:last-child::before { bottom: auto; height: 24px; }
+.lessons a { color: var(--ink); text-decoration: none; } .lessons a:hover b { color: var(--navy); text-decoration: underline; text-underline-offset: .2em; }
+.lessons .stop { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 32px; height: 32px; border: 3px solid var(--navy); border-radius: 50%; background: var(--paper); color: var(--navy); font-weight: 700; font-size: 1rem; line-height: 1; }
+.lessons b { font-size: 1.1875rem; } .lessons .ask { margin-top: 4px; color: var(--muted); font-size: 1rem; line-height: 1.65; max-width: 46em; } .lessons small { display: block; margin-top: 4px; color: var(--muted); }
+.module .task-list li + li { margin-top: .7em; } .module .task-list label { display: grid; grid-template-columns: 20px minmax(0, 1fr); align-items: start; } .module .task-list input { margin-top: 5px; }
+
+@media (max-width: 960px) { .module .head { grid-template-columns: 1fr; } .module .head img { max-width: 420px; width: 100%; } }
+@media (max-width: 760px) {
+  svg.fig { --f: var(--fm, 1); } svg.fig.pc { display: none; } svg.fig.phone { display: block; } #zoom svg.fig.pc { display: block; }
+  .lesson:not(.module) .content h2, .module .content h3 { font-size: 1.25rem; }
+  .deriv li { grid-template-columns: 20px minmax(0, 1fr); gap: 4px 12px; } .deriv .dw { grid-column: 2; } .deriv .dres { display: block; padding: 10px 14px; } .deriv .dres > b { display: block; }
+  .co { padding: 16px 18px; } .co-goal .co-b { font-size: 1.0625rem; }
+  .panels svg.panel { flex-basis: 100%; max-width: 380px !important; }
+  .mat { gap: 2px 9px; padding: 3px 10px; font-size: .86em; }
+}

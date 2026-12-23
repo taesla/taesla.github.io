@@ -1,0 +1,20 @@
+---
+layout: base
+---
+<article class="wrap post lesson module">
+  <header class="head">
+    <div><p class="crumb"><a href="/study/">공부 자료</a> <span aria-hidden="true">/</span> {{ page.layer }}</p>
+    <h1>{{ page.module }} {{ page.title | dots }}</h1>
+    <p class="lead">{{ page.lead }}</p></div>
+    <img src="{{ page.image }}" alt="" width="1200" height="630">
+  </header>
+  <div class="content">
+{{ content }}
+  </div>
+  <footer class="tail">
+    <nav class="turn" aria-label="앞뒤 자료">
+      {%- if page.prev %}<a class="prev" href="{{ page.prev.url }}"><small>앞 자료</small>{{ page.prev.id }} {{ page.prev.name }}</a>{% endif %}
+      {%- if page.next %}<a class="next" href="{{ page.next.url }}"><small>다음 자료</small>{{ page.next.id }} {{ page.next.name }}</a>{% endif %}
+    </nav>
+  </footer>
+</article>

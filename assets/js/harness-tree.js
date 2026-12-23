@@ -1,5 +1,5 @@
 /* Harness 탭: 로컬 PC(claude-sync) + claude.ai(예약 작업) 하네스를 접고 펼치는 트리로 그림
-   - 드래그로 이동, 휠로 확대·축소, 맞춤·전체 화면
+   - 끌어서 이동, Ctrl+휠로 확대·축소, 맞춤·전체 화면. 좁은 화면에서는 접고 펼치는 목록
    - 항목마다 키워드 한 줄 + 마우스를 올리면 1~2줄 설명 카드 */
 (function () {
   'use strict';
@@ -11,6 +11,7 @@
   }
   var BASE = app.getAttribute('data-base') || '';
   var REDUCE = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NARROW = window.matchMedia && window.matchMedia('(max-width: 760px)').matches;
 
   var GROUPS = [
     { key: 'config', label: '설정', slot: 1, kinds: ['settings', 'hook'] },
@@ -199,7 +200,7 @@
     var data = { name: 'Claude Harness · taesla', kind: 'root', children: [] };
     if (local.tree) data.children.push(local.tree);
     if (cloud.tree) data.children.push(cloud.tree);
-    renderTree(data);
+    if (NARROW) renderList(data); else renderTree(data);
 
     if (local.activity_14d && local.activity_14d.length) renderSessions(local.activity_14d);
 
@@ -268,13 +269,13 @@
     app.appendChild(view);
     var tools = el('div', 'hx-zoomtools');
     var zin = button('＋', '확대'), zout = button('－', '축소'),
-      zfit = button('맞춤', '전체가 보이게 맞추기'), zfull = button('⛶', '전체 화면');
+      zfit = button('맞춤', '전체가 보이게 맞추기'), zfull = button('전체 화면');
     [zin, zout, zfit, zfull].forEach(function (b) { tools.appendChild(b); });
     view.appendChild(tools);
     var info = el('div', 'hx-info');
     info.setAttribute('aria-live', 'polite');
     view.appendChild(info);
-    var hint = '드래그로 이동 · 휠로 확대/축소 · 동그라미를 누르면 펼치기/접기 · 항목에 마우스를 올리면 설명';
+    var hint = '끌어서 옮기고 Ctrl+휠로 키웁니다. 항목을 누르면 펼치거나 접고, 마우스를 올리면 설명이 나옵니다.';
     function showInfo(d) {
       info.innerHTML = '';
       if (!d) {
@@ -294,7 +295,7 @@
       info.appendChild(el('div', 'hx-info-desc', ds ? ds.desc : '설명이 아직 없어요.'));
       if (d._children) {
         info.appendChild(el('div', 'hx-info-note',
-          '하위 ' + d._children.length + '개 · 동그라미를 누르면 ' + (d.children ? '접혀요' : '펼쳐져요')));
+          '아래에 ' + d._children.length + '개. 누르면 ' + (d.children ? '접힙니다.' : '펼쳐집니다.')));
       }
     }
     showInfo(null);
@@ -321,7 +322,7 @@
 
     var showDesc = true;
     var DY = 280;
-    function dx() { return showDesc ? 40 : 26; }
+    function dx() { return showDesc ? 42 : 28; }
     var hroot = d3.hierarchy(data);
     var uid = 0;
     var ALL = hroot.descendants();
@@ -333,13 +334,16 @@
     var diagonal = d3.linkHorizontal().x(function (d) { return d.y; }).y(function (d) { return d.x; });
     var svg = d3.select(view).append('svg')
       .attr('class', 'hx-canvas')
-      .attr('role', 'img')
-      .attr('aria-label', 'Claude 하네스 구조 트리. 드래그로 이동, 휠로 확대, 동그라미를 누르면 펼치기·접기.');
+      .attr('role', 'group')
+      .attr('aria-label', 'Claude 하네스 구조 나무 그림');
     var stage = svg.append('g');
     var gLink = stage.append('g').attr('class', 'hx-links');
     var gNode = stage.append('g').attr('class', 'hx-nodes');
 
-    var zoom = d3.zoom().scaleExtent([0.2, 3]).on('zoom', function (ev) { stage.attr('transform', ev.transform); });
+    // 그냥 휠은 화면을 내리는 데 쓰고, Ctrl+휠이나 전체 화면일 때만 키움
+    var zoom = d3.zoom().scaleExtent([0.2, 3]).filter(function (ev) {
+      return !ev.button && (ev.type !== 'wheel' || ev.ctrlKey || ev.metaKey || !!document.fullscreenElement);
+    }).on('zoom', function (ev) { stage.attr('transform', ev.transform); });
     svg.call(zoom).on('dblclick.zoom', null);
     zin.addEventListener('click', function () { svg.transition().duration(200).call(zoom.scaleBy, 1.3); });
     zout.addEventListener('click', function () { svg.transition().duration(200).call(zoom.scaleBy, 1 / 1.3); });
@@ -470,6 +474,26 @@
     return lines.join('\n');
   }
 
+  /* 좁은 화면: 나무 그림 대신 접고 펼치는 목록 */
+  function renderList(data) {
+    function row(n, open) {
+      var ds = describe(n), kids = n.children || [], li = el('li');
+      var head = el(kids.length ? 'summary' : 'span', null, n.name);
+      if (n.note || ds) head.appendChild(el('small', null, n.note || ds.tag));
+      if (!kids.length) { li.appendChild(head); return li; }
+      var box = el('details'), ul = el('ul');
+      box.open = open;
+      box.appendChild(head);
+      kids.forEach(function (c) { ul.appendChild(row(c, false)); });
+      box.appendChild(ul);
+      li.appendChild(box);
+      return li;
+    }
+    var tree = el('ul', 'hx-ftree');
+    (data.children || []).forEach(function (n) { tree.appendChild(row(n, true)); });
+    app.appendChild(tree);
+  }
+
   /* 최근 14일 Claude Code 세션 수: 단일 계열 막대 + 호버 툴팁 */
   function renderSessions(rows) {
     app.appendChild(el('div', 'hx-h', '최근 14일 Claude Code 세션'));
@@ -478,7 +502,8 @@
     var tip = el('div', 'hx-tip');
     tip.hidden = true;
     box.appendChild(tip);
-    var W = 640, H = 150, m = { top: 12, right: 8, bottom: 22, left: 28 };
+    var W = Math.max(300, box.clientWidth), H = 190, m = { top: 12, right: 8, bottom: 26, left: 28 };
+    var every = W < 520 ? 3 : 1; // 좁으면 날짜를 사흘마다
     var x = d3.scaleBand().domain(rows.map(function (r) { return r.date; })).range([m.left, W - m.right]).padding(0.25);
     var maxV = Math.max(3, d3.max(rows, function (r) { return r.sessions; }) || 0);
     var y = d3.scaleLinear().domain([0, maxV]).nice().range([H - m.bottom, m.top]);
@@ -492,9 +517,9 @@
       .call(function (g) { g.select('.domain').remove(); });
     svg.append('g').attr('class', 'axis').attr('transform', 'translate(0,' + (H - m.bottom) + ')')
       .call(d3.axisBottom(x).tickSize(0).tickPadding(6).tickFormat(function (d, i) {
-        return i % 2 === 0 || i === rows.length - 1 ? d.slice(5).replace('-', '/') : '';
+        return (rows.length - 1 - i) % every === 0 ? d.slice(5).replace('-', '/') : '';
       })).call(function (g) { g.select('.domain').remove(); });
-    var bw = Math.min(x.bandwidth(), 22);
+    var bw = Math.min(x.bandwidth(), 36);
     var col = svg.append('g').selectAll('g').data(rows).enter().append('g').attr('class', 'col');
     col.append('path').attr('fill', 'var(--hx-s1)').attr('d', function (r) {
       var h = y(0) - y(r.sessions), x0 = x(r.date) + (x.bandwidth() - bw) / 2;

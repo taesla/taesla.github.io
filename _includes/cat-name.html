@@ -1,0 +1,7 @@
+{%- comment -%} 글의 분류 이름(화면용). include.post {%- endcomment -%}
+{%- assign k = include.post.categories | last -%}{%- assign cn = k -%}{%- assign cs = k | slugify -%}
+{%- for c in site.data.categories -%}
+  {%- if c.key == k -%}{%- assign cn = c.name -%}{%- assign cs = c.slug -%}{%- endif -%}
+  {%- for g in c.groups -%}{%- if g.key == k -%}{%- assign cn = g.name -%}{%- assign cs = g.slug -%}{%- endif -%}{%- endfor -%}
+{%- endfor -%}
+{%- if include.plain -%}{{ cn }}{%- else -%}<a href="/categories/{{ cs }}/">{{ cn }}</a>{%- endif -%}

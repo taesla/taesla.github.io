@@ -1,0 +1,16 @@
+{%- comment -%} 주제 하나의 글 묶음. include.cat = 분류, include.posts = 그 글들 {%- endcomment -%}
+{%- assign it = include.cat -%}{%- assign series = site.data.series | where: 'key', it.slug | first -%}
+<section id="{{ it.slug }}">
+  <div class="about"><h2><a href="/categories/{{ it.slug }}/">{{ it.name }}</a></h2><p>{{ it.desc | dots }}</p></div>
+  {%- if it.slug == 'study' %}
+  {% include days.html limit=6 %}
+  {%- else %}
+  <ul class="entries">
+    {%- if series -%}
+      {%- for i in series.items %}{% assign p = site.posts | where: 'url', i.url | first %}{% include entry.html post=p plain=true %}{% endfor -%}
+    {%- else -%}
+      {%- for p in include.posts %}{% unless p.hidden %}{% include entry.html post=p plain=true %}{% endunless %}{% endfor -%}
+    {%- endif %}
+  </ul>
+  {%- endif %}
+</section>

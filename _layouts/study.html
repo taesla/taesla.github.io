@@ -1,0 +1,28 @@
+---
+layout: base
+---
+<div class="wrap page">
+  <header class="head"><h1>{{ page.title }}</h1><p class="lead">{{ page.lead | dots }}</p></header>
+  <div class="layers">
+    {%- for l in site.data.study.layers %}
+    <section>
+      <h2>{{ l.name }}</h2>
+      <ul class="mods">
+        {%- for m in l.modules %}
+        <li>
+          <a href="{{ m.url }}"><img src="/assets/img/covers/study-{{ m.id | downcase }}.png" alt="" width="1200" height="630" loading="lazy"><h3><small>{{ m.id }}</small>{{ m.name }}</h3></a>
+          <details><summary>수업 {{ m.lessons.size }}개 보기</summary>
+            <ol>{% for s in m.lessons %}<li><a href="{{ s.url }}">{{ s.title | dots }}</a></li>{% endfor %}</ol>
+          </details>
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endfor %}
+  </div>
+  <section class="daily">
+    <div class="band-head"><h2>매일 공부</h2><p>평일은 손코딩 한 문제, 일요일은 이론 수업 하나. <a href="/study/calendar.ics">일정 구독</a></p></div>
+    {% include days.html limit=12 %}
+    <p><a href="/categories/study/">매일 공부 전체 보기</a></p>
+  </section>
+</div>

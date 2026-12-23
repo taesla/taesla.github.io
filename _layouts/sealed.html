@@ -1,0 +1,18 @@
+---
+layout: base
+---
+<article class="wrap post sealed">
+  <header class="head">
+    <p class="crumb"><a href="/worklog/">업무일지</a></p>
+    <h1>{{ page.title }}</h1>
+    <p class="lead">{{ page.description }}</p>
+    <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y년 %-m월 %-d일' }}</time></p>
+  </header>
+  <div class="content">
+{{ content }}
+    <noscript><p>이 글은 브라우저 안에서 풀리기 때문에 자바스크립트를 켜야 보입니다.</p></noscript>
+  </div>
+</article>
+<link rel="stylesheet" href="/assets/sealed/sealed.css?v={{ site.time | date: '%s' }}">
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js" defer></script>
+<script src="/assets/sealed/sealed.js?v={{ site.time | date: '%s' }}" defer></script>

@@ -1,0 +1,17 @@
+---
+layout: none
+sitemap: false
+---
+{%- assign list = site.posts | where_exp: 'p', 'p.hidden != true' -%}
+[
+{%- for p in list -%}
+{%- capture cat -%}{% include cat-name.html post=p plain=true %}{%- endcapture -%}
+{"t":{{ p.title | jsonify }},"u":{{ p.url | jsonify }},"d":{{ p.description | jsonify }},"c":{{ cat | strip | jsonify }},"g":{{ p.tags | join: ' ' | jsonify }},"x":{{ p.content | strip_html | normalize_whitespace | jsonify }}}{% unless forloop.last %},{% endunless %}
+{%- endfor -%}
+{%- for l in site.data.study.layers -%}{%- for m in l.modules -%}
+,{"t":{{ m.id | append: ' ' | append: m.name | jsonify }},"u":{{ m.url | jsonify }},"d":{{ m.lessons | map: 'title' | join: ', ' | jsonify }},"c":"공부 자료","g":"","x":""}
+{%- for s in m.lessons -%}
+,{"t":{{ s.title | jsonify }},"u":{{ s.url | jsonify }},"d":{{ m.id | append: ' ' | append: m.name | append: ' ' | append: s.n | append: '수업' | jsonify }},"c":"공부 자료","g":"","x":{{ s.heads | jsonify }}}
+{%- endfor -%}
+{%- endfor -%}{%- endfor -%}
+]

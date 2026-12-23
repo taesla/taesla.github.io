@@ -1,17 +1,36 @@
-/* 손코딩 채점기 */
-.judge { border: 1px solid rgba(128,128,128,.35); border-radius: 8px; margin: 1rem 0; overflow: hidden; }
-.judge .jg-bar { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; padding: .5rem; background: rgba(128,128,128,.08); }
-.judge button { border: 1px solid rgba(128,128,128,.45); border-radius: 6px; padding: .2rem .7rem; background: transparent; color: inherit; font-size: .9rem; cursor: pointer; }
-.judge button.jg-submit { background: #25487b; color: #fff; border-color: #25487b; }
-.judge button:disabled { opacity: .5; cursor: wait; }
-.judge .jg-over { color: #c0392b; border-color: #c0392b; }
-.judge .jg-status { font-size: .85rem; opacity: .75; }
-.judge .CodeMirror { height: auto; min-height: 220px; font-size: .9rem; border-top: 1px solid rgba(128,128,128,.25); border-bottom: 1px solid rgba(128,128,128,.25); }
-.judge textarea { width: 100%; min-height: 220px; font-family: monospace; }
-.judge .jg-out { padding: .5rem .8rem; font-size: .9rem; }
+/* 손코딩 채점기. 색과 글꼴은 블로그 site.css 의 코드 상자와 같음 */
+.content .judge { max-width: var(--wide, 880px); border-radius: 12px; overflow: hidden; background: #0f1a2b; color: #e6edf6; }
+.judge:not(:has(.jg-bar)) { padding: 20px 24px; }
+.judge .code-head button { font-size: .875rem; font-variant-numeric: tabular-nums; }
+.judge .jg-timer.over { border-color: #ff938a; color: #ff938a; }
+.judge textarea { display: block; width: 100%; min-height: 300px; padding: 16px 20px; border: 0; background: none; color: inherit; font: 400 .9375rem/1.65 var(--code, monospace); }
+
+.judge .CodeMirror { height: auto; background: none; color: inherit; font: 400 .9375rem/1.65 var(--code, monospace); font-variant-ligatures: none; }
+.judge .CodeMirror-scroll { min-height: 300px; }
+.judge .CodeMirror-lines { padding: 14px 0; } .judge .CodeMirror pre.CodeMirror-line { padding: 0 16px; }
+.judge .CodeMirror-gutters { border: 0; background: #0f1a2b; } .judge .CodeMirror-linenumber { min-width: 2.6em; padding: 0 6px 0 0; color: #6b7c95; }
+.judge .CodeMirror-cursor { border-left: 2px solid #e6edf6; } .judge .CodeMirror-selected { background: #2a4468 !important; }
+.cm-s-judge .cm-comment { color: #93a3ba; } .cm-s-judge :is(.cm-keyword, .cm-operator, .cm-meta) { color: #ff938a; } .cm-s-judge .cm-def { color: #d6b4ff; }
+.cm-s-judge .cm-string { color: #a5d6ff; } .cm-s-judge .cm-number { color: #7cc4ff; } .cm-s-judge .cm-builtin { color: #ffb673; } .cm-s-judge .cm-error { color: #ff938a; text-decoration: underline wavy; }
+.judge span.CodeMirror-matchingbracket { color: inherit; outline: 1px solid #7cc4ff; }
+
+.judge .jg-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 14px; background: #17243a; }
+.judge .jg-bar button { min-height: 44px; padding: 0 20px; border: 1px solid #3a4a63; border-radius: 10px; background: none; color: #e6edf6; font-weight: 600; }
+.judge .jg-bar button:hover:enabled { background: #24344d; }
+.judge .jg-bar .jg-submit { border-color: #fff; background: #fff; color: var(--navy, #25487b); } .judge .jg-bar .jg-submit:hover:enabled { background: #e8edf5; }
+.judge button:disabled { opacity: .55; cursor: wait; } .judge button:focus-visible { outline-color: #7cc4ff; }
+.judge .jg-status { color: #a9b6c9; font-size: .9375rem; }
+
+.judge .jg-out { padding: 18px 22px 20px; border: 1px solid var(--line, #d8dee8); border-top: 0; border-radius: 0 0 12px 12px; background: var(--paper, #fff); color: var(--ink, #17243a); font-size: .9688rem; }
 .judge .jg-out:empty { display: none; }
-.judge .jg-ok { color: #1e8449; font-weight: 700; margin: .3rem 0; }
-.judge .jg-bad { color: #c0392b; font-weight: 700; margin: .3rem 0; }
-.judge .jg-case { margin: .25rem 0; }
-.judge .jg-case code { word-break: break-all; }
-.judge pre { white-space: pre-wrap; font-size: .8rem; margin: .3rem 0; }
+.judge .jg-out > * + * { margin-top: 10px; }
+.judge .jg-sum b { margin-right: 6px; font-size: 1.0625rem; } .judge :is(.jg-sum.ok b, b.ok) { color: #0b7a61; } .judge :is(.jg-sum.no b, b.no) { color: var(--red, #b82a2e); }
+.judge .jg-out details { margin: 0; padding: 0; border: 0; border-top: 1px solid var(--line, #d8dee8); border-radius: 0; } .judge .jg-out .jg-sum + details, .judge .jg-out dl + details { margin-top: 14px; }
+.judge .jg-out summary { margin: 0; padding: 10px 0; border-radius: 6px; color: inherit; font-weight: 500; } .judge .jg-out summary b { margin-right: 4px; } .judge .jg-out summary small { color: var(--muted, #56637a); font-weight: 400; }
+.judge dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 0; } .judge details dl { margin: 2px 0 14px; } .judge dt { color: var(--muted, #56637a); } .judge dd { margin: 0; }
+.judge .jg-out code { word-break: break-all; }
+.judge .jg-out pre { margin: 6px 0 14px; padding: 12px 16px; border-radius: 8px; background: var(--floor, #f2f5f9); font: 400 .875rem/1.6 var(--code, monospace); white-space: pre-wrap; }
+
+.judge .jg-out td { white-space: nowrap; } .judge .jg-out td:nth-child(2) { min-width: 16em; white-space: normal; }
+
+@media (max-width: 760px) { .judge :is(.CodeMirror, textarea) { font-size: 1rem; } .judge .CodeMirror-linenumber { min-width: 2em; } .judge .jg-bar button { flex: 1; } .judge .jg-status:not(:empty) { flex-basis: 100%; } .judge .jg-out { padding: 16px; } .judge .code-head button { padding: 0 9px; } }

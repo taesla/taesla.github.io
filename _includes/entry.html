@@ -1,0 +1,13 @@
+{%- comment -%} 목록의 글 한 줄. include.post, include.plain = 분류 이름 빼기, include.h = 제목 단계(보통 h3) {%- endcomment -%}
+{%- assign p = include.post -%}{%- assign h = include.h | default: 'h3' -%}
+<li class="entry">
+  <a class="pic" href="{{ p.url }}" tabindex="-1" aria-hidden="true">
+    {%- if p.image -%}<img src="{{ p.image.path | default: p.image }}" alt="" width="600" height="315" loading="lazy" decoding="async">
+    {%- else -%}<img src="/assets/img/covers/study.png" alt="" width="600" height="315" loading="lazy" decoding="async">{%- endif -%}
+  </a>
+  <div>
+    <{{ h }}><a href="{{ p.url }}">{{ p.title | dots }}</a></{{ h }}>
+    <p>{{ p.description | dots }}</p>
+    <p class="when"><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%Y년 %-m월 %-d일' }}</time>{% unless include.plain %} {% include cat-name.html post=p plain=true %}{% endunless %}</p>
+  </div>
+</li>

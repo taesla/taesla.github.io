@@ -1,144 +1,68 @@
 ---
-layout: default
+layout: base
 ---
-{%- comment -%} Chirpy 7.6 home.html 복사본: 글 목록 제목만 h1 → h2 (한 페이지에 h1이 여러 개 되지 않게) {%- endcomment -%}
+{%- assign swerve = site.data.series | where: 'key', 'swerve' | first -%}
+{%- assign public = site.posts | where_exp: 'p', 'p.hidden != true' -%}
+<section class="hero" id="hero">
+  <canvas id="stage" role="img" aria-label="위에서 본 스워브 로봇. 커서를 따라 옆으로도 비스듬히도 움직이고, 바퀴 네 개가 저마다 다른 쪽을 본다"></canvas>
+  <div class="wrap">
+    <h1>바퀴 하나의 식에서<br>자율주행까지</h1>
+    <p>자율주행 소프트웨어 엔지니어 이태연입니다. 로봇이 움직이는 원리를 식으로 유도하고, 그림과 계산으로 확인해 적습니다.</p>
+    <p class="go"><a class="btn" href="{{ swerve.items.first.url }}">스워브 첫 글 읽기</a> <a class="btn line" href="/categories/">모든 글 보기</a></p>
+  </div>
+  <div class="hero-key wrap" aria-hidden="true">
+    <span><i style="--c:var(--blue)"></i>몸통 속도</span><span><i style="--c:var(--red)"></i>바퀴 속도</span><span><i class="ring"></i>회전 중심</span>
+  </div>
+  <button type="button" class="icon hold" id="hold" aria-label="움직임 멈추기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M8 5v14M16 5v14"/><path class="p2" d="M8 5l11 7-11 7z"/></svg></button>
+</section>
 
-{% include lang.html %}
+<section class="wrap band">
+  <div class="band-head">
+    <h2>스워브 구동, 다섯 편</h2>
+    <p>{{ swerve.desc | dots }}</p>
+  </div>
+  {% include route.html series=swerve big=true %}
+</section>
 
-<!-- 화면에는 안 보이는 페이지 제목 (글 제목은 h2, 페이지 제목 h1은 하나만) -->
-<h1 class="visually-hidden">{{ site.title }} 최근 글</h1>
+<section class="wrap band">
+  <div class="band-head"><h2>새 글</h2><p><a href="/categories/">글 전체 보기</a></p></div>
+  <ul class="works">
+    {%- assign shown = 0 -%}
+    {%- for p in public -%}
+      {%- if p.categories.first == 'Knowledge' and p.categories.last != 'Swerve' %}
+    {% include work.html post=p note=p.description %}
+        {%- assign shown = shown | plus: 1 -%}{%- if shown == 3 -%}{%- break -%}{%- endif -%}
+      {%- endif -%}
+    {%- endfor %}
+  </ul>
+</section>
 
-{% assign all_pinned = site.posts | where: 'pin', 'true' %}
-{% assign all_normal = site.posts | where_exp: 'item', 'item.pin != true and item.hidden != true' %}
+<section class="wrap band">
+  <div class="band-head"><h2>프로젝트</h2><p><a href="/portfolio/">프로젝트 전체 보기</a></p></div>
+  <ul class="works lead-first">
+    {%- assign first = site.categories.Project | where: 'lead', true | first %}
+    {%- if first %}{% include work.html post=first note=first.description %}{% endif %}
+    {%- for p in site.categories.Project %}{% unless p.lead or p.hidden %}
+    {% include work.html post=p note=p.result %}
+    {%- endunless %}{% endfor %}
+  </ul>
+</section>
 
-{% assign posts = '' | split: '' %}
-
-<!-- Get pinned posts on current page -->
-
-{% assign visible_start = paginator.page | minus: 1 | times: paginator.per_page %}
-{% assign visible_end = visible_start | plus: paginator.per_page %}
-
-{% if all_pinned.size > visible_start %}
-  {% if all_pinned.size > visible_end %}
-    {% assign pinned_size = paginator.per_page %}
-  {% else %}
-    {% assign pinned_size = all_pinned.size | minus: visible_start %}
-  {% endif %}
-
-  {% for i in (visible_start..all_pinned.size) limit: pinned_size %}
-    {% assign posts = posts | push: all_pinned[i] %}
-  {% endfor %}
-{% else %}
-  {% assign pinned_size = 0 %}
-{% endif %}
-
-<!-- Get normal posts on current page -->
-
-{% assign normal_size = paginator.posts | size | minus: pinned_size %}
-
-{% if normal_size > 0 %}
-  {% if pinned_size > 0 %}
-    {% assign normal_start = 0 %}
-  {% else %}
-    {% assign normal_start = visible_start | minus: all_pinned.size %}
-  {% endif %}
-
-  {% assign normal_end = normal_start | plus: normal_size | minus: 1 %}
-
-  {% for i in (normal_start..normal_end) %}
-    {% assign posts = posts | push: all_normal[i] %}
-  {% endfor %}
-{% endif %}
-
-<div id="post-list" class="flex-grow-1 px-xl-1">
-  {% for post in posts %}
-    <article class="card-wrapper card">
-      <a href="{{ post.url | relative_url }}" class="post-preview row g-0 flex-md-row-reverse">
-        {% assign card_body_col = '12' %}
-
-        {% if post.image %}
-          {% assign src = post.image.path | default: post.image %}
-
-          {% if post.media_subpath %}
-            {% unless src contains '://' %}
-              {% assign src = post.media_subpath
-                | append: '/'
-                | append: src
-                | replace: '///', '/'
-                | replace: '//', '/'
-              %}
-            {% endunless %}
-          {% endif %}
-
-          {% if post.image.lqip %}
-            {% assign lqip = post.image.lqip %}
-
-            {% if post.media_subpath %}
-              {% unless lqip contains 'data:' %}
-                {% assign lqip = post.media_subpath
-                  | append: '/'
-                  | append: lqip
-                  | replace: '///', '/'
-                  | replace: '//', '/'
-                %}
-              {% endunless %}
-            {% endif %}
-
-            {% assign lqip_attr = 'lqip="' | append: lqip | append: '"' %}
-          {% endif %}
-
-          {% assign alt = post.image.alt | xml_escape | default: 'Preview Image' %}
-
-          <div class="col-md-5">
-            <img src="{{ src }}" alt="{{ alt }}" {{ lqip_attr }}>
-          </div>
-
-          {% assign card_body_col = '7' %}
-        {% endif %}
-
-        <div class="col-md-{{ card_body_col }}">
-          <div class="card-body d-flex flex-column">
-            <h2 class="card-title my-2 mt-md-0">{{ post.title }}</h2>
-
-            <div class="card-text content mt-0 mb-3">
-              <p>{% include post-summary.html %}</p>
-            </div>
-
-            <div class="post-meta flex-grow-1 d-flex align-items-end">
-              <div class="me-auto">
-                <!-- posted date -->
-                <i class="far fa-calendar fa-fw me-1"></i>
-                {% include datetime.html date=post.date lang=lang %}
-
-                <!-- categories -->
-                {% if post.categories.size > 0 %}
-                  <i class="far fa-folder-open fa-fw me-1"></i>
-                  <span class="categories">
-                    {% for category in post.categories %}
-                      {{ category }}
-                      {%- unless forloop.last -%},{%- endunless -%}
-                    {% endfor %}
-                  </span>
-                {% endif %}
-              </div>
-
-              {% if post.pin %}
-                <div class="pin ms-1">
-                  <i class="fas fa-thumbtack fa-fw"></i>
-                  <span>{{ site.data.locales[lang].post.pin_prompt }}</span>
-                </div>
-              {% endif %}
-            </div>
-            <!-- .post-meta -->
-          </div>
-          <!-- .card-body -->
-        </div>
-      </a>
-    </article>
-  {% endfor %}
-</div>
-<!-- #post-list -->
-
-{% if paginator.total_pages > 1 %}
-  {% include post-paginator.html %}
-{% endif %}
+<section class="wrap band last">
+  <div class="study-strip">
+    <div>
+      <h2>공부 자료</h2>
+      <p>좌표와 회전부터 칼만 필터, 경로 계획, 제어까지. 유도 과정을 빼지 않고 그림과 연습문제를 함께 둔 자료 {{ site.data.study.count }}권입니다.</p>
+      <p><a class="btn line" href="/study/">공부 자료 보기</a></p>
+    </div>
+    {%- assign today = site.categories.Study.first -%}
+    {%- if today %}
+    <a class="today" href="{{ today.url }}">
+      <small>{{ today.date | date: '%-m월 %-d일' }} {{ today.categories.last }}</small>
+      <b>{{ today.title | split: '· ' | last | dots }}</b>
+      <span>{{ today.tags | join: ', ' }}</span>
+    </a>
+    {%- endif %}
+  </div>
+</section>
+<script src="/assets/js/swerve.js?v={{ site.time | date: '%s' }}" defer></script>

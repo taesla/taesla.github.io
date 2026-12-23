@@ -3,6 +3,7 @@ title: 블로그를 시작합니다
 date: 2026-01-15 12:00:00 +0900
 categories: [Blog]
 tags: [블로그, 시작]
+published: false
 ---
 
 ## 🎉 첫 번째 포스트
