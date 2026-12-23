@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-17T02:53:38+09:00",
+  "generated_at": "2026-12-23T02:58:19+09:00",
   "source": "claude.ai 예약 작업",
   "tree": {
     "name": "claude.ai 계정",
@@ -74,15 +74,17 @@
           {
             "name": "GitHub",
             "kind": "connector",
-            "note": "레포 27개"
+            "note": "연결됨"
           },
           {
             "name": "Google Calendar",
-            "kind": "connector"
+            "kind": "connector",
+            "note": "연결됨"
           },
           {
             "name": "Google Drive",
-            "kind": "connector"
+            "kind": "connector",
+            "note": "연결됨"
           },
           {
             "name": "Slack",

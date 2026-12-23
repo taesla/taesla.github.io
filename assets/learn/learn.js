@@ -14,7 +14,9 @@
     const $ = (s) => box.querySelector(s);
     function draw() {
       const f = d.frames[at];
-      $(".lrn-stage").innerHTML = f.rows.map((r) => `<div class="lrn-row"><div class="lrn-name">${rich(r.name)}</div><div class="lrn-cells">`
+      const grid = !f.grid ? "" : `<div class="lrn-grid" style="--cols:${f.grid.cells[0].length}">` + f.grid.cells.map((r, i) =>
+        [...r].map((c, j) => `<div class="lrn-cell ${((f.grid.state || [])[i] || [])[j] || ""}">${esc(c) || "&nbsp;"}</div>`).join("")).join("") + `</div>`;
+      $(".lrn-stage").innerHTML = (f.svg || "") + grid + (f.rows || []).map((r) => `<div class="lrn-row"><div class="lrn-name">${rich(r.name)}</div><div class="lrn-cells">`
         + r.cells.map((c, i) => `<div class="lrn-col"><div class="lrn-cell ${(r.state || [])[i] || ""}">${esc(c) || "&nbsp;"}</div>`
           + (r.idx === false ? "" : `<span class="lrn-idx">${i}</span>`)
           + (r.marks ? `<span class="lrn-mark">${esc(r.marks[i] || "")}</span>` : "") + `</div>`).join("") + `</div></div>`).join("")
