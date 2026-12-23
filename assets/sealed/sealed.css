@@ -26,6 +26,7 @@
 .wl-parts li:last-child { border-bottom: 1px solid var(--line); }
 .wl-parts li::before { content: counter(part); position: absolute; left: 0; top: 16px; display: grid; place-items: center; width: 30px; height: 30px; border: 2.5px solid var(--navy); border-radius: 50%; color: var(--navy); font-weight: 700; font-size: .9375rem; line-height: 1; }
 .wl-parts a { font-weight: 700; font-size: 1.125rem; }
+.content .wl-band { max-width: var(--wide); margin: 32px 0 10px; font-weight: 700; font-size: 1.1875rem; }
 .wl-parts p { margin-top: 2px; color: var(--muted); font-size: 1rem; }
 
 @media (max-width: 760px) { .sealed-msg { padding: 22px 22px; } .sealed-note button { display: block; margin: 10px 0 0; } .sealed .table.brief td:first-child { width: 5.5em; } }
