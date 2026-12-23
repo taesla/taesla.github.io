@@ -14,13 +14,17 @@
 
   // 날짜 글(그날 목차)과 작업 글을 나눔. 날짜 수와 시간은 날짜 글로만 셈
   const days = all.filter((p) => !p.part).sort((a, b) => b.date.localeCompare(a.date));
-  const works = (date) => all.filter((p) => p.part && p.date === date).sort((a, b) => a.part - b.part);
+  const works = (date) => all.filter((p) => p.part && p.date === date).sort((a, b) => a.time.localeCompare(b.time) || a.part - b.part);
   if (!days.length) { app.innerHTML = '<p class="hx-empty">아직 올라온 업무일지가 없습니다.</p>'; return; }
 
   const today = toDate(toIso(new Date())), within = (n) => days.filter((p) => (today - toDate(p.date)) / 864e5 < n);
   const week = within(7), month = within(30);
   const tiles = [['기록한 날', `${days.length}일`], ['최근 7일 업무', time(sum(week))], ['최근 30일 하루 평균', month.length ? time(sum(month) / month.length) : '없음'],
     ['최근 30일 야근한 날', `${month.filter((p) => p.hours?.overtime > 0).length}일`]];
+
+  // 하루 안은 시간대로 나눔. 작업 글이 없는 옛 날짜는 날짜 글 안의 작업 제목으로 채움
+  const PARTS = ['이른 아침', '오전', '점심', '오후', '저녁'];
+  const label = (title) => esc(title).replace(/^\[[^\]]+\]/, '<b>$&</b>');
 
   // 막대: 첫 기록이 있는 주의 월요일부터, 길어도 최근 6주
   const from = new Date(Math.max(toDate(days.at(-1).date), today - 41 * 864e5));
@@ -35,9 +39,9 @@
   const row = (p) => `<tr><td>${name(toDate(p.date))}</td>${used.map(([k]) => `<td>${p.hours?.[k] ? time(p.hours[k]) : ''}</td>`).join('')}<td>${time(spent(p))}</td></tr>`;
 
   const entry = (p) => {
-    const list = works(p.date), d = toDate(p.date);
+    const own = works(p.date), d = toDate(p.date), list = own.length ? own : (p.sections || []).map((s) => ({ ...s, url: p.url }));
     return `<article class="wl-day"><header><h3><a href="${p.url}">${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일</a></h3><p>${p.hours ? time(spent(p)) : ''}</p></header>${list.length
-      ? `<ol>${list.map((q) => `<li><a href="${q.url}">${esc(q.title)}</a></li>`).join('')}</ol>` : `<ol><li><a href="${p.url}">${esc(p.summary)}</a></li></ol>`}</article>`;
+      ? `<dl>${PARTS.filter((b) => list.some((q) => q.band === b)).map((b) => `<div><dt>${b}</dt><dd><ol>${list.filter((q) => q.band === b).map((q) => `<li><a href="${q.url}">${label(q.title)}</a></li>`).join('')}</ol></dd></div>`).join('')}</dl>` : `<ol><li><a href="${p.url}">${esc(p.summary)}</a></li></ol>`}</article>`;
   };
   const months = [...new Set(days.map((p) => p.date.slice(0, 7)))].map((m, i) => {
     const list = days.filter((p) => p.date.startsWith(m));
