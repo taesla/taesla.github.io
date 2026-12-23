@@ -190,7 +190,7 @@ figure.fig { width: min(100%, var(--w, 880px)); max-width: none !important; marg
 .fig img { width: 100%; }
 .fig.photo img { border-radius: 10px; }
 .pics { --w: 714px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; } .pics > div { display: flex; flex-wrap: wrap; gap: 24px 28px; max-width: 100%; } .pics > div > div { width: var(--w); max-width: 100%; } .pics > div > :only-child { width: calc(var(--w) * 1.12); }
-.pics p { margin-bottom: 8px; font-size: .9688rem; font-weight: 700; } .pics svg { display: block; width: 100%; height: auto; font-family: var(--body); font-variant-numeric: tabular-nums; } .pics figcaption { flex: 1 1 270px; margin: 0; }
+.pics p { margin-bottom: 8px; font-size: .9688rem; font-weight: 700; } .pics svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--body); font-variant-numeric: tabular-nums; } .pics figcaption { flex: 1 1 270px; margin: 0; }
 .fig .zoom { display: block; cursor: zoom-in; }
 .fig figcaption { margin-top: 14px; max-width: 46em; font-size: .9688rem; line-height: 1.6; }
 .fig figcaption b { margin-right: .4em; color: var(--navy); font-weight: 700; }
