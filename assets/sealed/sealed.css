@@ -1,89 +1,31 @@
-/* 업무일지 잠금 글 */
-.sealed-msg { padding: 1rem 1.2rem; border: 1px dashed rgba(128,128,128,.5); border-radius: 8px; opacity: .85; }
-.sealed-yt iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 6px; }
-#sealed img, #sealed video { max-width: 100%; height: auto; }
-#sealed .table-wrapper > table { border-collapse: collapse; }
-#sealed .table-wrapper > table td { white-space: normal; min-width: 8rem; vertical-align: top; }  /* 긴 설명 칸은 줄바꿈 */
-#sealed .table-wrapper > table th { background: rgba(37,72,123,.08); }
-#sealed .table-wrapper > table th, #sealed .table-wrapper > table td { border: 1px solid rgba(128,128,128,.3); }
-#sealed .table-wrapper > table tbody tr:nth-child(2n) { background: rgba(128,128,128,.06); }
-.sealed-note { font-size: .85rem; color: var(--text-muted-color, #6c757d); margin-top: 1rem; }
-/* 나무위키식 글 모양: 정보 상자 · 목차 · 번호 제목 · 각주 · 접기 */
-#sealed h2 { border-bottom: 1px solid rgba(128,128,128,.35); padding-bottom: .3rem; margin-top: 2.2rem; }
-#sealed h3 { margin-top: 1.6rem; }
-#sealed .wiki-num { color: #25487b; text-decoration: none; margin-right: .25rem; }
-[data-mode="dark"] #sealed .wiki-num { color: #7fa6dc; }
-#sealed .wiki-toc { display: inline-block; min-width: 16rem; max-width: 100%; border: 1px solid rgba(128,128,128,.35); border-radius: 6px; padding: .7rem 1.1rem; margin: .5rem 0 1rem; background: rgba(128,128,128,.04); }
-#sealed .wiki-toc-title { font-weight: 700; margin-bottom: .35rem; }
-#sealed .wiki-toc a { color: #25487b; text-decoration: none; }
-[data-mode="dark"] #sealed .wiki-toc a { color: #7fa6dc; }
-#sealed .wiki-toc-l0 { margin: .15rem 0; }
-#sealed .wiki-toc-l1 { margin: .1rem 0 .1rem 1.3rem; font-size: .95em; }
-#sealed .wiki-toc-l2 { margin: .1rem 0 .1rem 2.6rem; font-size: .9em; }
-#sealed .wiki-info { max-width: 38rem; margin: .5rem 0 1rem; }
-#sealed .wiki-info table { width: 100%; font-size: .9rem; }
-#sealed .wiki-info .table-wrapper > table td { min-width: 0; }
-#sealed .wiki-info .table-wrapper > table td:first-child { width: 6rem; font-weight: 600; white-space: nowrap; }
-#sealed .wiki-info .table-wrapper > table th { text-align: center; background: #25487b; color: #fff; font-size: 1rem; }
-#sealed .wiki-fn-ref a { text-decoration: none; font-size: .8em; }
-#sealed .wiki-fn { margin-top: 2.5rem; padding-top: .8rem; border-top: 1px solid rgba(128,128,128,.35); font-size: .88rem; }
-#sealed .wiki-fn p { margin: .25rem 0; }
-#sealed details { border: 1px solid rgba(128,128,128,.35); border-radius: 6px; padding: .4rem .9rem; margin: .8rem 0; }
-#sealed details > summary { cursor: pointer; font-weight: 600; color: #25487b; }
-[data-mode="dark"] #sealed details > summary { color: #7fa6dc; }
-#sealed details[open] > summary { margin-bottom: .5rem; }
-/* 말풍선: 밑줄 말(.eqref 앞 절 식, .tip 용어 풀이). 내용은 숨겨 두고 sealed.js 가 떠 있는 상자(#wl-pop)로 보여 줌 */
-#sealed .eqref, #sealed .tip { border-bottom: 1.5px dashed #25487b; cursor: help; }
-#sealed .tip { border-bottom-style: dotted; }
-#sealed .eqref-tip, #sealed .tip-body { display: none; }
-#wl-pop { display: none; position: fixed; z-index: 2000; max-width: min(34rem, 92vw); padding: .6rem .85rem; border-radius: 8px;
-  background: #fff; color: #24292f; border: 1px solid #25487b; box-shadow: 0 8px 24px rgba(15,23,42,.18);
-  font-size: .92rem; line-height: 1.6; pointer-events: none; }
-#wl-pop.wl-pop-link { pointer-events: auto; }
-#wl-pop .wl-pop-head { font-size: .78rem; font-weight: 700; color: #25487b; margin-bottom: .25rem; }
-#wl-pop a { color: #1f6feb; text-decoration: underline; word-break: break-all; }
-[data-mode="dark"] #wl-pop .wl-pop-head { color: #7fa6dc; }
-[data-mode="dark"] #wl-pop a { color: #58a6ff; }
-[data-mode="dark"] #sealed .eqref, [data-mode="dark"] #sealed .tip { border-bottom-color: #7fa6dc; }
-[data-mode="dark"] #wl-pop { background: #1f2328; color: #e6edf3; border-color: #7fa6dc; }
-/* 코드 상자: 요즘 개발 블로그식 — 어두운 판(GitHub Dark 계열), 창 머리띠(점 셋 + 언어), 줄 번호, 복사 단추 */
-#sealed .codebox { margin: 1.2rem 0 1.4rem; border-radius: 10px; overflow: hidden; background: #0d1117;
-  box-shadow: 0 6px 18px rgba(15, 23, 42, .18); border: 1px solid #30363d; }
-#sealed .codebox-head { display: flex; align-items: center; gap: .5rem; padding: .45rem .9rem; background: #161b22;
-  border-bottom: 1px solid #30363d; color: #8b949e; font: 600 .78rem/1 "Pretendard", system-ui, sans-serif; letter-spacing: .02em; }
-#sealed .codebox-dots { display: inline-flex; gap: .38rem; margin-right: .4rem; }
-#sealed .codebox-dots i { width: .72rem; height: .72rem; border-radius: 50%; display: inline-block; }
-#sealed .codebox-dots i:nth-child(1) { background: #ff5f57; }
-#sealed .codebox-dots i:nth-child(2) { background: #febc2e; }
-#sealed .codebox-dots i:nth-child(3) { background: #28c840; }
-#sealed .codebox-lang { flex: 1; }
-#sealed .codebox-head button { border: 1px solid #30363d; background: #21262d; color: #c9d1d9; border-radius: 6px;
-  font: 600 .74rem/1 system-ui, sans-serif; padding: .32rem .6rem; cursor: pointer; transition: background .15s; }
-#sealed .codebox-head button:hover { background: #30363d; }
-#sealed .codebox pre { margin: 0; padding: .95rem 1.1rem .95rem 0; background: transparent; border: 0; border-radius: 0; overflow-x: auto;
-  color: #e6edf3; font-variant-ligatures: none; counter-reset: ln; font-family: "JetBrains Mono", "Nanum Gothic Coding", "D2Coding", monospace; font-size: .9375rem; line-height: 1.6; tab-size: 4; }
-#sealed .codebox pre code { font-family: inherit; font-size: inherit; color: inherit; background: none; padding: 0; white-space: pre; }
-#sealed .codebox pre::-webkit-scrollbar { height: 8px; }
-#sealed .codebox pre::-webkit-scrollbar-thumb { background: #30363d; border-radius: 4px; }
-#sealed .hljs-comment { color: #8b949e; }
-#sealed .hljs-keyword, #sealed .hljs-meta, #sealed .hljs-meta .hljs-keyword { color: #ff7b72; }
-#sealed .hljs-type, #sealed .hljs-built_in { color: #ffa657; }
-#sealed .hljs-literal, #sealed .hljs-number { color: #79c0ff; }
-#sealed .hljs-string { color: #a5d6ff; }
-#sealed .hljs-title, #sealed .hljs-title.function_ { color: #d2a8ff; }
-#sealed .hljs-variable, #sealed .hljs-params, #sealed .hljs-attr, #sealed .hljs-property { color: #e6edf3; }
-#sealed .hljs-operator, #sealed .hljs-punctuation { color: #e6edf3; }
-/* 본문 안 짧은 코드: 옅은 알약 모양 */
-#sealed :not(pre) > code { background: rgba(37, 72, 123, .08); color: #b3261e; border-radius: 5px; padding: .1em .38em; font-size: .88em;
-  font-family: "JetBrains Mono", "Nanum Gothic Coding", monospace; }
-[data-mode="dark"] #sealed :not(pre) > code { background: rgba(127, 166, 220, .14); color: #ffa198; }
-#sealed .codebox .ln { display: block; }
-#sealed .codebox .ln::before { content: counter(ln); counter-increment: ln; display: inline-block; width: 3.1em; padding-right: 1.1em;
-  margin-right: .2em; text-align: right; color: #484f58; position: sticky; left: 0; background: #0d1117; user-select: none; }
-/* 본문 글줄: 17px·줄 간격 1.7·한 줄 한글 약 40자(글쓰기_가이드 4.7). 그림·표·코드는 넓게 */
-#sealed { font-size: 1.0625rem; line-height: 1.7; }
-#sealed > p, #sealed > ul, #sealed > ol, #sealed > blockquote, #sealed > details, #sealed details > p,
-#sealed details > ul, #sealed details > ol { max-width: 42em; }
-#sealed > p { margin-bottom: 1.25em; }
-#sealed li + li { margin-top: .3em; }
-@media (max-width: 576px) { #sealed { font-size: 1rem; } }
+/* 업무일지 잠금 글에만 있는 것. 나머지 모양은 블로그 site.css 를 그대로 씀 */
+.sealed-msg { padding: 28px 32px; border-radius: 14px; background: var(--floor); }
+.sealed-msg p + p { margin-top: 6px; color: var(--muted); }
+.sealed-msg b { font-size: 1.1875rem; }
+.sealed-note { margin-top: 36px; color: var(--muted); font-size: .9375rem; }
+.sealed-note button { min-height: 36px; margin-left: 10px; padding: 0 14px; border: 1px solid var(--line); border-radius: 9px; background: none; color: var(--navy); font-weight: 600; }
+.sealed-note button:hover { border-color: var(--navy); }
+.sealed-lost { padding: 14px 18px; border-radius: 10px; background: var(--floor); color: var(--muted); }
+
+.sealed .no { margin-right: .2em; color: var(--navy); }
+.sealed .table.brief .name { padding: 10px 0 4px; font-weight: 700; }
+.sealed .table.brief td:first-child { width: 7.5em; }
+/* 화면 캡처와 사진은 가장자리가 흰 종이에 묻히지 않게 선을 두름 */
+.fig.shot :is(img, video) { padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: #fff; object-fit: contain; }
+.sealed [style*="overflow-x"] > .fig { margin-block: 1em; }
+
+.sealed .fig img:not([src]) { color: transparent; background: var(--floor); border-radius: 10px; }
+
+/* 비공개 영상은 남에게 재생되지 않으므로 상자 대신 링크로 둠 */
+.sealed .watch { padding: 14px 18px; border-radius: 10px; background: var(--floor); }
+.sealed .watch span { margin-left: 6px; color: var(--muted); font-size: .9375rem; }
+
+/* 그날 한 일 목록 */
+.content .wl-parts { max-width: var(--wide); padding: 0; list-style: none; counter-reset: part; }
+.wl-parts li { position: relative; margin: 0 !important; padding: 16px 0 16px 48px; border-top: 1px solid var(--line); counter-increment: part; }
+.wl-parts li:last-child { border-bottom: 1px solid var(--line); }
+.wl-parts li::before { content: counter(part); position: absolute; left: 0; top: 16px; display: grid; place-items: center; width: 30px; height: 30px; border: 2.5px solid var(--navy); border-radius: 50%; color: var(--navy); font-weight: 700; font-size: .9375rem; line-height: 1; }
+.wl-parts a { font-weight: 700; font-size: 1.125rem; }
+.wl-parts p { margin-top: 2px; color: var(--muted); font-size: 1rem; }
+
+@media (max-width: 760px) { .sealed-msg { padding: 22px 22px; } .sealed-note button { display: block; margin: 10px 0 0; } .sealed .table.brief td:first-child { width: 5.5em; } }
