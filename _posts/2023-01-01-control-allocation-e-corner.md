@@ -6,8 +6,8 @@ tags: [차량 제어, 동역학, 시뮬레이션]
 description: "네 바퀴가 따로 돌고 꺾이는 차에서 목표 힘을 입력 여덟 개로 나누는 문제를 풀었다. 타이어 마찰 한계를 매 순간 반영해 코너 요레이트 오차를 35% 줄였다(시뮬레이션)."
 math: true
 image:
-  path: /assets/img/covers/control-allocation-e-corner.png
-  alt: "위에서 본 e-코너 차량. 꺾인 네 바퀴마다 주황색 마찰 타원이 둘러 있고 힘 화살표가 하나씩 붙어 있다"
+  path: /assets/img/covers/control-allocation-e-corner.jpg
+  alt: "직접 돌린 시뮬레이션 화면. 왼쪽은 위에서 본 주행 코스, 오른쪽은 타이어 힘과 빨간 마찰 타원"
 role: "제어 분배 로직 담당 (4명 중)"
 period: "2022.12 ~ 2023.11"
 result: "코너 요레이트 오차 35% 감소, 계산은 스텝당 0.01초 (시뮬레이션)"
@@ -43,6 +43,11 @@ e-코너 모듈(e-corner module)은 바퀴 하나에 구동, 제동, 조향을 �
 - **4WIS** (4-Wheel Independent Steering): 네 바퀴 독립 조향
 - **4WID** (4-Wheel Independent Drive): 네 바퀴 독립 구동
 - **4WIB** (4-Wheel Independent Braking): 네 바퀴 독립 제동
+
+![코너 모듈 하나를 앞과 옆에서 본 모습. 맨 위에 조향 장치가 있고, 거기서 내려온 굽은 팔에 서스펜션이 달려 있고, 바퀴 안에 파란 모터와 브레이크가 들어 있다](/assets/img/posts/e-corner/reference-corner-module.jpg "참고 사진: 다른 회사가 만든 코너 모듈이다. Protean Electric의 Protean360+이고, 이 과제에서 만들거나 쓴 것이 아니다. 조향 장치(steering module)가 맨 위에서 팔 전체를 돌린다. 모터(ProteanDrive Pd18)와 브레이크(brake caliper)는 바퀴 안에 있다. 충격을 받아 주는 서스펜션(suspension system)까지 한 덩이다.")
+
+사진: [Protean Electric](https://commons.wikimedia.org/wiki/File:Protean360%2B.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). 위키미디어 공용에서 가져왔다.
+{: .credit }
 
 이 차를 움직이려면 먼저 상위 제어기가 목표 가속도와 목표 요레이트를 정한다. 그 목표를 이루는 데 필요한 것은 세 가지로 모인다. 앞뒤 힘, 옆 힘, 그리고 차를 돌리는 힘인 요 모멘트(yaw moment)다.
 
@@ -165,6 +170,10 @@ DEM은 앞 절의 두 가지를 효율 행렬에 실시간으로 반영한다. �
 | 코너 요레이트 오차 | 35% 감소 |
 | 이중 차선 변경 | 조금 흔들림 → 부드럽고 안정적 |
 | 한 스텝 계산 시간 | 0.009초 → 0.01초 |
+
+아래는 코너에서 얻은 결과 그래프다. 세 줄 모두 0에 가까울수록 좋다.
+
+![가로가 경로의 진행 순서인 그래프 세 개. 위의 요레이트 오차는 초록 선만 3도 가까이 솟고, 가운데 속도 오차는 파란 선만 시속 19 km까지 솟으며, 아래 가속도 오차도 파란 선이 가장 크다. 빨간 선은 세 그래프에서 모두 0 가까이에 있다](/assets/img/posts/e-corner/result-corner.png "코너에서 DEM(빨강)은 세 오차가 모두 작았다. 학회에서 발표한 시뮬레이션 결과 그래프다. 노면의 마찰 계수는 약 0.75로 두었다. 초록은 제어 분배를 쓰지 않은 기본 주행, 파랑은 FEM, 빨강은 DEM이다. 위는 요레이트 오차(도/초), 가운데는 앞뒤 속도 오차(km/h), 아래는 앞뒤 가속도 오차(g)다. FEM의 속도 오차는 시속 19 km까지 커졌고, DEM은 2 km를 넘지 않았다.")
 
 이중 차선 변경에서는 두 방법 모두 경로를 따라갔다. DEM의 계산 시간은 0.001초 늘었다. 그 대신 종방향 힘과 횡방향 힘을 함께 고려하면서 선회 성능이 나아졌다.
 

@@ -2,7 +2,7 @@
 
 # 글 본문 다듬기. 마크다운을 HTML 로 바꾼 뒤, 화면 틀에 넣기 전에 한 번 돈다.
 #   그림  ![대신 읽을 글](x.svg "캡션")  → 크기·휴대폰용(x-m.svg)·번호 붙은 캡션·크게 보기
-#   영상  ![대신 읽을 글](x.mp4 "캡션")  → 첫 장면(x.svg)과 재생 단추·장면 막대가 있는 재생기
+#   영상  ![대신 읽을 글](x.mp4 "캡션")  → 첫 장면(그린 영상은 x.svg, 실제 화면은 x.jpg)과 재생 단추·장면 막대가 있는 재생기
 #   표    가로로 밀리는 상자. 글 맨 앞의 「항목 | 내용」 표는 요약 상자
 #   코드  언어 이름·줄 번호·복사 단추
 #   식    따로 선 식마다 상자
@@ -87,10 +87,12 @@ module BlogContent
     src, alt, cap = img["src"], img["alt"], img["title"]
     caption = cap ? caption(cap, number) : ""
     if src.end_with?(".mp4")
-      pic, w = picture(src.sub(/mp4\z/, "svg"), alt, root)
+      still = src.sub(/mp4\z/, "jpg")
+      still = src.sub(/mp4\z/, "svg") unless File.file?(File.join(root, still))
+      pic, w = picture(still, alt, root)
       small = src.sub(".mp4", "-m.mp4")
       phone = %(<source src="#{small}" media="(max-width: 640px)" type="video/mp4">) if File.file?(File.join(root, small))
-      return %(<figure class="fig" style="--w:#{w || 880}px"><div class="player">#{pic}<video muted loop playsinline controls preload="none" aria-label="#{esc(alt)}">#{phone}<source src="#{src}" type="video/mp4"></video></div>#{caption}</figure>)
+      return %(<figure class="fig" style="--w:#{[w || 880, 880].min}px"><div class="player">#{pic}<video muted loop playsinline controls preload="none" aria-label="#{esc(alt)}">#{phone}<source src="#{src}" type="video/mp4"></video></div>#{caption}</figure>)
     end
     pic, w = picture(src, alt, root)
     w = [w || 880, 880].min

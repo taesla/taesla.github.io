@@ -167,7 +167,7 @@ $$-\dot x \sin\theta + \dot y \cos\theta = 0$$
 
 </div>
 
-사진: (가) [Anani A. George](https://commons.wikimedia.org/wiki/File:Mecanum_Wheel_Robot_with_an_Arm.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/). (나) [Stilfehler](https://commons.wikimedia.org/wiki/File:FIRST_Tech_Challenge_%E2%80%93_Parts_%E2%80%93_Omni_wheels.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). (다) [IMessmer](https://commons.wikimedia.org/wiki/File:SPMT_Achsen.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). 모두 위키미디어 공용에서 가져와 크기만 줄였다.
+참고 사진이다. 모두 다른 사람이 찍었고, 직접 만든 것이 아니다. (가) [Anani A. George](https://commons.wikimedia.org/wiki/File:Mecanum_Wheel_Robot_with_an_Arm.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/). (나) [Stilfehler](https://commons.wikimedia.org/wiki/File:FIRST_Tech_Challenge_%E2%80%93_Parts_%E2%80%93_Omni_wheels.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). (다) [IMessmer](https://commons.wikimedia.org/wiki/File:SPMT_Achsen.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). 모두 위키미디어 공용에서 가져와 크기만 줄였다.
 {: .credit }
 
 - (가) 메카넘 휠(Mecanum wheel): 바퀴 둘레에 작은 원통 롤러(roller, 굴림대)가 바퀴 축에 대해 45° 비스듬히 달려 있다. 바퀴는 보통 바퀴처럼 앞뒤로만 돈다. 그런데 바닥에 닿은 롤러가 비스듬해서 바닥을 비스듬히 민다.
