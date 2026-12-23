@@ -3,7 +3,7 @@ title: "스워브 ⑤ 조향 제어 구조: 각도 명령이 전압이 되기까
 date: 2026-12-22 09:50:00 +0900
 categories: [Knowledge, Swerve]
 tags: [스워브, 모터 제어, 피드포워드]
-description: "조향각 명령이 모터 전압이 되는 길을 세 구조로 나눠 본다. 피드포워드가 없으면 왜 뒤처지는지, 되돌림 길이 늦으면 왜 이득을 못 올리는지를 식으로 유도하고, 세 구조를 같은 모형에 넣어 비교한다"
+description: "조향각 명령이 모터 전압이 되는 길을 세 구조로 나눠 본다. 피드포워드가 없으면 왜 뒤처지는지, 되돌림 길이 늦으면 왜 이득을 못 올리는지를 식으로 유도하고, 세 구조를 같은 모형에 넣어 비교한다."
 math: true
 tips: true
 image: { path: /assets/img/covers/swerve-steering-control.png, alt: 목표 각을 따라 올라가는 두 곡선 }
@@ -62,7 +62,7 @@ $$V = k_S\,\operatorname{sgn}(\omega) + k_V\,\omega + k_A\,\dot\omega$$
 
 ![(가) 목표 r이 기준 만들기를 거쳐 피드포워드와 피드백으로 갈라지고, 둘을 더한 u가 구동기를 거쳐 대상을 움직임. 센서가 실제 y를 되돌려 줌. (나) 위치 루프 안에 속도 루프, 그 안에 전류 루프가 있고 안쪽일수록 흔히 5~10배 빠름](/assets/img/posts/swerve/swerve-control-general.svg "주황 피드포워드와 남색 피드백이 '+' 점에서 더해져 모터에 넣을 입력이 됨")
 
-- **(가) 한 고리.** 목표가 기준 만들기·피드포워드·피드백을 거쳐 전압이 된다. 센서는 실제 값을 돌려준다. '−' 점은 기준에서 실제 값을 빼 오차 $$e = r - y$$를 만든다. '+' 점은 피드포워드 입력과 피드백 입력을 더해 입력 $$u$$를 만든다. 조향에서 피드포워드 칸이 쓰는 모형은 <span class="eqref" tabindex="0">모터 식<span class="eqref-tip">모터 전압 식(세 계수)<br>$$V = k_S\,\operatorname{sgn}(\omega) + k_V\,\omega + k_A\,\dot\omega$$<br><a href="/posts/swerve-dynamics/">③ 동역학 글에서 보기</a></span></span> 이다. 대상 칸(모터)도 바깥 부하를 빼면 같은 식을 따른다. 되돌아오는 초록 선 옆에 빨간 막대를 달아 적은 '늦음이 있으면 흔들림의 씨앗'은 5절에서 위상 여유로 계산한다.
+- **(가) 한 고리.** 목표가 기준 만들기·피드포워드·피드백을 거쳐 전압이 된다. 센서는 실제 값을 돌려준다. '−' 점은 기준에서 실제 값을 빼 오차 $$e = r - y$$를 만든다. '+' 점은 피드포워드 입력과 피드백 입력을 더해 입력 $$u$$를 만든다. 조향에서 피드포워드 칸이 쓰는 모형은 <span class="eqref" tabindex="0">모터 식<span class="eqref-tip">모터 전압 식(세 계수)<br>$$V = k_S\,\operatorname{sgn}(\omega) + k_V\,\omega + k_A\,\dot\omega$$<br><a href="/posts/swerve-dynamics/">③ 동역학 글에서 보기</a></span></span>이다. 대상 칸(모터)도 바깥 부하를 빼면 같은 식을 따른다. 되돌아오는 초록 선 옆에 빨간 막대를 달아 적은 '늦음이 있으면 흔들림의 씨앗'은 5절에서 위상 여유로 계산한다.
 - **(나) 겹 루프.** 그 고리를 위치·속도·전류 세 겹으로 쌓은 모습이다. 아래 '겹 루프' 문단에서 본다.
 
 **여섯 칸.** 그림 (가)의 칸은 여섯이다. 아래 표는 칸마다 하는 일과 조향에서 무엇인지 적었다.
@@ -94,7 +94,7 @@ $$u_{\text{FB}}$$는 피드백이 내는 입력 몫이다(FB는 feedback). $$K_P
 
 **2자유도: 둘을 같이 쓴다.** 표준 설계는 피드백과 피드포워드를 같이 쓴다. 이 구조를 2자유도 구조(two-degree-of-freedom control, 2-DOF)라 한다. "2자유도"는 목표를 따라가는 성질(피드포워드)과 방해를 막는 성질(피드백)을 따로 정할 수 있다는 뜻이다. 피드포워드가 할 일 대부분을 하고, 피드백은 남은 오차만 메운다. 그러면 피드백 이득을 무리하게 올리지 않아도 빠르다. 피드백이 남은 오차만 맡는다는 것은 6절의 오차 식에서 확인한다.
 
-**기준 만들기: 계단을 매끈하게 바꾼다.** 목표가 계단으로 바뀌면 첫 순간 오차가 확 커진다. 피드백은 그 오차를 한 번에 큰 입력으로 바꾼다. 그러면 전류가 튀고 소리가 난다. 그래서 계단을 대상이 낼 수 있는 속도·가속 안의 매끈한 기준으로 바꿔 준다. 이렇게 시간에 따른 기준 위치·속도를 미리 짜 주는 기능을 모션 프로파일(motion profile, 움직임 계획표)이라 한다. 줄여서 프로필이라고도 쓴다. 그 기준의 속도·가속은 곧 피드포워드 계산의 재료가 된다. <span class="eqref" tabindex="0">모터 식<span class="eqref-tip">모터 전압 식(세 계수)<br>$$V = k_S\,\operatorname{sgn}(\omega) + k_V\,\omega + k_A\,\dot\omega$$<br><a href="/posts/swerve-dynamics/">③ 동역학 글에서 보기</a></span></span> 의 $$\omega$$·$$\dot\omega$$ 자리에 기준 속도·가속을 넣으면 필요한 전압이 나온다.
+**기준 만들기: 계단을 매끈하게 바꾼다.** 목표가 계단으로 바뀌면 첫 순간 오차가 확 커진다. 피드백은 그 오차를 한 번에 큰 입력으로 바꾼다. 그러면 전류가 튀고 소리가 난다. 그래서 계단을 대상이 낼 수 있는 속도·가속 안의 매끈한 기준으로 바꿔 준다. 이렇게 시간에 따른 기준 위치·속도를 미리 짜 주는 기능을 모션 프로파일(motion profile, 움직임 계획표)이라 한다. 줄여서 프로필이라고도 쓴다. 그 기준의 속도·가속은 곧 피드포워드 계산의 재료가 된다. <span class="eqref" tabindex="0">모터 식<span class="eqref-tip">모터 전압 식(세 계수)<br>$$V = k_S\,\operatorname{sgn}(\omega) + k_V\,\omega + k_A\,\dot\omega$$<br><a href="/posts/swerve-dynamics/">③ 동역학 글에서 보기</a></span></span>의 $$\omega$$·$$\dot\omega$$ 자리에 기준 속도·가속을 넣으면 필요한 전압이 나온다.
 
 **겹 루프: 위치 → 속도 → 전류.** 겹 루프(cascade, 캐스케이드)는 위치를 바로 전압으로 바꾸지 않고 여러 겹으로 나누는 구조다(그림 (나)). 바깥 위치 루프가 속도 요청을 낸다. 가운데 속도 루프가 전류 요청을 낸다. 안쪽 전류 루프가 전압을 낸다. 겹으로 나누는 이유는 둘이다. 첫째, 안쪽 루프가 마찰·부하 같은 방해를 바깥 루프보다 먼저, 빨리 잡는다. 둘째, 겹 사이에서 속도·전류 상한을 따로 걸 수 있다. 단, 안쪽이 바깥보다 충분히 빨라야 한다. 그래야 바깥은 안쪽을 "시킨 대로 하는 부품"으로 보고 설계할 수 있다. 그림 (나)의 '흔히 5~10배'는 이 "충분히"를 숫자로 적은 경험칙이다. 예로 MathWorks의 겹 루프 설계 예제는 안쪽 대역(따라갈 수 있는 빠르기, 아래 지표에서 정의)을 바깥의 10배로 잡는다[^cascade]. 5~10배라는 범위 자체를 정한 출처는 찾지 못했다.
 
@@ -149,7 +149,7 @@ $$\dot\psi^{*} = \operatorname{clip}\big(K_o\,(\psi^{*} - \psi),\ \pm\dot\psi_{\
 
 $$V = K_\omega\,(\dot\psi^{*} - \dot\psi),\qquad K_\omega = 6.12\ \text{V per 회전/s}$$
 
-$$K_\omega$$ ("케이 오메가")는 안쪽 속도 루프의 비례 이득이다. 속도 차이가 1 회전/s면 6.12 V를 건다. 바깥 식의 $$\dot\psi^{*}$$는 rad/s다. 이 식에는 $$2\pi$$로 나눠 회전/s로 바꿔 넣는다. 3.1 rad/s는 0.493 회전/s다. 그림에서는 초록 바탕의 첫 Σ와 '속도 P'(P는 비례) 상자다. 초록 선은 모터 안 엔코더가 잰 속도다. '조향 모터 + 기어' 상자는 전압 $$V$$를 받아 각 $$\psi$$를 내는 대상이고, <span class="eqref" tabindex="0">모터 식<span class="eqref-tip">모터 전압 식(세 계수)<br>$$V = k_S\,\operatorname{sgn}(\omega) + k_V\,\omega + k_A\,\dot\omega$$<br><a href="/posts/swerve-dynamics/">③ 동역학 글에서 보기</a></span></span> 을 따른다.
+$$K_\omega$$ ("케이 오메가")는 안쪽 속도 루프의 비례 이득이다. 속도 차이가 1 회전/s면 6.12 V를 건다. 바깥 식의 $$\dot\psi^{*}$$는 rad/s다. 이 식에는 $$2\pi$$로 나눠 회전/s로 바꿔 넣는다. 3.1 rad/s는 0.493 회전/s다. 그림에서는 초록 바탕의 첫 Σ와 '속도 P'(P는 비례) 상자다. 초록 선은 모터 안 엔코더가 잰 속도다. '조향 모터 + 기어' 상자는 전압 $$V$$를 받아 각 $$\psi$$를 내는 대상이고, <span class="eqref" tabindex="0">모터 식<span class="eqref-tip">모터 전압 식(세 계수)<br>$$V = k_S\,\operatorname{sgn}(\omega) + k_V\,\omega + k_A\,\dot\omega$$<br><a href="/posts/swerve-dynamics/">③ 동역학 글에서 보기</a></span></span>을 따른다.
 
 **되돌림 길이 25 ms 늦다.** 위치를 재는 절대 엔코더 값은 <span class="tip" tabindex="0">통신선<span class="tip-body">로봇에서는 CAN(Controller Area Network)을 흔히 쓴다. 모터 드라이버·센서·PC를 두 가닥 선 하나에 함께 묶어 주고받는 차량·로봇용 통신 버스다.</span></span>을 거쳐 PC로 갔다가 다음 주기 명령으로 돌아온다. 예시에서는 각 읽기 늦음 15 ms와 명령 늦음 10 ms를 더해 25 ms로 둔다. 그림의 남색 되돌림 선이 이 길이다. 이 지연이 무엇을 막는지는 5절에서 계산한다.
 
@@ -159,7 +159,7 @@ $$K_\omega$$ ("케이 오메가")는 안쪽 속도 루프의 비례 이득이다
 
 $$V = \underbrace{k_S\,\operatorname{sgn}\dot\psi^{*} + k_V\,\dot\psi^{*}}_{\text{피드포워드}} + \underbrace{K_\omega\,(\dot\psi^{*} - \dot\psi)}_{\text{피드백}}$$
 
-- 그림의 주황 상자가 피드포워드다. <span class="eqref" tabindex="0">모터 식<span class="eqref-tip">모터 전압 식(세 계수)<br>$$V = k_S\,\operatorname{sgn}(\omega) + k_V\,\omega + k_A\,\dot\omega$$<br><a href="/posts/swerve-dynamics/">③ 동역학 글에서 보기</a></span></span> 의 $$\omega$$ 자리에 속도 요청 $$\dot\psi^{*}$$를 넣고 가속 몫은 뺀 것이다.
+- 그림의 주황 상자가 피드포워드다. <span class="eqref" tabindex="0">모터 식<span class="eqref-tip">모터 전압 식(세 계수)<br>$$V = k_S\,\operatorname{sgn}(\omega) + k_V\,\omega + k_A\,\dot\omega$$<br><a href="/posts/swerve-dynamics/">③ 동역학 글에서 보기</a></span></span>의 $$\omega$$ 자리에 속도 요청 $$\dot\psi^{*}$$를 넣고 가속 몫은 뺀 것이다.
 - 초록 바탕의 둘째 Σ가 이 피드포워드 전압과 '속도 P' 상자가 낸 피드백 전압을 더해 $$V$$를 만든다.
 - 위치 루프는 여전히 PC를 돌아 25 ms 늦는다. 빨간 막대를 단 글이 이 점을 적었다.
 
@@ -175,7 +175,7 @@ $$V = \underbrace{k_S\,\operatorname{sgn}\dot\psi_{\text{ref}} + k_V\,\dot\psi_{
 이 식을 그림에 겹쳐 보면 이렇다.
 
 - **모션 프로파일:** 주황 '모션 프로파일' 상자가 기준 각 $$\psi_{\text{ref}}$$와 기준 속도 $$\dot\psi_{\text{ref}}$$를 짠다. 짜는 방법은 7절에서 본다.
-- **피드포워드:** $$k_S$$와 $$k_V$$가 적힌 주황 상자가 식의 첫 묶음이다. <span class="eqref" tabindex="0">모터 식<span class="eqref-tip">모터 전압 식(세 계수)<br>$$V = k_S\,\operatorname{sgn}(\omega) + k_V\,\omega + k_A\,\dot\omega$$<br><a href="/posts/swerve-dynamics/">③ 동역학 글에서 보기</a></span></span> 의 $$\omega$$ 자리에 기준 속도를 넣은 것이다. 가속 몫은 $$k_A = 0$$으로 두어 뺐다. 이 조향축에서는 그래도 된다. 조향 가속 30 rad/s²는 4.8 회전/s²이고, 여기에 실제 $$k_A$$ 0.01을 곱하면 약 0.05 V다. $$k_S$$ 0.28 V나 $$k_V$$ 몫(3.1 rad/s에서 약 1 V)보다 훨씬 작다.
+- **피드포워드:** $$k_S$$와 $$k_V$$가 적힌 주황 상자가 식의 첫 묶음이다. <span class="eqref" tabindex="0">모터 식<span class="eqref-tip">모터 전압 식(세 계수)<br>$$V = k_S\,\operatorname{sgn}(\omega) + k_V\,\omega + k_A\,\dot\omega$$<br><a href="/posts/swerve-dynamics/">③ 동역학 글에서 보기</a></span></span>의 $$\omega$$ 자리에 기준 속도를 넣은 것이다. 가속 몫은 $$k_A = 0$$으로 두어 뺐다. 이 조향축에서는 그래도 된다. 조향 가속 30 rad/s²는 4.8 회전/s²이고, 여기에 실제 $$k_A$$ 0.01을 곱하면 약 0.05 V다. $$k_S$$ 0.28 V나 $$k_V$$ 몫(3.1 rad/s에서 약 1 V)보다 훨씬 작다.
 - **피드백:** 첫 Σ가 위치 오차 $$\epsilon = \psi_{\text{ref}} - \psi$$를 만든다. $$\epsilon$$ (epsilon, "엡실론")은 기준 각과 실제 각의 차이다. 최종 목표와의 오차 $$e = \psi^{*} - \psi$$와 구별하려고 다른 글자를 쓴다. 'KP 200, KD 1.0' 상자가 식의 둘째 묶음이다.
 - **더하기:** 둘째 Σ가 두 묶음을 더해 전압 $$V$$를 낸다.
 - **되돌림:** 초록 되돌림 선은 모터 안 엔코더가 잰 각·속도다. PC를 거치지 않는다.
@@ -206,7 +206,7 @@ $$V = \underbrace{k_S\,\operatorname{sgn}\dot\psi_{\text{ref}} + k_V\,\dot\psi_{
 - $$\omega$$는 실제 조향 속도다. $$\omega^{*}$$는 바깥 루프가 요청한 조향 속도다. 3절의 $$\dot\psi$$·$$\dot\psi^{*}$$와 같은 것을 회전/s 단위로 쓴 것이다.
 - 위첨자 '실제'가 붙은 $$k_S^{\text{실제}}$$·$$k_V^{\text{실제}}$$는 모터가 정말로 따르는 계수다. 붙지 않은 $$k_S$$·$$k_V$$는 설정에 넣은 피드포워드 계수다.
 
-식의 왼쪽은 구조 A의 전압이다. <span class="eqref" tabindex="0">3.1절 안쪽 식<span class="eqref-tip">구조 A의 속도 루프<br>$$V = K_\omega\,(\dot\psi^{*} - \dot\psi)$$</span></span> 그대로다. 오른쪽은 <span class="eqref" tabindex="0">모터 식<span class="eqref-tip">모터 전압 식(세 계수)<br>$$V = k_S\,\operatorname{sgn}(\omega) + k_V\,\omega + k_A\,\dot\omega$$<br><a href="/posts/swerve-dynamics/">③ 동역학 글에서 보기</a></span></span> 에 실제 계수를 넣은 필요 전압이다. 정상 상태라 가속 몫 $$k_A\dot\omega$$는 0이다.
+식의 왼쪽은 구조 A의 전압이다. <span class="eqref" tabindex="0">3.1절 안쪽 식<span class="eqref-tip">구조 A의 속도 루프<br>$$V = K_\omega\,(\dot\psi^{*} - \dot\psi)$$</span></span> 그대로다. 오른쪽은 <span class="eqref" tabindex="0">모터 식<span class="eqref-tip">모터 전압 식(세 계수)<br>$$V = k_S\,\operatorname{sgn}(\omega) + k_V\,\omega + k_A\,\dot\omega$$<br><a href="/posts/swerve-dynamics/">③ 동역학 글에서 보기</a></span></span>에 실제 계수를 넣은 필요 전압이다. 정상 상태라 가속 몫 $$k_A\dot\omega$$는 0이다.
 
 $$K_\omega\,(\omega^{*} - \omega) = k_S^{\text{실제}} + k_V^{\text{실제}}\,\omega$$
 
@@ -278,7 +278,7 @@ $$e_v = \frac{k_A}{K_\omega + k_V}\,a = \frac{0.04}{0.864 + 0.665}\,a = 0.026\ \
 
 왼쪽에 $$k_V$$가 끼는 이유가 있다. 피드포워드는 실제 속도가 아니라 명령 속도로 $$k_V$$ 몫을 계산한다. 그래서 뒤처진 만큼 $$k_V\,e_v$$가 남아 가속을 거든다.
 
-몸통을 1 m/s²로 가속하면 바퀴 가속은 약 3.1 회전/s² 다(바퀴 반지름 0.0508 m). 그러면 0.08 회전/s, 곧 약 0.026 m/s 뒤처진다. 아래 그림은 이 뒤처짐이 시간에 따라 어떻게 자리 잡는지 보려고 넣었다.
+몸통을 1 m/s²로 가속하면 바퀴 가속은 약 3.1 회전/s²다(바퀴 반지름 0.0508 m). 그러면 0.08 회전/s, 곧 약 0.026 m/s 뒤처진다. 아래 그림은 이 뒤처짐이 시간에 따라 어떻게 자리 잡는지 보려고 넣었다.
 
 ![(가) 0.2~1.2초에 가속하는 바퀴 속도. kA 피드포워드가 있으면 명령과 겹치고, 없으면 나란히 늦게 따라감. (나) 뒤처짐은 시정수 0.026초로 커져 0.08 회전/s에서 자리 잡고, 가속이 끝나면 0으로 돌아옴](/assets/img/posts/swerve/swerve-drive-ka-lag.svg "가속하는 동안 빨간 선이 명령보다 0.08 회전/s 늦게 따라감 (모형 계산)")
 
@@ -387,7 +387,7 @@ $$\omega_c = K$$
 
 ![(가) 고리 이득 K/ω는 ω가 K와 같은 15, 20, 40 rad/s에서 1이 됨. (나) 거기서 적분 90°에 지연 몫을 더한 만큼 늦고, −180°까지 남는 위상 여유는 K 15에서 69°, 20에서 61°, 40에서 33°](/assets/img/posts/swerve/swerve-phase-margin-bode.svg "이득이 클수록 초록 화살표(위상 여유)가 69°, 61°, 33°로 짧아짐 (모형 계산)")
 
-- **(가) 크기.** 세 이득의 고리 이득 $$\lvert L\rvert = K/\omega$$는 주파수가 오를수록 줄어드는 직선이다. 점선(고리 이득 1)과 만나는 점이 교차 주파수다. 세 점이 $$\omega$$ = 15·20·40 rad/s에 찍혀 $$\omega_c = K$$ 임을 보여 준다.
+- **(가) 크기.** 세 이득의 고리 이득 $$\lvert L\rvert = K/\omega$$는 주파수가 오를수록 줄어드는 직선이다. 점선(고리 이득 1)과 만나는 점이 교차 주파수다. 세 점이 $$\omega$$ = 15·20·40 rad/s에 찍혀 $$\omega_c = K$$임을 보여 준다.
 - **(나) 늦춘 각.** 회색 띠가 적분 $$K/s$$의 90°다. 그 아래로 지연이 $$\omega T$$만큼 더 늦춘다. 검은 선 $$-90^\circ - \omega T$$는 $$K$$와 상관없이 한 줄이다. 이득이 커지면 교차 주파수가 오른쪽으로 옮겨 간다. 그래서 이 선을 더 아래(더 늦은 곳)에서 만난다. 주황 막대는 $$K$$ = 20에서 지연이 더한 $$20 \times 0.025 = 0.5$$ rad(28.6°)다. 세로 화살표 길이가 −180°까지 남은 각, 곧 위상 여유다.
 
 **이득과 지연은 곱으로 들어간다.** 위상 여유 식에서 깎는 몫은 $$K\,T$$다. 지연을 절반으로 줄이면 같은 위상 여유에서 이득을 두 배로 올릴 수 있다. 지연이 25 ms에서 1 ms로 줄면 이 식의 한계는 25배 멀어진다. 구조 C가 위치 루프를 모터 안으로 옮기는 이유가 이것이다. 다만 그때부터는 이 식에서 뺀 조향축의 관성이 앞에 나선다. 그래서 다음 절에서는 $$k_A$$를 넣은 식으로 본다.
@@ -426,7 +426,7 @@ A의 0.066초는 반올림하기 전 값 15.07 /s로 계산했다. 15로 나누�
 
 ### 6.2 구조 C: 2차 식
 
-구조 C는 피드백이 PC를 거치지 않아 지연이 1 ms 안팎이다. 그래서 식에 지연을 넣지 않는다. 대신 목표가 계단이 아니라 움직이는 기준 $$\psi_{\text{ref}}(t)$$다. 따라가는 오차는 3.3절에서 정한 $$\epsilon = \psi_{\text{ref}} - \psi$$다. 모터 식에 <span class="eqref" tabindex="0">3.3절 식<span class="eqref-tip">구조 C의 전압 식(피드포워드 + 피드백)<br>$$V = k_S\,\operatorname{sgn}\dot\psi_{\text{ref}} + k_V\,\dot\psi_{\text{ref}} + K_P\,(\psi_{\text{ref}} - \psi) + K_D\,(\dot\psi_{\text{ref}} - \dot\psi)$$</span></span> 을 넣고 정리하면 오차 식이 나온다.
+구조 C는 피드백이 PC를 거치지 않아 지연이 1 ms 안팎이다. 그래서 식에 지연을 넣지 않는다. 대신 목표가 계단이 아니라 움직이는 기준 $$\psi_{\text{ref}}(t)$$다. 따라가는 오차는 3.3절에서 정한 $$\epsilon = \psi_{\text{ref}} - \psi$$다. 모터 식에 <span class="eqref" tabindex="0">3.3절 식<span class="eqref-tip">구조 C의 전압 식(피드포워드 + 피드백)<br>$$V = k_S\,\operatorname{sgn}\dot\psi_{\text{ref}} + k_V\,\dot\psi_{\text{ref}} + K_P\,(\psi_{\text{ref}} - \psi) + K_D\,(\dot\psi_{\text{ref}} - \dot\psi)$$</span></span>을 넣고 정리하면 오차 식이 나온다.
 
 $$k_A^{\text{실제}}\,\ddot\epsilon + (k_V^{\text{실제}} + K_D)\,\dot\epsilon + K_P\,\epsilon = \Delta$$
 
@@ -602,7 +602,7 @@ $$\lvert \psi^{*} - \psi_{\text{ref}} \rvert \le \frac{v_{\text{ref}}^2}{2\,a_{\
 2. 위 조건이 참이면 기준 속도를 $$a_{\max}$$로 줄인다.
 3. 아니면 기준 속도를 $$a_{\max}$$로 키우되 $$\omega_{\max}$$에서 자른다.
 4. 기준 속도를 쌓아 기준 각을 한 걸음 옮긴다.
-5. 기준 각과 기준 속도로 <span class="eqref" tabindex="0">3.3절 식<span class="eqref-tip">구조 C의 전압 식(피드포워드 + 피드백)<br>$$V = k_S\,\operatorname{sgn}\dot\psi_{\text{ref}} + k_V\,\dot\psi_{\text{ref}} + K_P\,(\psi_{\text{ref}} - \psi) + K_D\,(\dot\psi_{\text{ref}} - \dot\psi)$$</span></span> 의 전압을 계산한다.
+5. 기준 각과 기준 속도로 <span class="eqref" tabindex="0">3.3절 식<span class="eqref-tip">구조 C의 전압 식(피드포워드 + 피드백)<br>$$V = k_S\,\operatorname{sgn}\dot\psi_{\text{ref}} + k_V\,\dot\psi_{\text{ref}} + K_P\,(\psi_{\text{ref}} - \psi) + K_D\,(\dot\psi_{\text{ref}} - \dot\psi)$$</span></span>의 전압을 계산한다.
 
 아래 그림은 이 조건이 사다리꼴의 어디인지 보려고 넣었다. 90°를 도는 앞의 사다리꼴과 같은 예다.
 
@@ -621,7 +621,7 @@ $$\lvert \psi^{*} - \psi_{\text{ref}} \rvert \le \frac{v_{\text{ref}}^2}{2\,a_{\
 
 ### 8.1 모형과 조건
 
-모형은 <span class="eqref" tabindex="0">모터 식<span class="eqref-tip">모터 전압 식(세 계수)<br>$$V = k_S\,\operatorname{sgn}(\omega) + k_V\,\omega + k_A\,\dot\omega$$<br><a href="/posts/swerve-dynamics/">③ 동역학 글에서 보기</a></span></span> 을 거꾸로 쓴다. 드라이버가 낸 전압 $$V$$에서 마찰 몫과 속도 몫을 뺀다. 남은 것을 $$k_A$$로 나누면 가속이다. 이것을 1 ms 간격으로 한 걸음씩 쌓아 각·속도의 시간 변화를 계산한다(numerical integration, 수치 적분). 멈춘 축은 전압이 $$k_S$$를 넘기 전에는 움직이지 않게 했다.
+모형은 <span class="eqref" tabindex="0">모터 식<span class="eqref-tip">모터 전압 식(세 계수)<br>$$V = k_S\,\operatorname{sgn}(\omega) + k_V\,\omega + k_A\,\dot\omega$$<br><a href="/posts/swerve-dynamics/">③ 동역학 글에서 보기</a></span></span>을 거꾸로 쓴다. 드라이버가 낸 전압 $$V$$에서 마찰 몫과 속도 몫을 뺀다. 남은 것을 $$k_A$$로 나누면 가속이다. 이것을 1 ms 간격으로 한 걸음씩 쌓아 각·속도의 시간 변화를 계산한다(numerical integration, 수치 적분). 멈춘 축은 전압이 $$k_S$$를 넘기 전에는 움직이지 않게 했다.
 
 **세 구조에 같게 둔 것.** 구조 말고 다른 차이가 섞이면 무엇 때문에 달라졌는지 알 수 없다. 그래서 아래는 셋이 같다.
 
@@ -663,7 +663,7 @@ $$\lvert \psi^{*} - \psi_{\text{ref}} \rvert \le \frac{v_{\text{ref}}^2}{2\,a_{\
 
 ![(가) 속도 몫을 뺀 조향 전압. 가속 제한을 뺀 A는 3.02 V로 한 번에 뛰고 B는 톱니로 0.67 V, C는 0.34 V다. (나) 조향이 급히 설 때 C의 몸통 속도가 0.325 m/s로 8 % 넘치고, 기어 연동을 빼면 거의 안 넘친다](/assets/img/posts/swerve/swerve-predict-details.svg "가속 제한이 없으면 전압이 한 번에 뛰고, 조향이 급히 서면 몸통 속도가 넘침 (모형 계산)")
 
-(가)의 세로축은 조향 전압에서 속도 몫 $$k_V\,\omega$$를 뺀 값이다. <span class="eqref" tabindex="0">모터 식<span class="eqref-tip">모터 전압 식(세 계수)<br>$$V = k_S\,\operatorname{sgn}(\omega) + k_V\,\omega + k_A\,\dot\omega$$<br><a href="/posts/swerve-dynamics/">③ 동역학 글에서 보기</a></span></span> 에서 이 값은 나머지 $$k_S\operatorname{sgn}(\omega) + k_A\,\dot\omega$$다. 곧 마찰을 이기고 가속하는 데 쓰인 몫이다. 이 몫이 모터 전류에 거의 비례하므로 전류가 얼마나 튀는지 보기에 알맞다.
+(가)의 세로축은 조향 전압에서 속도 몫 $$k_V\,\omega$$를 뺀 값이다. <span class="eqref" tabindex="0">모터 식<span class="eqref-tip">모터 전압 식(세 계수)<br>$$V = k_S\,\operatorname{sgn}(\omega) + k_V\,\omega + k_A\,\dot\omega$$<br><a href="/posts/swerve-dynamics/">③ 동역학 글에서 보기</a></span></span>에서 이 값은 나머지 $$k_S\operatorname{sgn}(\omega) + k_A\,\dot\omega$$다. 곧 마찰을 이기고 가속하는 데 쓰인 몫이다. 이 몫이 모터 전류에 거의 비례하므로 전류가 얼마나 튀는지 보기에 알맞다.
 
 - 가속 제한이 없으면 3.02 V로 한 번에 뛴다.
 - 가속을 30 rad/s²로 제한한 구조 B는 최고 0.67 V다. 뾰족한 톱니는 PC 주기 10 ms마다 속도 요청이 한 계단씩 오르는 자리다.

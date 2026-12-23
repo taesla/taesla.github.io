@@ -6,6 +6,7 @@
 /* 글자는 바탕과 4.5:1 이 되게 한 단계 짙게, 그림 안은 원래 색 */
 .lesson .content { --amber: #a85206; --green: #0c7a62; --axis: var(--muted); }
 .lesson .content svg { --amber: var(--orange); --green: #12997a; --axis: #8a94a3; }
+.lesson .content svg text { --amber: #a85206; --green: #0c7a62; --axis: var(--muted); } .lesson .content svg text.anote2 { fill: #a85206; } /* 그림 속 글자도 4.5:1 */
 .katex { font-size: 1.08em; position: relative; } /* 낭독기용 숨은 식이 옆으로 미는 상자 밖으로 나가 쪽 너비를 늘리지 않게 */
 .katex-display { margin: .3em 0; }
 .lesson .content .mi { white-space: nowrap; }

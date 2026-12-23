@@ -269,7 +269,7 @@
     app.appendChild(view);
     var tools = el('div', 'hx-zoomtools');
     var zin = button('＋', '확대'), zout = button('－', '축소'),
-      zfit = button('맞춤', '전체가 보이게 맞추기'), zfull = button('전체 화면');
+      zfit = button('맞춤', '화면에 맞춤'), zfull = button('전체 화면');
     [zin, zout, zfit, zfull].forEach(function (b) { tools.appendChild(b); });
     view.appendChild(tools);
     var info = el('div', 'hx-info');

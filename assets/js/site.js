@@ -11,7 +11,7 @@
 
   // ---------- 좁은 화면 메뉴
   const menuBtn = $('#menu-open'), menu = $('#menu');
-  const setMenu = (on) => { menu.classList.toggle('open', on); menuBtn.setAttribute('aria-expanded', on); };
+  const setMenu = (on) => { const was = menu.classList.contains('open'); menu.classList.toggle('open', on); menuBtn.setAttribute('aria-expanded', on); if (on) $('a', menu).focus(); else if (was && menu.contains(document.activeElement)) menuBtn.focus(); };
   menuBtn?.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
   document.addEventListener('click', (e) => { if (!e.target.closest('.top')) setMenu(false); });
@@ -30,7 +30,7 @@
   };
   const search = () => {
     const words = q.value.toLowerCase().split(/\s+/).filter((w) => w.length > 1 || /[^\x00-\x7f]/.test(w));
-    list.innerHTML = ''; pick = -1;
+    list.innerHTML = ''; pick = -1; q.removeAttribute('aria-activedescendant');
     if (!posts || q.value.trim().length < 2) { note.textContent = '찾을 말을 두 글자 이상 적으면 글이 나옵니다.'; note.hidden = false; return; }
     const hits = posts.map((p) => {
       let s = 0;
@@ -39,9 +39,9 @@
     }).filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 15);
     const hot = (s) => words.reduce((h, w) => h.replace(new RegExp(esc(w).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '<mark>$&</mark>'), esc(s));
     const around = (p) => { const i = p.low[2].indexOf(words[0]); return p.low[1].includes(words[0]) || i < 0 ? p.d : '… ' + p.x.slice(Math.max(0, i - 40), i + 110) + ' …'; };
-    list.innerHTML = hits.map(({ p }, i) => `<a role="option" id="hit-${i}" href="${esc(p.u)}"><b>${hot(p.t)}</b><span>${hot(around(p))}</span></a>`).join('');
-    note.hidden = hits.length > 0;
-    note.textContent = `‘${q.value.trim()}’에 맞는 글이 없습니다. 더 짧은 낱말로 찾아 보세요.`;
+    list.innerHTML = hits.map(({ p }, i) => `<a role="option" aria-selected="false" id="hit-${i}" href="${esc(p.u)}"><b>${hot(p.t)}</b><span>${hot(around(p))}</span></a>`).join('');
+    note.hidden = false;
+    note.textContent = hits.length ? hits.length === 15 ? '가장 잘 맞는 글 15개' : `찾은 글 ${hits.length}개` : `‘${q.value.trim()}’에 맞는 글이 없습니다. 더 짧은 낱말로 찾아 보세요.`;
   };
   $('#find-open')?.addEventListener('click', openFind);
   q?.addEventListener('input', search);
@@ -52,7 +52,7 @@
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
     e.preventDefault();
     pick = Math.max(0, Math.min(hits.length - 1, pick + (e.key === 'ArrowDown' ? 1 : -1)));
-    hits.forEach((a, i) => a.classList.toggle('on', i === pick));
+    hits.forEach((a, i) => { a.classList.toggle('on', i === pick); a.setAttribute('aria-selected', i === pick); });
     hits[pick]?.scrollIntoView({ block: 'nearest' }); q.setAttribute('aria-activedescendant', hits[pick]?.id || '');
   });
   find?.addEventListener('click', (e) => { if (e.target === find) find.close(); });
@@ -123,7 +123,7 @@
   const hide = () => { pop.style.display = 'none'; owner?.removeAttribute('aria-describedby'); owner = null; };
   const keep = () => clearTimeout(timer), later = () => { keep(); timer = setTimeout(hide, 250); };
   const makePop = () => {
-    pop = document.body.appendChild(make('<div id="pop" role="tooltip"></div>'));
+    pop = ($('main') || document.body).appendChild(make('<div id="pop" role="tooltip"></div>'));
     pop.addEventListener('mouseenter', keep); pop.addEventListener('mouseleave', later);
     addEventListener('scroll', () => { if (owner && performance.now() - at > 300) hide(); }, { passive: true });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') hide(); });

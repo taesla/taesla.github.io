@@ -30,14 +30,14 @@ Applies to: **Taeyeon DevLog Uploader**, a personal upload tool used only by the
 - 구글 로그인 토큰은 블로그 주인 PC 안에만 저장합니다. 외부 서버로 보내지 않습니다.
 - 위 정보를 제3자에게 주거나 팔지 않습니다. 광고·분석에도 쓰지 않습니다.
 - The OAuth token is stored only on the owner's computer and never sent to any other server. No data is shared with or sold to third parties, and none is used for ads or analytics.
-- 업로드 기록(날짜·영상 ID·제목)은 PC 의 기록 파일에만 남습니다.
+- 업로드 기록(날짜·영상 ID·제목)은 PC의 기록 파일에만 남습니다.
 - An upload log (date, video ID, title) is kept only in a local file on the owner's computer.
 
 ## 5. 삭제와 권한 끊기 · Deletion and revoking access
 
 - [Google 보안 설정 페이지](https://security.google.com/settings/security/permissions)에서 언제든 이 앱의 접근을 끊을 수 있습니다.
 - You can revoke this app's access at any time via the [Google security settings page](https://security.google.com/settings/security/permissions).
-- 접근을 끊거나 앱을 더 쓰지 않으면 PC 의 토큰과 기록 파일을 7일 안에 지웁니다. 유튜브에 올린 영상은 채널에서 직접 지울 수 있습니다.
+- 접근을 끊거나 앱을 더 쓰지 않으면 PC의 토큰과 기록 파일을 7일 안에 지웁니다. 유튜브에 올린 영상은 채널에서 직접 지울 수 있습니다.
 - When access is revoked or the app is no longer used, the stored token and local log are deleted within 7 days. Uploaded videos can be deleted from the channel in YouTube Studio.
 
 ## 6. 문의 · Contact
