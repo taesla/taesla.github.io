@@ -18,7 +18,7 @@
 .lesson .toc ol ol { margin: 0 0 8px; }
 .lesson .toc ol ol a { display: block; padding: 4px 0 4px 32px; font-size: .875rem; }
 
-.lesson .content > :is(.co, .deriv, .pb, .panels, figure, .eqrow, .tw, .eq) { max-width: var(--wide); }
+.lesson .content > :is(.co, .deriv, .pb, .panels, figure, .eqrow, .tw, .eq, .beside) { max-width: var(--wide); }
 .lesson:not(.module) .content h2, .module .content h3 { margin-top: 2.6em; padding-top: 0; font: 700 1.4375rem/1.45 var(--body); letter-spacing: -.01em; }
 .lesson .content p.sub { color: var(--muted); font-size: .9688rem; }
 
@@ -68,6 +68,11 @@
 .lesson figcaption > b { margin-right: .4em; color: var(--navy); }
 .lesson figcaption > span:not(.mi) { color: var(--muted); font-size: .9375rem; }
 .lesson .credit { display: block; margin-top: 4px !important; font-size: .875rem !important; }
+/* 문단 옆 그림: 글 왼쪽, 그 문단의 그림 오른쪽. 휴대폰에서는 글 다음 그림 */
+.beside { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 40px; align-items: start; margin-block: 2em; }
+.beside > div > * + * { margin-top: 1em; }
+.lesson .beside figure { margin-block: 0; } .beside figcaption { margin-top: 8px; }
+.beside .fig-bar button:last-child, .beside .fig-bar:not(:has(button + button)) { display: none; }
 .fig-bar { display: flex; gap: 8px; margin-top: 10px; }
 .fig-bar button { min-height: 36px; padding: 0 14px; border: 1px solid var(--line); border-radius: 9px; background: none; color: var(--navy); font-size: .9063rem; font-weight: 600; }
 .fig-bar button:hover { border-color: var(--navy); }
@@ -108,6 +113,7 @@ svg .rollaxis { stroke: var(--amber); stroke-width: 3; } svg .rollaxis-head { fi
   .lesson:not(.module) .content h2, .module .content h3 { font-size: 1.25rem; }
   .deriv li { grid-template-columns: 20px minmax(0, 1fr); gap: 4px 12px; } .deriv .dw { grid-column: 2; } .deriv .dres { display: block; padding: 10px 14px; } .deriv .dres > b { display: block; }
   .co { padding: 16px 18px; } .co-goal .co-b { font-size: 1.0625rem; }
-  .panels svg.panel { flex-basis: 100%; max-width: 380px !important; }
+  .panels svg.panel { flex-basis: 100%; max-width: 380px !important; } .panels.sq svg.panel { flex: 1 1 40%; max-width: 48% !important; }
   .mat { gap: 2px 9px; padding: 3px 10px; font-size: .86em; }
+  .beside { grid-template-columns: minmax(0, 1fr); gap: 18px; }
 }
