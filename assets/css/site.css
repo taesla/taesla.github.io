@@ -14,7 +14,7 @@
 
 *, ::before, ::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.65 var(--body); font-variant-ligatures: no-contextual; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; min-height: 100vh; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.65 var(--body); font-variant-ligatures: none; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; display: flex; flex-direction: column; min-height: 100vh; }
 main { flex: 1 0 auto; } /* 글이 짧은 쪽에서도 바닥글이 화면 맨 아래에 */
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
 h1, h2 { font-family: var(--head); font-weight: 700; text-wrap: balance; }
