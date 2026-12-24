@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-24T17:55:00+09:00",
+  "generated_at": "2026-12-24T18:55:06+09:00",
   "source": "claude-sync",
   "tree": {
     "name": "로컬 PC · Claude Code",
@@ -19,10 +19,70 @@
           {
             "name": "hooks",
             "kind": "hook",
-            "note": "이벤트 1개",
+            "note": "이벤트 13개",
             "children": [
               {
                 "name": "UserPromptSubmit",
+                "kind": "hook",
+                "note": "훅 1개 · matcher: *"
+              },
+              {
+                "name": "SessionStart",
+                "kind": "hook",
+                "note": "훅 1개 · matcher: *"
+              },
+              {
+                "name": "SessionEnd",
+                "kind": "hook",
+                "note": "훅 1개 · matcher: *"
+              },
+              {
+                "name": "Stop",
+                "kind": "hook",
+                "note": "훅 1개 · matcher: *"
+              },
+              {
+                "name": "PermissionRequest",
+                "kind": "hook",
+                "note": "훅 1개 · matcher: *"
+              },
+              {
+                "name": "Notification",
+                "kind": "hook",
+                "note": "훅 1개 · matcher: *"
+              },
+              {
+                "name": "PreToolUse",
+                "kind": "hook",
+                "note": "훅 1개 · matcher: *"
+              },
+              {
+                "name": "PostToolUse",
+                "kind": "hook",
+                "note": "훅 1개 · matcher: *"
+              },
+              {
+                "name": "PostToolUseFailure",
+                "kind": "hook",
+                "note": "훅 1개 · matcher: *"
+              },
+              {
+                "name": "SubagentStart",
+                "kind": "hook",
+                "note": "훅 1개 · matcher: *"
+              },
+              {
+                "name": "SubagentStop",
+                "kind": "hook",
+                "note": "훅 1개 · matcher: *"
+              },
+              {
+                "name": "TeammateIdle",
+                "kind": "hook",
+                "note": "훅 1개 · matcher: *"
+              },
+              {
+                "name": "TaskCompleted",
                 "kind": "hook",
                 "note": "훅 1개 · matcher: *"
               }
@@ -363,7 +423,7 @@
       {
         "name": "Claude Code 메모리 (memory/)",
         "kind": "memory",
-        "note": "파일 501개 · 대화하면서 자동으로 쌓임"
+        "note": "파일 503개 · 대화하면서 자동으로 쌓임"
       },
       {
         "name": "자동 메모리 (projects/*/memory)",
@@ -373,7 +433,7 @@
       {
         "name": "프로젝트 지침",
         "kind": "project",
-        "note": "43곳",
+        "note": "44곳",
         "children": [
           {
             "name": "프로젝트 d9a4",
@@ -589,6 +649,17 @@
                 "name": "CLAUDE.md",
                 "kind": "memory",
                 "note": "48줄"
+              }
+            ]
+          },
+          {
+            "name": "프로젝트 be91",
+            "kind": "project",
+            "children": [
+              {
+                "name": "CLAUDE.md",
+                "kind": "memory",
+                "note": "54줄"
               }
             ]
           },
@@ -917,9 +988,9 @@
     "skills": 21,
     "agents": 0,
     "commands": 0,
-    "memory_files": 501,
-    "hook_events": 1,
-    "projects": 43,
+    "memory_files": 503,
+    "hook_events": 13,
+    "projects": 44,
     "sessions_archived": 94,
     "sessions_recent7": 31,
     "mcp_servers": 2
@@ -984,36 +1055,31 @@
   ],
   "changes": [
     {
-      "time": "2026-12-24T17:54:59+09:00",
+      "time": "2026-12-24T18:55:06+09:00",
       "groups": [
         "기타 설정",
         "프로젝트 데이터"
       ]
     },
     {
-      "time": "2026-12-24T17:53:09+09:00",
+      "time": "2026-12-24T18:53:23+09:00",
       "groups": [
+        "Claude Code 메모리",
         "기타 설정",
         "세션 기록",
-        "프로젝트 데이터"
+        "프로젝트 데이터",
+        "프로젝트 지침"
       ]
     },
     {
-      "time": "2026-12-24T17:51:01+09:00",
+      "time": "2026-12-24T18:51:08+09:00",
       "groups": [
         "기타 설정",
         "프로젝트 데이터"
       ]
     },
     {
-      "time": "2026-12-24T17:49:21+09:00",
-      "groups": [
-        "기타 설정",
-        "프로젝트 데이터"
-      ]
-    },
-    {
-      "time": "2026-12-24T17:47:38+09:00",
+      "time": "2026-12-24T18:49:30+09:00",
       "groups": [
         "Claude Code 메모리",
         "기타 설정",
@@ -1021,50 +1087,21 @@
       ]
     },
     {
-      "time": "2026-12-24T17:46:00+09:00",
+      "time": "2026-12-24T18:47:52+09:00",
       "groups": [
         "기타 설정",
         "프로젝트 데이터"
       ]
     },
     {
-      "time": "2026-12-24T17:44:22+09:00",
-      "groups": [
-        "Claude Code 메모리",
-        "기타 설정",
-        "프로젝트 데이터"
-      ]
-    },
-    {
-      "time": "2026-12-24T17:42:43+09:00",
+      "time": "2026-12-24T18:46:13+09:00",
       "groups": [
         "기타 설정",
         "프로젝트 데이터"
       ]
     },
     {
-      "time": "2026-12-24T17:40:55+09:00",
-      "groups": [
-        "기타 설정",
-        "프로젝트 데이터"
-      ]
-    },
-    {
-      "time": "2026-12-24T17:39:07+09:00",
-      "groups": [
-        "기타 설정",
-        "프로젝트 데이터"
-      ]
-    },
-    {
-      "time": "2026-12-24T17:37:28+09:00",
-      "groups": [
-        "기타 설정",
-        "프로젝트 데이터"
-      ]
-    },
-    {
-      "time": "2026-12-24T17:35:47+09:00",
+      "time": "2026-12-24T18:44:36+09:00",
       "groups": [
         "Claude Code 메모리",
         "기타 설정",
@@ -1072,55 +1109,96 @@
       ]
     },
     {
-      "time": "2026-12-24T17:33:57+09:00",
-      "groups": [
-        "기타 설정",
-        "프로젝트 데이터"
-      ]
-    },
-    {
-      "time": "2026-12-24T17:32:12+09:00",
-      "groups": [
-        "Claude Code 메모리",
-        "기타 설정",
-        "프로젝트 데이터"
-      ]
-    },
-    {
-      "time": "2026-12-24T17:30:31+09:00",
-      "groups": [
-        "기타 설정",
-        "프로젝트 데이터"
-      ]
-    },
-    {
-      "time": "2026-12-24T17:28:48+09:00",
+      "time": "2026-12-24T18:42:59+09:00",
       "groups": [
         "기타 설정"
       ]
     },
     {
-      "time": "2026-12-24T17:27:07+09:00",
-      "groups": [
-        "기타 설정",
-        "프로젝트 데이터"
-      ]
-    },
-    {
-      "time": "2026-12-24T17:25:21+09:00",
+      "time": "2026-12-24T18:41:22+09:00",
       "groups": [
         "기타 설정"
       ]
     },
     {
-      "time": "2026-12-24T17:23:42+09:00",
+      "time": "2026-12-24T18:39:31+09:00",
+      "groups": [
+        "claude.json",
+        "기타 설정",
+        "프로젝트 데이터"
+      ]
+    },
+    {
+      "time": "2026-12-24T18:37:47+09:00",
+      "groups": [
+        "Claude Code 메모리",
+        "기타 설정",
+        "프로젝트 데이터"
+      ]
+    },
+    {
+      "time": "2026-12-24T18:36:00+09:00",
+      "groups": [
+        "기타",
+        "기타 설정",
+        "프로젝트 데이터"
+      ]
+    },
+    {
+      "time": "2026-12-24T18:34:14+09:00",
+      "groups": [
+        "Claude Code 메모리",
+        "기타 설정",
+        "프로젝트 데이터"
+      ]
+    },
+    {
+      "time": "2026-12-24T18:32:28+09:00",
+      "groups": [
+        "Claude Code 메모리",
+        "기타 설정",
+        "프로젝트 데이터"
+      ]
+    },
+    {
+      "time": "2026-12-24T18:30:45+09:00",
+      "groups": [
+        "claude.json",
+        "기타 설정",
+        "프로젝트 데이터"
+      ]
+    },
+    {
+      "time": "2026-12-24T18:29:06+09:00",
       "groups": [
         "기타 설정",
         "프로젝트 데이터"
       ]
     },
     {
-      "time": "2026-12-24T17:22:05+09:00",
+      "time": "2026-12-24T18:27:06+09:00",
+      "groups": [
+        "기타 설정",
+        "프로젝트 데이터"
+      ]
+    },
+    {
+      "time": "2026-12-24T18:25:27+09:00",
+      "groups": [
+        "Claude Code 메모리",
+        "기타 설정",
+        "프로젝트 데이터"
+      ]
+    },
+    {
+      "time": "2026-12-24T18:23:48+09:00",
+      "groups": [
+        "기타 설정",
+        "프로젝트 데이터"
+      ]
+    },
+    {
+      "time": "2026-12-24T18:22:11+09:00",
       "groups": [
         "기타 설정",
         "프로젝트 데이터"
