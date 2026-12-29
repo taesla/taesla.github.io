@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-30T04:48:40+09:00",
+  "generated_at": "2026-12-30T05:38:47+09:00",
   "source": "claude-sync",
   "tree": {
     "name": "로컬 PC · Claude Code",
@@ -1070,6 +1070,12 @@
   ],
   "changes": [
     {
+      "time": "2026-12-30T05:38:47+09:00",
+      "groups": [
+        "Claude Code 메모리"
+      ]
+    },
+    {
       "time": "2026-12-30T04:48:40+09:00",
       "groups": [
         "Claude Code 메모리"
@@ -1185,12 +1191,6 @@
       "time": "2026-12-29T19:32:06+09:00",
       "groups": [
         "프로젝트 데이터"
-      ]
-    },
-    {
-      "time": "2026-12-29T19:26:27+09:00",
-      "groups": [
-        "Claude Code 메모리"
       ]
     }
   ]
